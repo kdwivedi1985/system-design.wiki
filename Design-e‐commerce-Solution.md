@@ -10,8 +10,8 @@
 * Real-time Recommendations
 
 ### Non-Functional Requirements
-* Scalable and High Performance - Session Cache, Edge Cache, Replication
-* Support Millions of hits/orders - NoSQL DB and Caching
+* Scalable and High Performance - Session Cache, Edge Cache, Replication(Node, DB-read replicas, sharding)
+* Support Millions of hits/orders - NoSQL DB, Caching and Async processing
 * Operates in multiple regions/ countries- Sharding
 * Resilient- Deploy in multiple reasons and take regular backups.
 
