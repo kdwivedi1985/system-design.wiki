@@ -69,3 +69,7 @@ Payments can also be stored in geo-based shards due to compliance.
 * Also, store same data in Hadoop for permanent storage for model training and analytics
 * If used clicks on PDP, call recommendation service, which extracts features from feature store, pass that to ML inference to extract recommendations.
 
+## References
+* [Redis](https://github.com/kdwivedi1985/system-design/wiki/Redis-Cache)
+
+
