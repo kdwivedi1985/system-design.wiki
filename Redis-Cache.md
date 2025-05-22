@@ -70,7 +70,7 @@ Custom partitioning at single Redis cluster is not supported. You need to build 
 * Redis provides Readlock (Distributed locking algoritm) for distributed nodes, redundancy or multi-DC clusters for failover. 
 * If one node holding the lock goes down, lock will be lost. Redlock handles that by acquiring the lock by different unique values at multiple nodes. it uses quorum consensus to manage locks safely.
 
-**What is geo spatial feature is Redis?**
+**What is geo spatial feature in Redis?**
 * Redis’s geospatial feature allows you to store, index, and query geographic locations (longitude/latitude points) efficiently. This is especially useful for applications like location-based services, ride-sharing, delivery tracking, or finding nearby places (e.g., restaurants, stores). It is supported from 3.2+.
 * Geospatial commands: GEOADD, GEODIST, GEOSEARCH
   # Add locations
