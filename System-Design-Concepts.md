@@ -1,1 +1,1 @@
-[Redis](https://github.com/kdwivedi1985/system-design/wiki/Redis)
+[Redis](https://github.com/kdwivedi1985/system-design/wiki/Redis-Cache)
