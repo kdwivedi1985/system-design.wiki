@@ -1,6 +1,6 @@
 # How does Redis works?
 
-**Redis is open-source in-memory data store. It provide fast access to frequently read data.**
+**Redis is open-source in-memory data store. It provide fast access to frequently read/cached data.**
 
 * Redis clusters are built based on primary and secondary (slave/replicas) based architecture for high availability. 
 Data can be partitioned across multiple nodes for scalability and performance. It means you can have many masters and many slaves with a subset of data.
