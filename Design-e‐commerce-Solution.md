@@ -16,6 +16,20 @@
 * Resilient
 
 ### Complete System Design
+* Microservices- Build based on microservices architecture
+* Load Balancer- for scalability 
+* API Gateway- for traffic routing
+* Object/Image Store- S3, AdobeScene7 - For storing media files (images, videos, thumbnails)
+* CDN (Content Delivery Network)- Caching content at edge. (static files and media)
+* Elasticache - for free text search and product listing 
+* Redis - Caching cart, inventory, user sessions and frequently used items
+* Meta-Data (MongoDB)- Store reference to media. e.g. product image links with product document
+* Wide column/Key-val (Casandra) - for frequent writes and multi region clusters [Resilience and geo based Sharding]
+* Event Stream (Kafka, RabbitMQ) -[Event Stream for asynchronous processing of orders, click streams etc.]
+* Relation DB (PostgreSQL) - for Regional/geo-based Sharding, high read/writes
+* Event Processing (Flink/Spark Streaming)- for data processing from Kafka. Flink is faster than Spark stream and real-time. 
+* Data Lake/Warehouse (Hadoop)- for long-term persistence, ML model training and analytics
+
 ![image](https://github.com/user-attachments/assets/bf761d33-e118-4531-833b-2e38de8e8275)
 
 ### Checkout, Inventory Updates and Notification
