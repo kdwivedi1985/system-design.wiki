@@ -79,5 +79,9 @@ Custom partitioning at single Redis cluster is not supported. You need to build 
   --Find all locations within 5 miles of chicago--
   GEOSEARCH locations FROM Chicago 14.361219 36.115246 BYRADIUS 5 mi
 
-## Use redis for caching the frequently accessed items, distributed locking, leader selection, geospatial query and inventory updates scenerios etc.
+## Use redis for : 
+* caching the frequently accessed items 
+* distributed locking
+* geospatial/ location based query 
+* inventory updates scenarios etc.
 
