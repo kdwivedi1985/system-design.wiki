@@ -38,3 +38,8 @@ This gives a number between 0 and 16383 — the hash slot. and data will be stor
 **Does Redis supports custom partitoning e.g. range-based, geo-based?**
 Custom partitioning at single Redis cluster is not supported. You need to build separate clusters and handle the partitioning logic at application layer. e.g. If you have a cluster of 8 nodes. It will use internal hash-slot mechanism for data distribution. This can't be chnaged.
 
+**How are atomic transactions handled in Redis?**
+
+Geo Spatial
+
+Distributed lock?
