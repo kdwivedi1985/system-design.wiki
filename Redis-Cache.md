@@ -32,6 +32,8 @@ for user: 123
 slot = CRC16("user:123") % 16384
 This gives a number between 0 and 16383 — the hash slot. and data will be stored in respective shard.
 
+* Redis Cluster is setup manually
+
 ![AD_4nXdTLQNxu-lOzFlMfgPpLHLyLbZg6-1AQKuif6KDFAQcQxjVwrzJuiuWdM9GaP8jlBPogtpXdfj3_bCtFUnYL8L4b-aJ6ho6Z5wA1blIWfRL6Yga9W7YC810](https://github.com/user-attachments/assets/1abf3776-dc07-4f0d-8377-0bde00fd2b1f)
 
 
@@ -42,7 +44,38 @@ This gives a number between 0 and 16383 — the hash slot. and data will be stor
 Custom partitioning at single Redis cluster is not supported. You need to build separate clusters and handle the partitioning logic at application layer. e.g. If you have a cluster of 8 nodes. It will use internal hash-slot mechanism for data distribution. This can't be chnaged.
 
 **How are atomic transactions handled in Redis?**
+* Redis command like SET, GET, INCR, DECR, LPOP, etc. are fully atomic. There are pop, increase, decrese etc.
+* Redis support batch processing and (LUA)light weight scripting as well. Lua is better as it is scripting which handles conditions etc. Good for use cases like inventory updates
 
-Geo Spatial
+* Atomic stock update, With atomic commands:
+       DECR stands for "Decrement" - decrease the value of a key by 1 (or more using DECRBY).
+		SET stock:product123 10
+		DECR stock:product123
+		
+* Lua is a lightweight scripting language supported natively in Redis
+	local stock = tonumber(redis.call("GET", KEYS[1]))
+	if stock and stock > 0 then
+  	    return redis.call("DECR", KEYS[1])
+	else
+ 	    return -1  -- Or some error code
+	end
 
-Distributed lock?
+**Lua is better if need conditional logic, and treats whole script as atomic, read+write [Inventory check + update logic]**
+	
+Lua script can be written as String in code and pass to Redis. e.g.
+Object result = jedis.eval(luaScript, Collections.singletonList(key), Collections.emptyList());
+
+
+**Redis Distributed lock?**
+* Redis provides Readlock (Distributed locking algoritm) for distributed nodes, redundancy or multi-DC clusters for failover. 
+* If one node holding the lock goes down, lock will be lost. Redlock handles that by acquiring the lock by different unique values at each node. it uses quorum consensus to manage locks safely.
+
+**What is geo spatial feature is Redis?**
+* Redis’s geospatial feature allows you to store, index, and query geographic locations (longitude/latitude points) efficiently. This is especially useful for applications like location-based services, ride-sharing, delivery tracking, or finding nearby places (e.g., restaurants, stores). It is supported from 3.2+.
+* Geospatial commands: GEOADD, GEODIST, GEOSEARCH
+  # Add locations
+  GEOADD locations 12.361329 31.232256 "chicago" 16.067269 41.902671 "nashville"
+
+  # Find all locations within 5 miles of chicago
+  GEOSEARCH locations FROM Chicago 14.361219 36.115246 BYRADIUS 5 mi
+
