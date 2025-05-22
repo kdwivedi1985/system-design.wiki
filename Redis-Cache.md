@@ -19,7 +19,7 @@ Configuration | Masters | Shards/Slaves | Replicas per Master | Notes
 4 masters + 4 replicas | 4 | 4 | 1 | High availability (recommended)
 3 masters + 5 replicas | 3 | 3 | Variable | More redundancy, less capacity
 
-**How does Redis handles partition the data?**
+**How does Redis partitions the data?**
 * Redis has 16384 slots. if you have 4 shards than the slot ranges will be assigned to each one of those.
 SLOT = CRC16(key) % 16384
 Each master will manage 16,384 / 4 = 4,096 slots
