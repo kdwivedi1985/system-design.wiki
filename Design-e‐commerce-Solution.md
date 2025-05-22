@@ -16,4 +16,4 @@
 * Resilient
 
 ### Complete System Design
-
+![image](https://github.com/user-attachments/assets/bf761d33-e118-4531-833b-2e38de8e8275)
