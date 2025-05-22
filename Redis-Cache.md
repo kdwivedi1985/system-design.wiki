@@ -60,15 +60,15 @@ Custom partitioning at single Redis cluster is not supported. You need to build 
  	    return -1  -- Or some error code
 	end
 
-**Lua is better if need conditional logic, and treats whole script as atomic, read+write [Inventory check + update logic]**
+* **Lua is better if need conditional logic, and treats whole script as atomic, read+write [Inventory check + update logic]**
 	
-Lua script can be written as String in code and pass to Redis. e.g.
-Object result = jedis.eval(luaScript, Collections.singletonList(key), Collections.emptyList());
+* Lua script can be written as String in code and pass to Redis. e.g.
+  Object result = jedis.eval(luaScript, Collections.singletonList(key), Collections.emptyList());
 
 
 **Redis Distributed lock?**
 * Redis provides Readlock (Distributed locking algoritm) for distributed nodes, redundancy or multi-DC clusters for failover. 
-* If one node holding the lock goes down, lock will be lost. Redlock handles that by acquiring the lock by different unique values at each node. it uses quorum consensus to manage locks safely.
+* If one node holding the lock goes down, lock will be lost. Redlock handles that by acquiring the lock by different unique values at multiple nodes. it uses quorum consensus to manage locks safely.
 
 **What is geo spatial feature is Redis?**
 * Redis’s geospatial feature allows you to store, index, and query geographic locations (longitude/latitude points) efficiently. This is especially useful for applications like location-based services, ride-sharing, delivery tracking, or finding nearby places (e.g., restaurants, stores). It is supported from 3.2+.
