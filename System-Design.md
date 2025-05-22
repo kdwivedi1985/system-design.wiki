@@ -1,1 +1,1 @@
-### Design B2C eccomerce like Amazon, Groupon, Flipkart
+[E-commerce - Amazon, Flipkart, Groupon](https://github.com/kdwivedi1985/system-design/wiki/Design-B2C-e%E2%80%90commerce-like-Amazon,-Groupon,-Flipkart)
