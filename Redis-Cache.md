@@ -32,6 +32,9 @@ for user: 123
 slot = CRC16("user:123") % 16384
 This gives a number between 0 and 16383 — the hash slot. and data will be stored in respective shard.
 
+![AD_4nXdTLQNxu-lOzFlMfgPpLHLyLbZg6-1AQKuif6KDFAQcQxjVwrzJuiuWdM9GaP8jlBPogtpXdfj3_bCtFUnYL8L4b-aJ6ho6Z5wA1blIWfRL6Yga9W7YC810](https://github.com/user-attachments/assets/1abf3776-dc07-4f0d-8377-0bde00fd2b1f)
+
+
 **How does Redis holds meta-data about nodes and find the respective node?**
 * In the redis cluster each shard holds the meta-data about itself and other nodes. When the client makes the first call, that goes to any random node, and it responds with all the details about hash-slots and nodes. Then client makes a call to the respective shard for retrieval/write.
 
