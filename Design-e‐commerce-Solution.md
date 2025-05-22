@@ -16,6 +16,7 @@
 * Resilient- Deploy in multiple reasons and take regular backups.
 
 ### Complete System Design
+**Tools & Services**
 * Microservices- Build based on microservices architecture
 * Load Balancer- for scalability and Resillience
 * API Gateway- for traffic routing
