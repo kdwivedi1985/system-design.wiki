@@ -9,11 +9,12 @@
 * Notification
 * Real-time Recommendations
 
-
-
 ### Non-Functional Requirements
 * Scalable and High Performance
 * Support Millions of hits/orders
 * Operates in multiple regions/ countries
 * Resilient
+
+### Complete System Design
+
 
