@@ -73,9 +73,11 @@ Custom partitioning at single Redis cluster is not supported. You need to build 
 **What is geo spatial feature in Redis?**
 * Redis’s geospatial feature allows you to store, index, and query geographic locations (longitude/latitude points) efficiently. This is especially useful for applications like location-based services, ride-sharing, delivery tracking, or finding nearby places (e.g., restaurants, stores). It is supported from 3.2+.
 * Geospatial commands: GEOADD, GEODIST, GEOSEARCH
-  # Add locations
+  --Add locations--
   GEOADD locations 12.361329 31.232256 "chicago" 16.067269 41.902671 "nashville"
 
-  # Find all locations within 5 miles of chicago
+  --Find all locations within 5 miles of chicago--
   GEOSEARCH locations FROM Chicago 14.361219 36.115246 BYRADIUS 5 mi
+
+## Use redis for caching is frequently accessed items, distributed locking, leader selection, geospatial query, inventory updates etc.
 
