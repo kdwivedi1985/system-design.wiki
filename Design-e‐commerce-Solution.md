@@ -10,14 +10,14 @@
 * Real-time Recommendations
 
 ### Non-Functional Requirements
-* Scalable and High Performance
-* Support Millions of hits/orders
-* Operates in multiple regions/ countries
-* Resilient
+* Scalable and High Performance - Session Cache, Edge Cache, Replication
+* Support Millions of hits/orders - NoSQL DB and Caching
+* Operates in multiple regions/ countries- Sharding
+* Resilient- Deploy in multiple reasons and take regular backups.
 
 ### Complete System Design
 * Microservices- Build based on microservices architecture
-* Load Balancer- for scalability 
+* Load Balancer- for scalability and Resillience
 * API Gateway- for traffic routing
 * Object/Image Store- S3, AdobeScene7 - For storing media files (images, videos, thumbnails)
 * CDN (Content Delivery Network)- Caching content at edge. (static files and media)
@@ -46,7 +46,7 @@ Payments can also be stored in geo-based shards due to compliance.
 * Regional redis clusters to store frequently accessed products.
 
 **What is Elastic cache used for?**
-*Elastic Cache/Solr is to index the products for fast free text search and product listing
+* Elastic Cache/Solr is to index the products for fast free text search and product listing
 
 
 ### Checkout, Inventory Updates and Notification
@@ -58,8 +58,6 @@ Payments can also be stored in geo-based shards due to compliance.
 **Why Cassandra + Redis is selected for inventory, how consistency is ensured for inventory?**
 * Cassandra can handle millions of read and write both and inventory may have frequent updates. We can create multi-region clusters with stock, warehouse etc. Cassandra is eventual consistent, so we can use Redis in front- of that for frequently read and locking the inventory. Cassandra can be updated separately through Kafka fleet and requests can be batched. Use UUID/ idempotency for updates. Eventually sync cache- cassandra  using jobs. Cache miss can go to Cassandra directy.
 * For flash sale you can store inventory queue and use LPOP for consistency. [1,1,1,1,1,1]
-
-
 
 
 ### Real-Time recommendations
