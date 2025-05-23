@@ -1,4 +1,4 @@
-**Zookeeper is open-source distributed in-memory coordination service. It is used for handling deadlocks and race condition in distributed applications. It provides high performance, highly available, follows strictly ordered access.**
+**Zookeeper is open-source distributed in-memory coordination service. It is used for handling deadlocks and race condition in distributed applications. It provides high performance, highly available, and follows strictly ordered access.**
 
 **How does Zookeeper works?**
 * It stores data in hierarchical namespace(e.g.directory path) which is organized similarly to a standard file system. Namespaces consists of data registers called znodes (e.g.files).
