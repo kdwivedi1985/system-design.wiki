@@ -8,7 +8,7 @@
 * All nodes/servers in ensemble maintains all the data. 
 * **Read** happens through followers/secondary nodes.
 * Client (Any microservice or app) sends heartbeat (TCP connection using zookeeper client lib) to zookeeper server. If server doesn't receive the heartbeat in set time, it is treated as dead.
-* It is considered as consistent and partition-tolerance.
+* It is considered as consistent and partition-tolerance as per CAP Theorem.
 * Clients can randomly connects to any server, establishes session and sends the heartbeats to that node.
 
 <img width="1096" alt="image" src="https://github.com/user-attachments/assets/a2706c5b-bc3b-4a79-acb2-f439985b2a25" />
@@ -16,8 +16,8 @@
 **How does leader section happens when leader goes down or ensemble starts?**
 * Each server creates a sequential znode (/election/guid/00001). The node which has smallest number is elected as leader and other are followers.
 
-**Why should I use zookeeper for configuration?**
-Use in large-scale distributed systems for
+**Why should we use zookeeper?**
+It can be used in large-scale distributed systems for
 * leader election (Kafka)
 * service discovery (Twitter)
 * configuration management (Hadoop)
