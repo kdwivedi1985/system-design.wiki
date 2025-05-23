@@ -16,5 +16,5 @@ Used in Mulesoft. It is central backbone for integration between systems.
 **What is Message Broker?**
 * A message broker is an architecture pattern facilitates communication and data exchange between different parts of a distributed systems or services. It acts as an intermediary, receives messages, validates, transforms, routes and delivers reliably between 
 producer and one or more consumers asynchronously.
-Used in Kafka. It is like Hub-and-Spoke. Acts as central hub which routes messages between producers and consumers. 
+Used in Kafka, RabbitMQ, ActiveMQ. It is like Hub-and-Spoke. Acts as central hub which routes messages between producers and consumers. 
 **Usecase- Simple decoupling, event distribution or queuing.**
