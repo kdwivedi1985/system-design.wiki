@@ -40,5 +40,5 @@ Failure Handling- Periodically it takes snapshot and stores in disk for handling
   /system/prod/serviceA # Config for serviceA in 'prod'
   /system/dev/serviceB  # Config for serviceB in 'dev'
 
-The tradeoff of strong consistency is performance hit. Redis is much faster than zookeeper. Both have different purpose but consistency comes with cost in zookeeper.
+**The tradeoff of strong consistency is performance hit. Redis is much faster than zookeeper. Both have different purpose but consistency comes with cost in zookeeper.**
 
