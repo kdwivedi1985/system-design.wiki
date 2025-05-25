@@ -8,7 +8,7 @@
 
 **OLTP (Online Transaction Processing)** - OLTP is used for processing real-time transactions and updates. e.g. Relational databases, used for order, payment processing etc.
 
-**OLAP (Online Analytical Processing)** - OLAP is used for complex data analytics and reporting. It is read-heavy and batch oriented. Uses multiple dimensional(such as time, geography, and product categories etc.). e.g. Snowflake, Redshift etc.
+**OLAP (Online Analytical Processing)** - OLAP is used for complex data analytics and reporting. It is read-heavy and batch oriented. Uses Relational or multiple dimensional(such as time, geography, and product categories etc.). e.g. Snowflake, Redshift etc.
 
 
 
