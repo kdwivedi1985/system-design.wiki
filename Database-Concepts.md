@@ -27,6 +27,49 @@
 
 
 #### **Database Partitioning**
- * **Vertical Partitioning** 
- * **Horizontal Partitioning / Sharding** :
+ * **Vertical Partitioning** : Column based split. e.g. In the user table if user_id and passwords are frequently accessed. Create a separate partitionfor that.Vertical partitioning means splitting a table into multiple tables by columns.
+
+ * **Horizontal Partitioning / Sharding**: Horizontal Partitioning is also called Sharding.
+* A shard is a subset of your data stored in a separate database instance or server. 
+  * **Range-Based Sharding**:
+    * Data is divided based on a range of values (like IDs, names or dates). Each shard holds a specific range.
+      * Pros: Simple and predictable. Efficient for range-based queries.
+      * Cons: Can cause **hot spots** if data isn't evenly distributed
+
+  * **Hash-Based Sharding**:
+    * A hash function (usually on a key like user_id) determines the shard. This is the most commonly used strategy in large-scale systems
+      * Pros: Uniform data distribution, avoids hot shards
+      * Cons: Harder to query across shards, re-sharding is expensive if number of nodes changes
+
+  * **Directory-Based Sharding**:
+    * Uses a central directory or metadata database to map each record to its respective shard. Gives full control over where each piece of data lives.
+      * Pros: Highly flexible and customizable
+      * Cons: Directory can become a bottleneck or a single point of failure. if the directory is down your whole system will go down. This risk may be with other strategies too but comparatively less as this table maybe really large.
+        * Every read/write needs a lookup in the shard map (directory).
+
+  * **Geo-Based Sharding**:
+    * Data is shared based on the user's geographical location (e.g., continent or country). Commonly used in globally distributed systems.
+      * Pros: Reduces latency by keeping data closer to the user
+      * Cons: Uneven distribution if regions differ in size
+
+  **Can we have shards for complete DB or just growing tables and how?**
+   * We can have completely separate shards for all data but always better to go with sharding for large growing tables instead of complete schema, that will overkill the resources.
+
+  * Use sharding when you are dealing with read/write heavy systems
+
 #### **Multi-Tenant Database**
+ * In general, Multi-tenant is an architectural style in cloud applications.
+ * A tenant is typically a customer or client in a Software-as-a-Service (SaaS) application. Each tenant could be an organization, company, or user group.
+ * Multi-tenant architecture means your application is designed to serve multiple tenants from a shared environment — shared codebase, shared infrastructure, and possibly shared databases. e.g. salesforce
+ 
+ **Types**:
+   * **Shared Database, Shared Schema**: All tenant share the same db and same schema distinguished by tenant_id 
+     * users (id, tenant_id, name, email)
+   * **Shared Database, separate schema:** One DB, each tenant has its own schema
+     * tenant1.users, tenant2.users
+   * **Separate Database per tenant: Each tenant has its own database instance**
+     * tenant1_db, tenant2_db
+
+  * Use sharding when you are dealing with thousand of tanenats.
+  * Use multi-tenancy when you need logical separation
+  * Use multi-tenant + sharding when you have thousands of tenant
