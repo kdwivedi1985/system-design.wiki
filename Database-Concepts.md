@@ -31,6 +31,8 @@
 
  * **Horizontal Partitioning / Sharding**: Horizontal Partitioning is also called Sharding.
 * A shard is a subset of your data stored in a separate database instance or server. 
+<img width="800" alt="image" src="https://github.com/user-attachments/assets/a7ffe6b9-79dc-4646-9e27-56c78e0eb012" />
+
   * **Range-Based Sharding**:
     * Data is divided based on a range of values (like IDs, names or dates). Each shard holds a specific range.
       * Pros: Simple and predictable. Efficient for range-based queries.
