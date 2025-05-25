@@ -26,3 +26,7 @@
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/1b1cb949-6341-4eee-8412-5b4bd5226900" />
 
 
+#### **Database Partitioning**
+ * **Vertical Partitioning** 
+ * **Horizontal Partitioning / Sharding** :
+#### **Multi-Tenant Database**
