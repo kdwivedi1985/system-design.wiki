@@ -1,7 +1,7 @@
 # How does Redis works?
 
-**Redis is open-source in-memory data store. It provide fast access to frequently read/cached data.**
-
+**Redis is open-source in-memory key-value data store. It provide fast access to frequently read/cached data.**
+* Stores data as String, hashes, bitmap set etc.
 * Redis clusters are built based on primary and secondary (slave/replicas) based architecture for high availability. 
 Data can be partitioned across multiple nodes for scalability and performance. It means you can have many masters and many slaves with a subset of data.
 * According to CAP-Theorem it is considered consistent and partition-tolerant, because availability is eventual if any node looses network connection, will become unavailable before new master is selected from replicas.
@@ -85,3 +85,5 @@ Custom partitioning at single Redis cluster is not supported. You need to build 
 * geospatial/ location based query 
 * inventory updates scenarios etc.
 
+
+---MemCache---
