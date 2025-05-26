@@ -90,7 +90,7 @@
  * **Use-case**: Analytics, Business Intelligence, Reporting where only few columns are targeted. Data Aggregation(Sum, Avg) is easy, Improved compression.
 
 ### Hadoop - Provides foundation for Data Lake (Handles structured and unstructured data)
-* Hadoop is a distributed storage and processing framework, not a database. 
+* Hadoop is a distributed storage and processing framework, **not a database**. 
 * It provides the infrastructure for big data storage and computation.
 * Provides database like features on top of HDFS (Hadoop Distributed File System) using:
   * **Hive**: Adds SQL-like querying on top of Hadoop.
