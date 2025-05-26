@@ -15,18 +15,18 @@
 * **Semi structured Schema, supports querying and indexing on data.**
  * **Use-case**: Product Catalog, User Profile, Comments, real-time analytics etc. 
 
+### In-Memory - Redis, Memcache
+* Temporary storage for fast data retrieval.
+ * **Use-case**: Cache frequently used data- leaderboards, frequently retrieved products etc.
+
 ### Wide Column DB - Cassandra, DynamoDB
 * It is another type of NoSQL DB which has rows and columns but each row may have different columns. Used for storing and querying large amount of data.
 * Support extremly-high read/write requests.
- * **Use-case**: Web analytics (Click-stream data), Inventory updates etc.. 
+ * **Use-case**: Write heavy apps- Web analytics (Click-stream data), Inventory updates etc.. 
 
 ### Text Search - Solr, Elastic Cache
 * Use for fast retrieval of text data 
  * **Use-case**: text search- product name, description etc., log analysis, google search etc.
-
-### In-Memory - Redis, Memcache
-* Temporary storage for fast data retrieval.
- * **Use-case**: Cache frequently used data- leaderboards, frequently retrieved products etc.
 
 ### Spatial - Redis, PostgreSQL, Oracle Spatial
 * Designed for storing, analyzing and easily retrieving geographical data (coordinates, location etc.)
@@ -38,7 +38,10 @@
 * Handles continuous writes from thousands from resources.
  * **Use-case**: Monitoring and Observability (Logs ect.), IOT and Sensor data, financial trading platform
 
-### Vector DB- FAISS, PineCone,
+### Vector DB- FAISS, PineCone
+* Vector DBs are specialized to store, **index**, and search multi-dimensional vector data - numerical representation (Embeddings) of unstructured data (doc, text, image, audio, video etc).
+* **Use-case**: Retrieval-augmented generation (RAG) for LLMs. Semantic search, recommendation system, Chatbots etc.
+
 ### Ledger Database - Amazon QLDB (Quantum Ledger),MS SQL Server Ledger, Ethereum (a block chain DB)
 * Specialized in blockchain transactions.
 * Each transaction is immutable and uses append-only mode which means every change is recorded as new entry and preserves the full audit-trail.
@@ -51,12 +54,25 @@
   * **Block Blobs**: Efficiently stores large files into chunks and supports parallel update/uploads. e.g. document, images, media, backups.
   * **Append Blobs**: Optimized for data needs to be appended frequently. e.g. logging, audit-trails etc.
   * **Page Blobs**: Stores random access files for read/write. Page blobs are collection of 512 byte pages. Used in Azure Blob Storage. e.g. Your VM is backed by disc in Azure Storage which is stored as page blobs. If you want to install any software, VM writes that to a specific **offset** corresponding to those changes.
+ * **Use-case**: Image/Video repos, Data backups and archival, CDN etc.
 
+### Graph DB- Neo4j(open-source), Amazon Neptune, Oracle Graph Database,
+* Graph DBs are specialized at storing, managing and querying the data structured as complex interconnected network /Graph. 
+* Data is represented as **node**, relationship as **edge** and properties (attributes describing node and edges).
+* Properties are key-value pairs and Graph DB is kind of No-SQL DB.
+ * **Use-case**: Highly connected data- Social Network, Network and IT operations(Mapping and analyzing infrastructure dependencies)
 
+### Embedded Database- SQLite(Used in Mobile), HSQLDB (Java based embedded RDBMS), RocksDB(Fast read/write), DuckDB(Analytical DB for local)
+* These are light-weight DBs and tightly coupled within the application.
+* Runs as same process as application instead separate server.
+* Store, retrieves and manages data without needing a network connection.
+* Some Embedded DBs are ACID Complaint
+ * **Use-case**: 
+   * Mobile Applications: Local data storage for apps on smartphones and tablets
+   * Embedded Systems: Used in hardware devices like routers, IoT sensors
+   * Edge Computing- IOT devices
+   * Game Development/ Desktop Applications- Local store for use profile, settings, offline data etc.
 
-
-### Graph DB
-### Embedded DB
 ### Object-Oriented
 ### Hierarchical
 
