@@ -48,7 +48,7 @@
 * Transactions are cryptographically hashed to prevent tempering. 
  * **Use-case**: Banking (transactions, balances etc.), supply-chain, healthcare, regulatory compliance, blockchain etc.
 
-### Blob/Object Storage- S3, Azure Blob Storage, HDFS
+### Blob/Object Storage- S3, Azure Blob Storage, MinIO (open-source), HDFS can act as blob store
 * Can store large amount of unstructured data e.g. Documents, media (Images, audio, video) and other content(vmware, db backup as blobs" (Binary Large Objects).
 * **Types of Blob Storage**
   * **Block Blobs**: Efficiently stores large files into chunks and supports parallel update/uploads. e.g. document, images, media, backups.
@@ -73,8 +73,34 @@
    * Edge Computing- IOT devices
    * Game Development/ Desktop Applications- Local store for use profile, settings, offline data etc.
 
-### Object-Oriented
-### Hierarchical
+### Object-Oriented DB - ObjectDB, DB4O
+* Stores data as objects [encapsulates data(attributes) and behavior(methods)] and closely aligns with structure and concepts of OOPS.
+* Well suited for application requiring complex data structures, hierarchies, and relationships (e.g., CAD, multimedia, scientific data)
 
-### Columnar Databases
+### Hierarchical DB -  IBM's Information Management System (IMS)
+* Organizes data in tree like structure using parent-child relationship between records.
+* One Parent can have many children which creates One-to-Many relationship.
+* The hierarchical database model was one of the earliest data models, developed by IBM in the 1960s, are replaced by RDBMS and NOSQL DBs.
+* Common use-case were: File Systems,Organizational Structures etc.
+
+### Columnar Databases - Amazon Redshift, Google BigQuery, Snowflake, Apache Parquet (storage format)
+* Column oriented databases stores all the data by column instead of rows. Which means all values of a column as stored together. e.g. all customer names are stored together and address are stored together.
+* Provide fast DB reads by pulling only relevant columns.
+* Column DBs often use Partitioning and Sharding.
+ * **Use-case**: Analytics, Business Intelligence, Reporting where only few columns are targeted. Data Aggregation(Sum, Avg) is easy, Improved compression.
+
+### Hadoop - Provides foundation for Data Lake (Handles structured and unstructured data)
+* Hadoop is a distributed storage and processing framework, not a database. 
+* It provides the infrastructure for big data storage and computation.
+* Provides database like features on top of HDFS (Hadoop Distributed File System) using:
+  * **Hive**: Adds SQL-like querying on top of Hadoop.
+  * **HBase**: NoSQL wide-column DB build on top of Hadoop.
+  * **Impala, Drill, Presto**: Enable fast, interactive analytics on data stored in Hadoop.
+
+
+
+
+
+
+
 
