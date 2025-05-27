@@ -69,5 +69,6 @@
   * The Kafka controller is a special role assigned to one broker in the cluster, It coordinates with other brokers and manages the cluster.
   * Kafka uses Zookeeper/KRaft service for discovery, cluster coordination, meta-data management and leader selection.
   * Leader election process is based on default Zookeper behavior- Each node creates a /controller node in zookeeper. The first one successed, becomes the controller.
-  * It elects partition leader, handles replication, provide broker management, admin task and cluster meta-data management(cluster health etc.):
+  * It elects partition leader, handles replication, provide broker management, admin task and cluster meta-data management(cluster health etc.).
+  * Controller broker in Kafka performs regular broker duties (handling partitions, producers, and consumers) and manages the cluster’s metadata and coordination tasks.
 
