@@ -1,0 +1,1 @@
+Solr or Elastic Cache
