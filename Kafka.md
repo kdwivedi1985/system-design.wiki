@@ -56,8 +56,8 @@
     * acks=1: Leader broker acknowledges; moderate durability.
     * acks=all: All in-sync replicas acknowledge; highest durability 
   * One broker acts as the leader for each partition, while others are followers that replicate the leader’s data. If a broker fails, another broker with a replica can take over as leader, ensuring no data loss and high availability.
- * When clients consumes the data, it commits the offset and those are also replicated to followers (secondary brokers).
- * Kafka maintains a set of in-sync replicas for each partition—these are brokers that have fully caught up with the leader’s data. Only replicas in the ISR are eligible to become the new leader.
+  * When clients consumes the data, it commits the offset and those are also replicated to followers (secondary brokers).
+  * Kafka maintains a set of in-sync replicas for each partition—these are brokers that have fully caught up with the leader’s data. Only replicas in the ISR are eligible to become the new leader.
 
 * ### How Does Kafka selects leader controller?
   * Kafka uses Zookeeper/KRaft service for discovery, cluster coordination, meta-data management and leader selection.
