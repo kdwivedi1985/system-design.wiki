@@ -3,6 +3,9 @@
 * It provides durability and reliability as long as you want.
 * Used for real-time data pipeline, streaming, messaging, website activity tracking, Metrics and Logging(aggregate and process logs and metrics from distributed systems).
 
+![image](https://github.com/user-attachments/assets/840b6d60-6ee7-45d8-aec3-e98711864828)
+
+
 * #### What is event Streaming?
   * Event streaming is capturing data in real-time from event sources like- DB, sensors, applications, mobiles etc.
 
