@@ -14,7 +14,7 @@
 <img width="1096" alt="image" src="https://github.com/user-attachments/assets/a2706c5b-bc3b-4a79-acb2-f439985b2a25" />
 
 **How does leader section happens when leader goes down or ensemble starts?**
-* Zookeeper uses heat-beat check between leader and followers. If leader doesn't respond in given time, is treated as down and new leader slection is initiated using ZAB(Zookeeper Atomic Broadcast) Protocol. 
+* Zookeeper uses heart-beat check between leader and followers. If leader doesn't respond in given time, is treated as down and new leader slection is initiated using ZAB(Zookeeper Atomic Broadcast) Protocol. 
 * ZAB works based on voting and consistency, all nodes present themself as leader and the node which has most up-to date data is selected as leader and others become followers.
 
 **Why should we use zookeeper?**
