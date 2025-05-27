@@ -14,7 +14,7 @@
 * #### Batch Processing:
   * Job Scheduling/ Workflow Orchestration - Use Custom logic or Snaplogic, Dell Boomi, mulesoft etc for workflow orchestration.
 
-### Different Terminologies used by different integration platforms. Here are few common once:
+### Different terminologies used by different integration platforms. Here are few common once:
 
 * #### Enterprise Service Bus:
   * ESB acts a bus, which transports data between system. It facilitates real-time data exchange between systems within org. It enables SOA (Service Oriented Architecture). Acts as bridge with different communication protocols eb. SOAP-to-REST etc. (ETL is for async transfer)
