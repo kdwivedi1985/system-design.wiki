@@ -60,13 +60,6 @@
 * Kafka maintains a set of in-sync replicas for each partition—these are brokers that have fully caught up with the leader’s data. Only replicas in the ISR are eligible to become the new leader.
 
 * ### How Does Kafka selects leader controller?
- * Kafka uses Zookeeper service for discovery, cluster coordination, meta-data management and leader selection.
+ * Kafka uses Zookeeper/KRaft service for discovery, cluster coordination, meta-data management and leader selection.
  * Kafka maintains a set of **in-sync replicas** for each partition—these are brokers that have fully caught up with the leader’s data. Only replicas in the ISR are eligible to become the new leader.
 
-
-
-
-One broker is usually elected as the controller, wh
-zookeeper
-why to connect to other Kafka clusters
-multiple data bases?
