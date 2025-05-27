@@ -53,6 +53,7 @@
   * It provides high-availability based on Replication, leader election, and distributed architecture.
   * Each partition in Kafka can be replicated across multiple brokers (servers) in the cluster. The replication factor determines how many copies of each partition exist (commonly set to 3).
   * One broker acts as the leader for each partition, while others are followers that replicate the leader’s data. If a broker fails, another broker with a replica can take over as leader, ensuring no data loss and high availability.
+  * When a topic is created, Kafka’s controller assigns each partition a list of brokers that will hold its replicas. The first broker in the replica list is designated as the "preferred leader" for that partition.
   * Replication is asynchronous.
   * Producers can control durability by sending **acks** parameters:
     * acks=0: No acknowledgment, lowest durability.
@@ -64,7 +65,9 @@
 ![image](https://github.com/user-attachments/assets/7a080e67-e4e7-40e9-9129-fa2fa7cda07a)
 
 
-* ### How Does Kafka selects leader controller?
+* ### What is controller and how Does Kafka selects it?
+  * The Kafka controller is a special role assigned to one broker in the cluster, It coordinates with other brokers and manages the cluster.
   * Kafka uses Zookeeper/KRaft service for discovery, cluster coordination, meta-data management and leader selection.
-  * Kafka maintains a set of **in-sync replicas** for each partition—these are brokers that have fully caught up with the leader’s data. Only replicas in the ISR are eligible to become the new leader.
+  * Leader election process is based on default Zookeper behavior- Each node creates a /controller node in zookeeper. The first one successed, becomes the controller.
+  * It elects partition leader, handles replication, provide broker management, admin task and cluster meta-data management(cluster health etc.):
 
