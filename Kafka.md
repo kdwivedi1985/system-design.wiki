@@ -71,5 +71,6 @@
   * Leader election process is based on default Zookeper behavior- Each node creates a /controller node in zookeeper. The first one successed, becomes the controller.
   * It elects partition leader, handles replication, provide broker management, admin task and cluster meta-data management(cluster health etc.).
   * Controller broker in Kafka performs regular broker duties (handling partitions, producers, and consumers) and manages the cluster’s metadata and coordination tasks.
+![image](https://github.com/user-attachments/assets/9a85b8ef-fce3-4af4-b3c9-26fcd80aa25b)
 
 
