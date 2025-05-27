@@ -75,3 +75,5 @@
   * Use sharding when you are dealing with thousand of tanenats.
   * Use multi-tenancy when you need logical separation
   * Use multi-tenant + sharding when you have thousands of tenant
+
+<img width="600" alt="image" src="https://github.com/user-attachments/assets/703ff94f-915f-4baf-86ee-5d0c577c1d5e" />
