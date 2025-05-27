@@ -7,9 +7,9 @@
 * All **write** happens through leader and which passes write to ensembles. Once QUORM acknowledges, write is commited to all. This provides high consistency. Any node can accept the write request and internally forwards that to leader and that replicated to QORUM.
 * All nodes/servers in ensemble maintains all the data. 
 * **Read** happens through followers/secondary nodes.
-* Client (Any microservice or app) sends heartbeat (TCP connection using zookeeper client lib) to zookeeper server. If server doesn't receive the heartbeat in set time, it is treated as dead.
+* Clients can randomly connects to any server, establishes session and sends the heartbeats to that node. Once session is establish, client and zookeeper maintains the session for heart-beat check.
+* Client (Any microservice or app) sends heartbeat (TCP connection using zookeeper client lib) to any zookeeper server. If server doesn't receive the heartbeat in set time, it is treated as dead.
 * It is considered as consistent and partition-tolerance as per CAP Theorem.
-* Clients can randomly connects to any server, establishes session and sends the heartbeats to that node.
 
 <img width="1096" alt="image" src="https://github.com/user-attachments/assets/a2706c5b-bc3b-4a79-acb2-f439985b2a25" />
 
