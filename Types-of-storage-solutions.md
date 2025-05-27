@@ -73,6 +73,9 @@
    * Edge Computing- IOT devices
    * Game Development/ Desktop Applications- Local store for use profile, settings, offline data etc.
 
+### Hierarchical Store - ZooKeeper
+* Data is structured as tree. One parent and many children
+
 ### Columnar Databases - Amazon Redshift, Google BigQuery, Snowflake, Apache Parquet (storage format)
 * Column oriented databases stores all the data by column instead of rows. Which means all values of a column as stored together. e.g. all customer names are stored together and address are stored together.
 * Provide fast DB reads by pulling only relevant columns.
