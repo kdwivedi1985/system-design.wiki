@@ -49,15 +49,17 @@
 * ### How Does Kafka provides high-availability?
   * It provides high-availability based on Replication, leader election, and distributed architecture.
   * Each partition in Kafka can be replicated across multiple brokers (servers) in the cluster. The replication factor determines how many copies of each partition exist (commonly set to 3).
-  * One of the broker is selected as leader.
+  * One broker acts as the leader for each partition, while others are followers that replicate the leader’s data. If a broker fails, another broker with a replica can take over as leader, ensuring no data loss and high availability.
   * Replication is asynchronous.
   * Producers can control durability by sending **acks** parameters:
     * acks=0: No acknowledgment, lowest durability.
     * acks=1: Leader broker acknowledges; moderate durability.
     * acks=all: All in-sync replicas acknowledge; highest durability 
-  * One broker acts as the leader for each partition, while others are followers that replicate the leader’s data. If a broker fails, another broker with a replica can take over as leader, ensuring no data loss and high availability.
   * When clients consumes the data, it commits the offset and those are also replicated to followers (secondary brokers).
-  * Kafka maintains a set of in-sync replicas for each partition—these are brokers that have fully caught up with the leader’s data. Only replicas in the ISR are eligible to become the new leader.
+  * Kafka maintains a set of **in-sync replicas** for each partition—these are brokers that have fully caught up with the leader’s data. Only replicas in the ISR are eligible to become the new leader.
+
+![image](https://github.com/user-attachments/assets/7a080e67-e4e7-40e9-9129-fa2fa7cda07a)
+
 
 * ### How Does Kafka selects leader controller?
   * Kafka uses Zookeeper/KRaft service for discovery, cluster coordination, meta-data management and leader selection.
