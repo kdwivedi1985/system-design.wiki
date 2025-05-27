@@ -75,6 +75,8 @@
 
 ### Hierarchical Store - ZooKeeper
 * Data is structured as tree. One parent and many children
+* Zookeeper is not a Db, but considered as service.
+* Path is considered as key and data stored at a path is value.
 
 ### Columnar Databases - Amazon Redshift, Google BigQuery, Snowflake, Apache Parquet (storage format)
 * Column oriented databases stores all the data by column instead of rows. Which means all values of a column as stored together. e.g. all customer names are stored together and address are stored together.
