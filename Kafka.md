@@ -41,25 +41,25 @@
   * Kafka supports joins and other operations, primarily through its Kafka Streams API(inner, left, outer, foreign-key). Kafka also supports manual joins for custom use-cases like data enrichment, event correlation, and building real-time analytics or materialized views within distributed systems.
 
 * ### What is Kafka Cluster and How does that works?
- * A Kafka cluster is a group of interconnected Kafka brokers (servers) that work together to manage, store, and process streams of data in a distributed, scalable, and fault-tolerant way.
- * **Single Kafka Cluster**: All brokers, topics, and partitions are managed centrally within one cluster.
- * **Multi-Cluster Architectures**: Multiple clusters can be used for workload isolation, geo-redundancy, or disaster recovery (active-active or active-passive clusters).
- * It provides scalability, Fault tolerance and high-throughput.
+  * A Kafka cluster is a group of interconnected Kafka brokers (servers) that work together to manage, store, and process streams of data in a distributed, scalable, and fault-tolerant way.
+  * **Single Kafka Cluster**: All brokers, topics, and partitions are managed centrally within one cluster.
+  * **Multi-Cluster Architectures**: Multiple clusters can be used for workload isolation, geo-redundancy, or disaster recovery (active-active or active-passive clusters).
+  * It provides scalability, Fault tolerance and high-throughput.
 
 * ### How Does Kafka provides high-availability?
- * It provides high-availability based on Replication, leader election, and distributed architecture.
- * Each partition in Kafka can be replicated across multiple brokers (servers) in the cluster. The replication factor determines how many copies of each partition exist (commonly set to 3).
- * One of the broker is selected as leader.
- * Replication is asynchronous.
- * Producers can control durability by sending **acks** parameters:
-   * acks=0: No acknowledgment, lowest durability.
-   * acks=1: Leader broker acknowledges; moderate durability.
-   * acks=all: All in-sync replicas acknowledge; highest durability 
- * One broker acts as the leader for each partition, while others are followers that replicate the leader’s data. If a broker fails, another broker with a replica can take over as leader, ensuring no data loss and high availability.
-* When clients consumes the data, it commits the offset and those are also replicated to followers (secondary brokers).
-* Kafka maintains a set of in-sync replicas for each partition—these are brokers that have fully caught up with the leader’s data. Only replicas in the ISR are eligible to become the new leader.
+  * It provides high-availability based on Replication, leader election, and distributed architecture.
+  * Each partition in Kafka can be replicated across multiple brokers (servers) in the cluster. The replication factor determines how many copies of each partition exist (commonly set to 3).
+  * One of the broker is selected as leader.
+  * Replication is asynchronous.
+  * Producers can control durability by sending **acks** parameters:
+    * acks=0: No acknowledgment, lowest durability.
+    * acks=1: Leader broker acknowledges; moderate durability.
+    * acks=all: All in-sync replicas acknowledge; highest durability 
+  * One broker acts as the leader for each partition, while others are followers that replicate the leader’s data. If a broker fails, another broker with a replica can take over as leader, ensuring no data loss and high availability.
+ * When clients consumes the data, it commits the offset and those are also replicated to followers (secondary brokers).
+ * Kafka maintains a set of in-sync replicas for each partition—these are brokers that have fully caught up with the leader’s data. Only replicas in the ISR are eligible to become the new leader.
 
 * ### How Does Kafka selects leader controller?
- * Kafka uses Zookeeper/KRaft service for discovery, cluster coordination, meta-data management and leader selection.
- * Kafka maintains a set of **in-sync replicas** for each partition—these are brokers that have fully caught up with the leader’s data. Only replicas in the ISR are eligible to become the new leader.
+  * Kafka uses Zookeeper/KRaft service for discovery, cluster coordination, meta-data management and leader selection.
+  * Kafka maintains a set of **in-sync replicas** for each partition—these are brokers that have fully caught up with the leader’s data. Only replicas in the ISR are eligible to become the new leader.
 
