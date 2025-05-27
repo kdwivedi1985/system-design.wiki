@@ -73,16 +73,6 @@
    * Edge Computing- IOT devices
    * Game Development/ Desktop Applications- Local store for use profile, settings, offline data etc.
 
-### Object-Oriented DB - ObjectDB, DB4O
-* Stores data as objects [encapsulates data(attributes) and behavior(methods)] and closely aligns with structure and concepts of OOPS.
-* Well suited for application requiring complex data structures, hierarchies, and relationships (e.g., CAD, multimedia, scientific data)
-
-### Hierarchical DB -  IBM's Information Management System (IMS)
-* Organizes data in tree like structure using parent-child relationship between records.
-* One Parent can have many children which creates One-to-Many relationship.
-* The hierarchical database model was one of the earliest data models, developed by IBM in the 1960s, are replaced by RDBMS and NOSQL DBs.
-* Common use-case were: File Systems,Organizational Structures etc.
-
 ### Columnar Databases - Amazon Redshift, Google BigQuery, Snowflake, Apache Parquet (storage format)
 * Column oriented databases stores all the data by column instead of rows. Which means all values of a column as stored together. e.g. all customer names are stored together and address are stored together.
 * Provide fast DB reads by pulling only relevant columns.
