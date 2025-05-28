@@ -1,3 +1,4 @@
-How does RabbitMQ works?
+### RabbitMQ and it's usage
 
-![image](https://github.com/user-attachments/assets/4f518aaf-699a-4144-bb60-5f2fef2b5fa3)
+![image](https://github.com/user-attachments/assets/5b2c71b1-5f7d-461a-8cfc-36f43b1270b4)
+
