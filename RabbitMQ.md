@@ -30,8 +30,12 @@
 ### What is RabbitMQ cluster and how does that works?
 * RabbitMQ cluster can be formed by deploying it to multiple nodes.
 * Each node is treated as one broker.
-* Each broker can have muliple vhosts(vistual hosts) for logically separating the queues, exchanges, users etc. (Seperate vhosts for dev,uat etc.).
-* 
+* Each broker can have muliple vhosts(virtual hosts) for logically separating the queues, exchanges, users etc. (Separate vhosts for dev,uat etc.).
+* All nodes in the cluster share metadata such as users, virtual hosts, exchanges, and bindings. 
+* RabbitMQ is built on **Erlang distributed runtime environment**, which manages the cluster. No External Controller/Configuration Service like zookeeper is needed.
+* Each queue has a single leader (primary replica) and one or more followers (replicas) distributed across cluster nodes. All operations (publishing, consuming, acknowledging) for a queue are handled by its leader.
+* Communications happens pretty much like Kafka from any node through exchange and that routed data to any queue in the cluster.
+* If the leader node fails, RabbitMQ uses the Raft consensus protocol is used to elect a new leader from the followers.
 
 ![image](https://github.com/user-attachments/assets/031463b4-ffb6-431a-9c2e-9ab253088b09)
 
