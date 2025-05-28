@@ -1,5 +1,5 @@
 ### RabbitMQ and it's usage
-* It is open-source lightweight, easy-to-manage message broker for general-purpose messaging or microservices integration.
+* It is open-source lightweight, easy-to-manage message broker for general-purpose messaging or microservices integration. It is not only Point-to-Point but also supports Pub/Sub pattern.
 * Supports Advanced Message Queuing Protocol (AMQP) by default, along with STOMP and MQTT.
 * Used specially in moderate throughput is needed, no long-term message retention required.
 * **Use-cases**: 
@@ -43,7 +43,7 @@
 ### How RabbitMQ is different from Kafka?
 * Kafka is used for high-throughput(millions of writes per sec) while RabbitMQ is for low or moderate load.
 * Kafka retains the messages for configured time, but RabbitMQ doesn't.
-* Kafka is pull based by RabbitMQ is push. RabbitMQ pushes data to consumers.
+* Kafka is pull based but RabbitMQ is push. RabbitMQ pushes data to consumers. Consumers can pull too but not recommended.
 * Kafka only supports TCP while RabbitMQ supports multiple protocols.
 * Kafka is good for streaming, real-time analytics, log aggregation etc, while RabbitMQ is for transactional systems, job queues, and microservices.
 
@@ -51,5 +51,4 @@
 * This feature introduced to provide high-throughput, log-based, persistent messaging similar to Apache Kafka, but overall doesn't work at same scale as Kafka.
 * Stream is like Topic and Partitioning can be does by creating grouping streams under super stream.
 * Supports durability.
-
 
