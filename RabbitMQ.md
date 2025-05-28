@@ -18,12 +18,20 @@
 * **Virtual Host (vhost)**: Provides logical separation for multi-tenant environments, allowing isolation of users, queues, and exchanges within the same broker instance.
    * Each RabbitMQ broker can host multiple virtual hosts (vhosts), and each vhost can contain its own set of exchanges, queues, bindings, and user permissions. e.g. There may be separate vhost for Dev, SIT, UAT on same cluster and each client must know the the which vhost they are connecting to.
 
-How does RabbitMQ works?
+### How does RabbitMQ works?
+* There can be one or more producers and consumers.
+* Fan-out is possible by copying same data to multiple queues.
+* Producers send data to exchange, that routes message to one or more appropriate queues.
+* Messages from one queue can be sent to one or more consumers in round-robin fashion. Broker will wait for consumer to finish processing before next message is sent.
+* If any time consumer goes down in middle, same message will be processed agin through another consumer.
 
 ![image](https://github.com/user-attachments/assets/4a34c4fe-7f63-44ee-a28b-c77fac8b435e)
 
-
-What is RabbitMQ cluster and how does that works?
+### What is RabbitMQ cluster and how does that works?
+* RabbitMQ cluster can be formed by deploying it to multiple nodes.
+* Each node is treated as one broker.
+* Each broker can have muliple vhosts(vistual hosts) for logically separating the queues, exchanges, users etc. (Seperate vhosts for dev,uat etc.).
+* 
 
 ![image](https://github.com/user-attachments/assets/031463b4-ffb6-431a-9c2e-9ab253088b09)
 
