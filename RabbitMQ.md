@@ -47,3 +47,9 @@
 * Kafka only supports TCP while RabbitMQ supports multiple protocols.
 * Kafka is good for streaming, real-time analytics, log aggregation etc, while RabbitMQ is for transactional systems, job queues, and microservices.
 
+### What is a Stream in RabbitMQ?
+* This feature introduced to provide high-throughput, log-based, persistent messaging similar to Apache Kafka, but overall doesn't work at same scale as Kafka.
+* Stream is like Topic and Partitioning can be does by creating grouping streams under super stream.
+* Supports durability.
+
+
