@@ -1,14 +1,15 @@
 ### Common features and differences among Postgres, Oracle, MySQL, SQLServer, YugabyteDB and CockroachDB:
-* All the relational DBs are ACID complaint. Postgres is the most popular open-source relational database.
-* Oracle Enterprise edition natively supports horizontal and Vertical partitioning. 
-* SQLServer and Oracle both support 2PC for single server and distributed transactions. (commit/rollback all transactions in sharded databases).
-* Postgres, MySQL and SQLServer supports vertical partitioning manually, no native support.
-* Postgres, MySQL and SQLServer provides horizontal partitioning (Sharding) using other tools and extensions.
-* While Postgres and MySQL supports full 2PC for single server, it is not supported for distributed transactions across the shards.
-* All DBs support Spatial Queries. 
-* Oracle, MYSQL and Postgres supports Multi-version concurrency(MVCC) while others provide row/table level lock.
-* By default MVCC is not enabled in Oracle. Postgres strictly supports MVCC, it can't be disabled.
-* Oracle and PostgreSQL supports JSON as well.
+<google-sheets-html-origin><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}-->
+Feature | PostgreSQL | MySQL (InnoDB) | SQL Server | Oracle Database | YugabyteDB | CockroachDB
+-- | -- | -- | -- | -- | -- | --
+License | Open-Source (PostgreSQL License) | Open Source (GPL) / Commercial | Microsoft | Oracle | Open Source (Apache 2.0) | CockroachLabs
+Partitioning | Manual,Declarative (RANGE, LIST, HASH) | Manual | No native sharding | Yes, RAC (Real Application Cluster) | Native, Automatic,Declarative (RANGE, LIST, HASH) | Native, Automatic, Declarative (RANGE, LIST, HASH)
+Distributed 2PC | No | No | Yes, using MSDTC Microsoft Distibuted Transaction Coordinator) | Yes | Yes | Yes
+Spatial Features | PostGIS Extension | Limited. | Yes, supports bothGeometry and Geography | Extensive Sapatial capabilities | Not native but, PostGIS-Compatible | Not native but, PostGIS-Compatible
+Concurrency Control | MVCC | MVCC | Pessimistic Locking(Row, table, shared lock) | MVCC + Pessimistic Locking(Row, table, shared lock) | Distributed MVCC + OCC | Distributed MVCC + OCC
+Data Type Support | Extensive (JSONB, UUID, etc.) | JSON, UUID | JSON, XML, UUID | JSON, XML, UUID | JSON, UUID, Arrays | JSON, UUID, Arrays
+
+
 
 ### What is Multi-version concurrency(MVCC)?
 * Multi-version concurrency control (MVCC) is a method used by database systems to manage concurrent access to data, **allowing multiple transactions to read and write data simultaneously without blocking each other**. It achieves this by maintaining multiple versions of each row, allowing each transaction to see a consistent snapshot of the data at the time it started. 
