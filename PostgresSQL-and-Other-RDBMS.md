@@ -5,7 +5,7 @@
 * PostgreSQL, MySQL and SQLServer supports vertical partitioning manually, no native support. 
 * PostgreSQL, MySQL and SQLServer provides horizontal partitioning (Sharding) using other tools and extensions.
 * All DBs support Spatial Queries. 
-* Oracle and PostgreSQL supports Multi-version concurrency(MVCC) while others provide row/table level lock.
+* Oracle, MYSQL and PostgreSQL supports Multi-version concurrency(MVCC) while others provide row/table level lock.
 * By default MVCC is not enabled in Oracle. PostgreSQL strictly supports MVCC, it can't be disabled.
 
 ### What is Multi-version concurrency(MVCC)?
