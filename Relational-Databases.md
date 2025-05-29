@@ -35,10 +35,12 @@ Feature | PostgreSQL | MySQL (InnoDB) | SQL Server | Oracle Database | YugabyteD
 * MVCC allows non-blocking reads by maintaining multiple versions.
 * If conflict is detected during commit, it enforce rollback and retry (re-read/update). 
 * Each row has timestamp and version. **OCC is achieved by matching timestamp and version**.
+* Used in Distributed databased like CockroachDB and YugabyteDB
 
 ### What MVCC + Pessimistic Locking?
 * Allow non-blocking reads by maintaining multiple versions.
 * Locks the transaction/row(s) while being updated. No other process can update while locked.
+* Used in Distributed databased like Postgres and Oracle etc.
 
 ### PostgreSQL Features and Details
 * Postgres is an open-source RDBMS used for Data warehousing, analytics, extensible apps, scientific and academics.
