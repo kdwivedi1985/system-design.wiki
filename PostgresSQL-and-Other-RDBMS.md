@@ -1,4 +1,4 @@
-### Common features and differences among Postgres, Oracle, MySQL, SQLServer:
+### Common features and differences among Postgres, Oracle, MySQL, SQLServer, YugabyteDB and CockroachDB:
 * All the relational DBs are ACID complaint. Postgres is the most popular open-source relational database.
 * Oracle Enterprise edition natively supports horizontal and Vertical partitioning. 
 * SQLServer and Oracle both support 2PC for single server and distributed transactions. (commit/rollback all transactions in sharded databases).
