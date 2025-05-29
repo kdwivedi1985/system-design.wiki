@@ -10,7 +10,7 @@
 * 2PC is Two-Phase Commit in distributed system used to ensure that a transaction across multiple databases or systems either commits completely or rolls back entirely. It ensures ACID complaince.
 
 ### **Optimistic Lock**
-* Optimistic locking assumes that multiple transactions can complete without affecting each other. It allows transactions to proceed without locking the data resources they affect. 
+* Optimistic locking assumes that multiple transactions can complete without affecting each other. It **allows transactions to proceed without locking** the data resources they affect. 
 * Before committing, each transaction verifies that no other transaction has modified the data since it was last read. If a conflict is detected, the transaction is rolled back or retry (re-enforce read/update).
 * It provides better performance.
 
