@@ -2,12 +2,12 @@
 <google-sheets-html-origin><!--td {border: 1px solid #cccccc;}br {mso-data-placement:same-cell;}-->
 Feature | PostgreSQL | MySQL (InnoDB) | SQL Server | Oracle Database | YugabyteDB | CockroachDB
 -- | -- | -- | -- | -- | -- | --
-License | Open-Source (PostgreSQL License) | Open Source (GPL) / Commercial | Microsoft | Oracle | Open Source (Apache 2.0) | CockroachLabs
-Partitioning | Manual,Declarative (RANGE, LIST, HASH) | Manual | No native sharding | Yes, RAC (Real Application Cluster) | Native, Automatic,Declarative (RANGE, LIST, HASH) | Native, Automatic, Declarative (RANGE, LIST, HASH)
-Distributed 2PC | No | No | Yes, using MSDTC Microsoft Distibuted Transaction Coordinator) | Yes | Yes | Yes
-Spatial Features | PostGIS Extension | Limited. | Yes, supports bothGeometry and Geography | Extensive Sapatial capabilities | Not native but, PostGIS-Compatible | Not native but, PostGIS-Compatible
-Concurrency Control | MVCC | MVCC | Pessimistic Locking(Row, table, shared lock) | MVCC + Pessimistic Locking(Row, table, shared lock) | Distributed MVCC + OCC | Distributed MVCC + OCC
-Data Type Support | Extensive (JSONB, UUID, etc.) | JSON, UUID | JSON, XML, UUID | JSON, XML, UUID | JSON, UUID, Arrays | JSON, UUID, Arrays
+**License** | Open-Source (PostgreSQL License) | Open Source (GPL) / Commercial | Microsoft | Oracle | Open Source (Apache 2.0) | CockroachLabs
+**Partitioning** | Manual,Declarative (RANGE, LIST, HASH) | Manual | No native sharding | Yes, RAC (Real Application Cluster) | Native, Automatic,Declarative (RANGE, LIST, HASH) | Native, Automatic, Declarative (RANGE, LIST, HASH)
+**Distributed 2PC** | No | No | Yes, using MSDTC Microsoft Distibuted Transaction Coordinator) | Yes | Yes | Yes
+**Spatial Features** | PostGIS Extension | Limited. | Yes, supports bothGeometry and Geography | Extensive Sapatial capabilities | Not native but, PostGIS-Compatible | Not native but, PostGIS-Compatible
+**Concurrency Control** | MVCC | MVCC | Pessimistic Locking(Row, table, shared lock) | MVCC + Pessimistic Locking(Row, table, shared lock) | Distributed MVCC + OCC | Distributed MVCC + OCC
+**Data Type Support** | Extensive (JSONB, UUID, etc.) | JSON, UUID | JSON, XML, UUID | JSON, XML, UUID | JSON, UUID, Arrays | JSON, UUID, Arrays
 
 
 
