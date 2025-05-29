@@ -16,3 +16,8 @@ Sharding
 PostGIS adds extensive spatial data types and functions, making PostgreSQL a popular choice for GIS and geospatial applications.
 * PostgreSQL is used for Data warehousing, analytics, extensible apps, scientific and academics.
 
+Foreign Data Wrappers (FDW)
+PostgreSQL’s Foreign Data Wrapper (FDW) feature (especially postgres_fdw) allows you to partition tables so that each partition resides on a different PostgreSQL server.
+
+Citus is the most popular extension for sharding PostgreSQL. It transforms PostgreSQL into a distributed database by automatically sharding tables across multiple nodes and parallelizing queries
+
