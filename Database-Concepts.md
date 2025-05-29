@@ -11,7 +11,7 @@
 
 ### **Optimistic Lock**
 * Optimistic locking assumes that multiple transactions can complete without affecting each other. It allows transactions to proceed without locking the data resources they affect. 
-* Before committing, each transaction verifies that no other transaction has modified the data since it was last read. If a conflict is detected, the transaction is rolled back or re-enforce read/update.
+* Before committing, each transaction verifies that no other transaction has modified the data since it was last read. If a conflict is detected, the transaction is rolled back or retry (re-enforce read/update).
 * Supported by MVCC(multi-version concurrency control).
 * It provides better performance.
 
