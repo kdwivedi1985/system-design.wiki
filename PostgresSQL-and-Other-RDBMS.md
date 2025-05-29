@@ -1,5 +1,4 @@
 ### Common features and differences among PostgreSQL, Oracle, MySQL, SQLServer:
-* All DBs are ACID complaint and support referential integrity.
 * All the relational DBs are ACID complaint. PostgreSQL is the most popular open-source relational database.
 * Oracle Enterprise edition natively supports horizontal and Vertical partitioning.
 * PostgreSQL, MySQL and SQLServer supports vertical partitioning manually, no native support. 
@@ -7,13 +6,27 @@
 * All DBs support Spatial Queries. 
 * Oracle, MYSQL and PostgreSQL supports Multi-version concurrency(MVCC) while others provide row/table level lock.
 * By default MVCC is not enabled in Oracle. PostgreSQL strictly supports MVCC, it can't be disabled.
+* Oracle and PostgreSQL supports JSON as well.
 
 ### What is Multi-version concurrency(MVCC)?
-* Multi-version concurrency control (MVCC) is a method used by database systems to manage concurrent access to data, allowing multiple transactions to read and write data simultaneously without blocking each other. It achieves this by maintaining multiple versions of each row, allowing each transaction to see a consistent snapshot of the data at the time it started. 
+* Multi-version concurrency control (MVCC) is a method used by database systems to manage concurrent access to data, **allowing multiple transactions to read and write data simultaneously without blocking each other**. It achieves this by maintaining multiple versions of each row, allowing each transaction to see a consistent snapshot of the data at the time it started. 
 
-A shared lock is a type of database lock that allows multiple transactions to read the same data simultaneously, but prevents any of them from modifying that data until all shared locks are released
+### What is Shared Lock?
+* A shared lock is a type of database lock that allows multiple transactions to read the same data simultaneously, but prevents any of them from modifying that data until all shared locks are released. e.g. Most of RDBMS databases use shared lock for read operations e.g. SQLServer, default Oracle.
 
-### PostgreSQL Feature Details
+### What is row level Lock?
+* A row-level lock is a type of lock used in most of the databases (like Oracle, PostgreSQL, SQL Server, MySQL with InnoDB, etc.) that locks only the specific row(s) being accessed or modified during a transaction. It ensure data consistency and isolation.
+
+* A row-level lock allows read operation in Databases which supports MVCC. e.g. MySQL, Oracle, PostgreSQL.
+
+### What is table level Lock?
+* A table-level lock is a type of database lock that restricts access to an entire table. It blocks both read and write operations on the table based on lock mode. 
+* Generally used in DDL operations (Create, Crop, Alter etc).
+
+### PostgreSQL Features
+* **What are the different data types supported by PostgreSQL**?
+
+* **How does Sharding works in PostgreSQL?**
 PostgreSQL supports spatial through the PostGIS extension.
 Sharding
 PostGIS adds extensive spatial data types and functions, making PostgreSQL a popular choice for GIS and geospatial applications.
@@ -23,4 +36,6 @@ Foreign Data Wrappers (FDW)
 PostgreSQL’s Foreign Data Wrapper (FDW) feature (especially postgres_fdw) allows you to partition tables so that each partition resides on a different PostgreSQL server.
 
 Citus is the most popular extension for sharding PostgreSQL. It transforms PostgreSQL into a distributed database by automatically sharding tables across multiple nodes and parallelizing queries
+
+* **How does simultaneous update works on PostgreSQL?**
 
