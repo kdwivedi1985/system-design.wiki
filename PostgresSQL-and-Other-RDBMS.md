@@ -11,6 +11,7 @@
 ### What is Multi-version concurrency(MVCC)?
 * Multi-version concurrency control (MVCC) is a method used by database systems to manage concurrent access to data, allowing multiple transactions to read and write data simultaneously without blocking each other. It achieves this by maintaining multiple versions of each row, allowing each transaction to see a consistent snapshot of the data at the time it started. 
 
+A shared lock is a type of database lock that allows multiple transactions to read the same data simultaneously, but prevents any of them from modifying that data until all shared locks are released
 
 ### PostgreSQL Feature Details
 PostgreSQL supports spatial through the PostGIS extension.
