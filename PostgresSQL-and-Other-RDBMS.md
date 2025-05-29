@@ -6,9 +6,11 @@
 * PostgreSQL, MySQL and SQLServer provides horizontal partitioning (Sharding) using other tools and extensions.
 * All DBs support Spatial Queries. 
 * Oracle and PostgreSQL supports Multi-version concurrency(MVCC) while others provide row/table level lock.
+* By default MVCC is not enabled in Oracle. PostgreSQL strictly supports MVCC, it can't be disabled.
 
 ### What is Multi-version concurrency(MVCC)?
 * Multi-version concurrency control (MVCC) is a method used by database systems to manage concurrent access to data, allowing multiple transactions to read and write data simultaneously without blocking each other. It achieves this by maintaining multiple versions of each row, allowing each transaction to see a consistent snapshot of the data at the time it started. 
+
 
 ### PostgreSQL Feature Details
 PostgreSQL supports spatial through the PostGIS extension.
