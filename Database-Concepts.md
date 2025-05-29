@@ -7,7 +7,8 @@
 * **Idempotent**- Performing one operation multiple times results in same result. e.g. If a client sends the same "create order" request multiple times due to network retries, an idempotent system will recognize the repeated request (via the unique key) and create only one order, ignoring subsequent duplicates. Unique keys/idempotency tokens (like UUIDs) are often used to ensure idempotency.
 
 ### **2PC (2 Phase Commit)**-
-* 2PC is Two-Phase Commit in distributed system used to ensure that a transaction across multiple databases or systems either commits completely or rolls back entirely. It ensures ACID complaince.
+* 2PC is Two-Phase Commit in distributed system used to ensure that a transaction across multiple databases or systems either commits completely or rolls back entirely. It ensures data consistency and ACID compliance across distributed systems.
+* The drawbacks of 2PC is potential blocking issues, performance overhead, and complexity in handling failures. 
 
 ### **Optimistic Lock**
 * Optimistic locking assumes that multiple transactions can complete without affecting each other. It **allows transactions to proceed without locking** the data resources they affect. 
