@@ -1,8 +1,10 @@
 ### Common features and differences among Postgres, Oracle, MySQL, SQLServer:
 * All the relational DBs are ACID complaint. Postgres is the most popular open-source relational database.
-* Oracle Enterprise edition natively supports horizontal and Vertical partitioning.
-* Postgres, MySQL and SQLServer supports vertical partitioning manually, no native support. 
+* Oracle Enterprise edition natively supports horizontal and Vertical partitioning. 
+* SQLServer and Oracle both support 2PC for single server and distributed transactions. (commit/rollback all transactions in sharded databases).
+* Postgres, MySQL and SQLServer supports vertical partitioning manually, no native support.
 * Postgres, MySQL and SQLServer provides horizontal partitioning (Sharding) using other tools and extensions.
+* While Postgres and MySQL supports full 2PC for single server, it is not supported for distributed transactions across the shards.
 * All DBs support Spatial Queries. 
 * Oracle, MYSQL and Postgres supports Multi-version concurrency(MVCC) while others provide row/table level lock.
 * By default MVCC is not enabled in Oracle. Postgres strictly supports MVCC, it can't be disabled.
@@ -24,18 +26,24 @@
 * Generally used in DDL operations (Create, Crop, Alter etc).
 
 ### PostgreSQL Features and Details
+* Postgres is an open-source RDBMS used for Data warehousing, analytics, extensible apps, scientific and academics.
+* Postgres core provides some features of sharding using FDW (Foreign Data Wrappers), but many core capabilities like distributed 2PC, parallel foreign scan are missing. Foreign scan is sequential at the moment. It is WIP - https://wiki.postgresql.org/wiki/WIP_PostgreSQL_Sharding .
+
+  * **FDW (Foreign Data Wrappers)** - This provides a mechanism to query external/sharded Postgres databases. This enables the bulk of query processing to be done on the foreign server side (Shard) and only the filtered results will be sent back to the parent node. The push down capabilities enable the shards (i.e. foreign servers) to do the heavy lifting, which greatly improves the performance of this feature. 
+    * Distributed joins and transactions are not supports.
+
+* **Citus** is the most popular open-source extension for sharding PostgreSQL. It transforms PostgreSQL into a distributed database by automatically by sharding tables across multiple nodes and supports parallel queries. 
+  * It is also eventual consistent and used single-phase commit. Doesn't support distributed 2PC.
+
 * **What are the different data types supported by Postgres**?
 
 * **How does Sharding works in PostgreSQL (Postgres)?**
-Postgres supports spatial through the PostGIS extension.
+* 
 Sharding
+
+* **How does Geo fensing/ Spatial feature works in Postgres?**
+Postgres supports spatial through the PostGIS extension.
 PostGIS adds extensive spatial data types and functions, making PostgreSQL a popular choice for GIS and geospatial applications.
-* Postgres is used for Data warehousing, analytics, extensible apps, scientific and academics.
-
-Foreign Data Wrappers (FDW)
-PostgreSQL’s Foreign Data Wrapper (FDW) feature (especially postgres_fdw) allows you to partition tables so that each partition resides on a different PostgreSQL server.
-
-Citus is the most popular extension for sharding PostgreSQL. It transforms PostgreSQL into a distributed database by automatically sharding tables across multiple nodes and parallelizing queries
 
 * **How does simultaneous update works on PostgreSQL?**
 
