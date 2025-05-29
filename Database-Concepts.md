@@ -6,6 +6,9 @@
 
 * **Idempotent**- Performing one operation multiple times results in same result. e.g. If a client sends the same "create order" request multiple times due to network retries, an idempotent system will recognize the repeated request (via the unique key) and create only one order, ignoring subsequent duplicates. Unique keys/idempotency tokens (like UUIDs) are often used to ensure idempotency.
 
+### **2PC**-
+* 2PC is Two-Phase Commit in distributed system used to ensure that a transaction across multiple databases or systems either commits completely or rolls back entirely.
+
 ### **OLTP (Online Transaction Processing)**
  * OLTP is used for processing real-time transactions and updates. e.g. Relational databases, used for order, payment processing etc.
 
