@@ -1,4 +1,4 @@
-### Relational Database (RDBMS)- MySQL, PostgreSQL, Oracle
+### Relational Database (RDBMS)- MySQL, PostgreSQL, SQLServer, Oracle
 * ACID Complaint
 * Use when schema is fixed, Referential Integrity and Constraints are need.
 * Supports complex querying
