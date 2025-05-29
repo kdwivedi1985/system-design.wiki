@@ -13,18 +13,32 @@ Feature | PostgreSQL | MySQL (InnoDB) | SQL Server | Oracle Database | YugabyteD
 
 ### What is Multi-version concurrency(MVCC)?
 * Multi-version concurrency control (MVCC) is a method used by database systems to manage concurrent access to data, **allowing multiple transactions to read and write data simultaneously without blocking each other**. It achieves this by maintaining multiple versions of each row, allowing each transaction to see a consistent snapshot of the data at the time it started. 
+* It defines how versions are created, used, and garbage-collected, and how conflicts are resolved.
+
+### What is Row Versioning?
+* It is a mechanism to achieve MVCC. It stores historical versions of rows. Used in SQL Server to achieve MVCC.
+* Row Versioning = Building block for MVCC
+* MVCC = The rules or Full Architecture
 
 ### What is Shared Lock?
 * A shared lock is a type of database lock that allows multiple transactions to read the same data simultaneously, but prevents any of them from modifying that data until all shared locks are released. e.g. Most of RDBMS databases use shared lock for read operations e.g. SQLServer, Oracle without MVCC mode.
 
 ### What is row level Lock?
 * A row-level lock is a type of lock used in most of the databases (like Oracle, Postgres, SQL Server, MySQL with InnoDB, etc.) that locks only the specific row(s) being accessed or modified during a transaction. It ensure data consistency and isolation.
-
 * A row-level lock allows read operation in Databases which supports MVCC. e.g. MySQL, Oracle, Postgres.
 
 ### What is table level Lock?
 * A table-level lock is a type of database lock that restricts access to an entire table. It blocks both read and write operations on the table based on lock mode. 
 * Generally used in DDL operations (Create, Crop, Alter etc).
+
+### What MVCC + OCC?
+* MVCC allows non-blocking reads by maintaining multiple versions.
+* If conflict is detected during commit, it enforce rollback and retry (re-read/update). 
+* Each row has timestamp and version. **OCC is achieved by matching timestamp and version**.
+
+### What MVCC + Pessimistic Locking?
+* Allow non-blocking reads by maintaining multiple versions.
+* Locks the transaction/row(s) while being updated. No other process can update while locked.
 
 ### PostgreSQL Features and Details
 * Postgres is an open-source RDBMS used for Data warehousing, analytics, extensible apps, scientific and academics.
