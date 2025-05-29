@@ -9,6 +9,16 @@
 ### **2PC (2 Phase Commit)**-
 * 2PC is Two-Phase Commit in distributed system used to ensure that a transaction across multiple databases or systems either commits completely or rolls back entirely. It ensures ACID complaince.
 
+### **Optimistic Lock**
+* Optimistic locking assumes that multiple transactions can complete without affecting each other. It allows transactions to proceed without locking the data resources they affect. 
+* Before committing, each transaction verifies that no other transaction has modified the data since it was last read. If a conflict is detected, the transaction is rolled back or re-enforce read/update.
+* Supported by MVCC(multi-version concurrency control).
+* It provides better performance.
+
+### **Pessimistic Lock**
+* Pessimistic locking aims to **prevent conflicts** by acquiring locks before performing operations, allowing only one transaction to access and modify a resource. A lock is acquired on the resource (e.g., a row in a table) before the transaction starts, and the lock is held until the transaction is completed. 
+
+
 ### **OLTP (Online Transaction Processing)**
  * OLTP is used for processing real-time transactions and updates. e.g. Relational databases, used for order, payment processing etc.
 
