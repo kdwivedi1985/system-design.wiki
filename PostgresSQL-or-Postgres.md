@@ -51,6 +51,7 @@
    * **Row-based sharding**: Row-based sharding is the **traditional way** Citus does sharding and is useful for all use cases, especially real-time analytics, time series, & IOT. The data from all tenants is in the same set of tables. Each table has a shardkey / tenant ID column (or equivalent) which acts as the distribution column.
 ****
 ### How high-availability and failure of nodes are handled?
+* HA and Failures setup manually through tools.
 * Citus doesn't provide high availability OOTB, but that can be achieved by integrating with HA tool.
 * If any node goes down, query will not run on that node. If Coordinator is down, complete DB will be down.
 * We can use **streaming replication** + **Patroni or repmgr** for replication and failover. 
@@ -58,30 +59,34 @@
 * It supports both synchronous and asynchronous replication (default). 
 * Asynchronous replication/ **WAL is default** and **faster** writes. With **WAL (Write-Ahead Log)** changes are sent to the standby after they’re written on the primary.
 * Synchronous Replication -The primary waits for confirmation that the standby has received and then commits the transaction. It slows the writes.
+****
 
+### How is region base Shard created in Postgres?
+* Geo/Region based sharding may be required to improve latency, regulatory compliance, and availability.
+* Citus only supports hash based sharding, but geo or range base sharding can be achieved smartly by using a geo-based hash key. e.g. region_code as us, ca, in, be etc.
+* We can achieve geo-sharding manually with following approaches:
+  * 1. **Schema-Based Sharding by Region**- Different tables in different regions.
+  * 2. **Multi-Cluster Approach** - Create completely separate, isolated cluster in each region.
+  * 3. **Custom Shard Placement** Using **Node Racks and pg_dist_node table** - Assign logical region or location to each rack using **noderack** field. noderack='us'.
+       * pg_dist_node table holds meta-data about nodes.e.g. nodename (hostname/ip), groupid, nodeid etc.)
+         - UPDATE pg_dist_node SET noderack = 'eu' WHERE nodename LIKE 'eu-%';
+         - UPDATE pg_dist_node SET noderack = 'us' WHERE nodename LIKE 'us-%';
+       * It's completely customer using schema creation with region and querying like next point.
 
+   * 4. **Choose a Region-Aware Sharding/hash Key**
+       *  No automatic geo routing, instead it is based on where clause -  WHERE region_code = 'X'
+       * CREATE TABLE orders (
+         - id BIGINT,
+         - **region_code** TEXT,     -- e.g., 'us-east', 'eu-west'
+         - customer_id BIGINT,
+         - amount NUMERIC,
+         - order_date TIMESTAMP);
+       * Define distributed table/shard - SELECT create_distributed_table('users', **'region_code'**);
+       * Select- SELECT * FROM orders WHERE region_code = 'us';
+* You can also create sub partitions if there are large tables or sub-regions.
+   - CREATE TABLE orders_us_east PARTITION OF orders FOR VALUES IN ('us-east');
 
-### How is region base Shard created in Postgre?
-Choose a Distribution Column
-Pick a column that represents region (e.g., region_code, country_id, data_center_id).
--- Example: orders table
-CREATE TABLE orders (
-  id BIGINT,
-  region_code TEXT,     -- e.g., 'us-east', 'eu-west'
-  customer_id BIGINT,
-  amount NUMERIC,
-  order_date TIMESTAMP
-);
-
-This makes Citus shard your data based on the region.
-
-SELECT create_distributed_table('orders', 'region_code');
-
-sub-partition large regions
-CREATE TABLE orders_us_east PARTITION OF orders
-  FOR VALUES IN ('us-east');
-
-No automatic geo routing, instead it is based on where clause -  WHERE region_code = 'X'
+****
 
 * **What are the different data types supported by Postgres**?
 
