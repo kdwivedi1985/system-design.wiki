@@ -92,10 +92,6 @@
 
 * **What are the different data types supported by Postgres**?
 
-* **How does Sharding works in PostgreSQL (Postgres)?**
-* 
-Sharding
-
 * **How does Geo fensing/ Spatial feature works in Postgres?**
 Postgres supports spatial through the PostGIS extension.
 PostGIS adds extensive spatial data types and functions, making PostgreSQL a popular choice for GIS and geospatial applications.
