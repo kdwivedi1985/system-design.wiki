@@ -3,13 +3,13 @@
  * **Consistency**- Standardization and uniformity across all the records. Follows predefined set of rules and constraints. e.g. schema, pk, foreign key, unique key and not null constraint etc.
  * **Isolation**- Each concurrent transactions is executed independently and maintains consistence snapshot of data. It handles the race condition. 
  * **Durability**- The permanent storage after commit.
-
+****
 * **Idempotent**- Performing one operation multiple times results in same result. e.g. If a client sends the same "create order" request multiple times due to network retries, an idempotent system will recognize the repeated request (via the unique key) and create only one order, ignoring subsequent duplicates. Unique keys/idempotency tokens (like UUIDs) are often used to ensure idempotency.
-
+****
 ### **2PC (2 Phase Commit)**-
 * 2PC is Two-Phase Commit in distributed system used to ensure that a transaction across multiple databases or systems either commits completely or rolls back entirely. It ensures data consistency and ACID compliance across distributed systems.
 * The drawbacks of 2PC is potential blocking issues, performance overhead, and complexity in handling failures. 
-
+****
 ### **Optimistic Lock**
 * Optimistic locking assumes that multiple transactions can complete without affecting each other. It **allows transactions to proceed without locking** the data resources they affect. 
 * Before committing, each transaction verifies that no other transaction has modified the data since it was last read. If a conflict is detected, the transaction is rolled back or retry (re-enforce read/update).
@@ -17,20 +17,20 @@
 
 ### **Pessimistic Lock**
 * Pessimistic locking aims to **prevent conflicts** by acquiring locks before performing operations, allowing only one transaction to access and modify a resource. A lock is acquired on the resource (e.g., a row in a table) before the transaction starts, and the lock is held until the transaction is completed. 
-
+****
 
 ### **OLTP (Online Transaction Processing)**
  * OLTP is used for processing real-time transactions and updates. e.g. Relational databases, used for order, payment processing etc.
 
 ### **OLAP (Online Analytical Processing)**
  * OLAP is used for complex data analytics and reporting. It is read-heavy and batch oriented. Uses Relational Db, multiple dimensional(such as time, geography, and product categories etc.)Db or Hybrid. e.g. Snowflake, Redshift etc. mainly used for Business Intelligence and Data warehousing.
-
+****
 ### **CAP(Consistency, Availability and Partition tolerance) Theorem**
 * CAP theorem helps selecting and designing distributed databases. At a time only one of the two properties are guaranteed. The tradeoff between partition is relevant during **network partitions** or **failures**.
 * If network partition happens choose between Availability and Consistency.
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/9ed418d9-7fdd-4f1e-b3cf-c540816fe86b" />
-
+****
 ### **PACELC(Partitioning, Availability, Consistency --ELSE-- Latency, Consistency) Theorem**
  * It is an extension to CAP theorem, considers extra element : **Latency**.
  * In case of network partitioning, distributed systems must choose between Consistency and Availability. (Same as CAP)
@@ -38,7 +38,7 @@
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/1b1cb949-6341-4eee-8412-5b4bd5226900" />
 
-
+****
 ### **Database Partitioning**
  * **Vertical Partitioning** : Column based split. e.g. In the user table if user_id and passwords are frequently accessed. Create a separate partitionfor that.Vertical partitioning means splitting a table into multiple tables by columns.
 
@@ -71,7 +71,7 @@
    * We can have completely separate shards for all data but always better to go with sharding for large growing tables instead of complete schema, that will overkill the resources.
 
   * Use sharding when you are dealing with read/write heavy systems
-
+****
 ### **Multi-Tenant Database**
  * In general, Multi-tenant is an architectural style in cloud applications.
  * A tenant is typically a customer or client in a Software-as-a-Service (SaaS) application. Each tenant could be an organization, company, or user group.
@@ -90,3 +90,4 @@
   * Use multi-tenant + sharding when you have thousands of tenant
 
 <img width="600" alt="image" src="https://github.com/user-attachments/assets/703ff94f-915f-4baf-86ee-5d0c577c1d5e" />
+****
