@@ -1,5 +1,5 @@
 **Zookeeper is open-source distributed in-memory coordination service. It is used for handling deadlocks and race condition in distributed applications. It provides high performance, highly available, and follows strictly ordered access.**
-
+****
 **How does Zookeeper works?**
 * It stores data in hierarchical namespace(e.g.directory path) which is organized similarly to a standard file system. Namespaces consists of data registers called znodes (e.g.files). **It maintains data in byte array upto 1MB. You can serialize JSON, YAML or properties.**
 * Zookeeper is replicated for failover (min 3 nodes)- called ensemble.
@@ -13,6 +13,7 @@
 
 <img width="1096" alt="image" src="https://github.com/user-attachments/assets/a2706c5b-bc3b-4a79-acb2-f439985b2a25" />
 
+****
 **How does leader section happens when leader goes down or ensemble starts?**
 * Zookeeper uses heart-beat check between leader and followers. If leader doesn't respond in given time, is treated as down and new leader slection is initiated using ZAB(Zookeeper Atomic Broadcast) Protocol. 
 * ZAB works based on voting and consistency, all nodes present themself as leader and the node which has most up-to date data is selected as leader and others become followers.
