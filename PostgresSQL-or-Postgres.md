@@ -25,7 +25,9 @@
 ### How does Citus Sharding works in Postgres?
   * By default Citus supports only hash base sharding, range based sharding is not supported.
   * Citus supports **distributed joins** across shards and nodes if tables are sharded on the same key.
-  * Some small reference tables can be replicated in all shards to support local joins. **Local joins will have better performance.**  e.g. country table. e.g. SELECT create_reference_table('products');
+  * Some small reference tables can be replicated in all shards to support local joins. **Local joins will have better performance.**  e.g. country table. e.g. SELECT **create_reference_table**('country');
+    * Create **create_reference_table** will replicate table to all the shards synchronously, but you should only do it for small master data tables. If new data is inserted, it will synchronously commit that in all shards to main consistency.
+
   * **Sharding example**
     * Distribute orders table by customer_id-
       * SELECT create_distributed_table('orders', 'customer_id');
