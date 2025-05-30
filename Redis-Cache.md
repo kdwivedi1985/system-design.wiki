@@ -1,5 +1,4 @@
 # How does Redis works?
-
 **Redis is open-source in-memory key-value data store. It provide fast access to frequently read/cached data.**
 * Stores data as String, list, set, hashes, bitmap etc.
 * Redis clusters are built based on primary and secondary (slave/replicas) based architecture for high availability. 
@@ -36,13 +35,13 @@ This gives a number between 0 and 16383 — the hash slot. and data will be stor
 
 ![AD_4nXdTLQNxu-lOzFlMfgPpLHLyLbZg6-1AQKuif6KDFAQcQxjVwrzJuiuWdM9GaP8jlBPogtpXdfj3_bCtFUnYL8L4b-aJ6ho6Z5wA1blIWfRL6Yga9W7YC810](https://github.com/user-attachments/assets/1abf3776-dc07-4f0d-8377-0bde00fd2b1f)
 
-
+****
 **How does Redis holds meta-data about nodes and find the respective node?**
 * In the redis cluster each shard holds the meta-data about itself and other nodes. When the client makes the first call, that goes to any random node, and it responds with all the details about hash-slots and nodes. Then client makes a call to the respective shard for retrieval/write.
-
+****
 **Does Redis supports custom partitoning e.g. range-based, geo-based?**
 Custom partitioning at single Redis cluster is not supported. You need to build separate clusters and handle the partitioning logic at application layer. e.g. If you have a cluster of 8 nodes. It will use internal hash-slot mechanism for data distribution. This can't be chnaged.
-
+****
 **How are atomic transactions handled in Redis?**
 * Redis command like SET, GET, INCR, DECR, LPOP, etc. are fully atomic. There are pop, increase, decrese etc.
 * Redis support batch processing and (LUA)light weight scripting as well. Lua is better as it is scripting which handles conditions etc. Good for use cases like inventory updates
@@ -65,11 +64,11 @@ Custom partitioning at single Redis cluster is not supported. You need to build 
 * Lua script can be written as String in code and pass to Redis. e.g.
   Object result = jedis.eval(luaScript, Collections.singletonList(key), Collections.emptyList());
 
-
+****
 **Redis Distributed lock?**
 * Redis provides Readlock (Distributed locking algoritm) for distributed nodes, redundancy or multi-DC clusters for failover. 
 * If one node holding the lock goes down, lock will be lost. Redlock handles that by acquiring the lock by different unique values at multiple nodes. it uses quorum consensus to manage locks safely.
-
+****
 **What is geo spatial feature in Redis?**
 * Redis’s geospatial feature allows you to store, index, and query geographic locations (longitude/latitude points) efficiently. This is especially useful for applications like location-based services, ride-sharing, delivery tracking, or finding nearby places (e.g., restaurants, stores). It is supported from 3.2+.
 * Geospatial commands: GEOADD, GEODIST, GEOSEARCH
@@ -79,11 +78,11 @@ Custom partitioning at single Redis cluster is not supported. You need to build 
   --Find all locations within 5 miles of chicago--
   GEOSEARCH locations FROM Chicago 14.361219 36.115246 BYRADIUS 5 mi
 
-## Use redis for : 
+#### Use redis for : 
 * caching the frequently accessed items 
 * distributed locking
 * geospatial/ location based query 
 * inventory updates scenarios etc.
 
-
+****
 ---**MemCache**---
