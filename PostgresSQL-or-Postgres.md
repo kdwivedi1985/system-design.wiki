@@ -102,24 +102,3 @@ PostGIS adds extensive spatial data types and functions, making PostgreSQL a pop
 
 
 
-To handle millions of web requests, raw PostgreSQL is not enough on its own. You’ll likely need:
-
-✅ 1. Connection Pooling
-Use PgBouncer or Pgpool-II to manage thousands of app connections efficiently.
-
-✅ 2. Indexing
-Proper indexes (e.g., btree, GIN, GIN/JSONB) are critical for fast lookups and filtering.
-
-✅ 3. Read Replicas
-Use replication to scale reads across multiple PostgreSQL nodes.
-
-✅ 4. Caching Layer
-Add Redis or Memcached for hot data to reduce DB load.
-
-✅ 5. Partitioning & Sharding
-Partition large tables (e.g., by time or region) using native partitioning.
-
-For very large scale, consider sharding (Citus, or manual).
-
-
-
