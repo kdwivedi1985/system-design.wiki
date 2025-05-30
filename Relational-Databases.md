@@ -48,9 +48,56 @@ Feature | PostgreSQL | MySQL (InnoDB) | SQL Server | Oracle Database | YugabyteD
 
   * **FDW (Foreign Data Wrappers)** - This provides a mechanism to query external/sharded Postgres databases. This enables the bulk of query processing to be done on the foreign server side (Shard) and only the filtered results will be sent back to the parent node. The push down capabilities enable the shards (i.e. foreign servers) to do the heavy lifting, which greatly improves the performance of this feature. 
     * Distributed joins and transactions are not supports.
+    * It ties push down Select, Where clause, Joins between tables on same sever, projection (select columns), aggregation, upate/delete, order by etc.
+    * Query execution is sequential at the moment.
+    * Doesn't help with horizontal write scalability
 
-* **Citus** is the most popular open-source extension for sharding PostgreSQL. It transforms PostgreSQL into a distributed database by automatically by sharding tables across multiple nodes and supports parallel queries. 
+* **Postgres Native Partitioning - Vertical**
+    * CREATE TABLE sales (
+        id SERIAL,
+        region TEXT,
+        sale_date DATE,
+        amount NUMERIC
+      ) PARTITION BY RANGE (sale_date);
+
+* **Citus** is the most popular open-source extension for sharding PostgreSQL. It transforms PostgreSQL into a distributed database by automatically sharding tables across multiple nodes and supports parallel queries. 
   * It is also eventual consistent and used single-phase commit. Doesn't support distributed 2PC.
+  * Choose Citus over FDW if Sharding the database. It is production grade. 
+  * It provides one logical view- We can write simple SQL, Citus autmatically manage shards, while FDW needs us to write remote connections and joins.
+  * High write/read throughput and parallel execution.
+
+### How does Sharding works in Postgres?
+  * Some small reference tables can be replicated in all shards to support joins e.g. country table. e.g. SELECT create_reference_table('products');
+  * By default Citus supports only hash base sharding, range based sharding is not supported
+  
+  * **Sharding example - distribute orders table by customer_id**
+    * SELECT create_distributed_table('orders', 'customer_id');
+
+  * **Query normally**
+    * SELECT * FROM orders WHERE customer_id = 50;
+    * Citus automatically routes that query to the worker node holding the shard for customer_id = 50.
+
+### How is region base Shard created in Postgre?
+Choose a Distribution Column
+Pick a column that represents region (e.g., region_code, country_id, data_center_id).
+-- Example: orders table
+CREATE TABLE orders (
+  id BIGINT,
+  region_code TEXT,     -- e.g., 'us-east', 'eu-west'
+  customer_id BIGINT,
+  amount NUMERIC,
+  order_date TIMESTAMP
+);
+
+This makes Citus shard your data based on the region.
+
+SELECT create_distributed_table('orders', 'region_code');
+
+sub-partition large regions
+CREATE TABLE orders_us_east PARTITION OF orders
+  FOR VALUES IN ('us-east');
+
+No automatic geo routing, instead it is based on where clause -  WHERE region_code = 'X'
 
 * **What are the different data types supported by Postgres**?
 
@@ -85,19 +132,5 @@ Partition large tables (e.g., by time or region) using native partitioning.
 
 For very large scale, consider sharding (Citus, or manual).
 
-Native Partitioning - Veritical
-CREATE TABLE sales (
-  id SERIAL,
-  region TEXT,
-  sale_date DATE,
-  amount NUMERIC
-) PARTITION BY RANGE (sale_date);
 
 
-Citus->
--- Distribute orders table by customer_id
-SELECT create_distributed_table('orders', 'customer_id');
-
--- Query normally
-SELECT * FROM orders WHERE customer_id = 42;
-Citus automatically routes that query to the worker node holding the shard for customer_id = 42.
