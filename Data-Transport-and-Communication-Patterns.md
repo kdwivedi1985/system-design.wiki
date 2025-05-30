@@ -1,6 +1,6 @@
 ### Synchronous- Request-Response/ One-to-One/ Point-to-Point/ (Client-Server):
 * One component(Client) sends a request and waits for a response. 
-
+****
 ### Asynchronous Communication:
 * Message Queue, Pub/Sub, Even Streaming, Change Data Capture(CDC), Event Bus, Saga, Workflow orchestration, Notification systems are different applications or use cases of Asynchronous Communication.
 
@@ -13,9 +13,8 @@
 
 * #### Batch Processing:
   * Job Scheduling/ Workflow Orchestration - Use Custom logic or Snaplogic, Dell Boomi, mulesoft etc for workflow orchestration.
-
+****
 ### Different terminologies used by different integration platforms. Here are few common once:
-
 * #### Enterprise Service Bus:
   * ESB acts a bus, which transports data between system. It facilitates real-time data exchange between systems within org. It enables SOA (Service Oriented Architecture). Acts as bridge with different communication protocols eb. SOAP-to-REST etc. (ETL is for async transfer)
 Used in Mulesoft. It is central backbone for integration between systems.
