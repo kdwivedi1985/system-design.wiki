@@ -21,7 +21,7 @@
   * Choose Citus over FDW if Sharding the database. It is production grade. 
   * It provides one logical view- We can write simple SQL, Citus autmatically manage shards, while FDW needs us to write remote connections and joins.
   * High write/read throughput and **parallel execution**.
-
+****
 ### How does Citus Sharding works in Postgres?
   * By default Citus supports only hash base sharding, range based sharding is not supported.
   * Citus supports distributed joins across shards and nodes if tables are sharded on the same key.
@@ -34,19 +34,32 @@
         * Citus automatically routes that query to the worker node holding the shard for customer_id = 50.
 
 ![image](https://github.com/user-attachments/assets/01ac513b-deab-4510-bbf1-170b32112c22)
-
-### How is Postgre cluster is setup with Citus?
+****
+### How Postgres Sharding is setup with Citus?
 * Let's say we have 4 nodes. 1 node will will setup as coordinator/controller, other 3 will be the worker nodes.
 * Each node will require Postgre + Citus installation
+* Coordinator hold the meta-data about shards and work nodes store the actual data.
 * By Default Citus creates 32 shards and those will be distributed among 3 shards. e.g.
   * node 1:  11 shards (1- 11) 
   * node 1:  11 shards (12- 22) 
   * node 1:  10 shards (23- 32) 
-  * It means if shards are created based on custom_id, hash value for shard 1 -11 will be saved in node 1
-* **There are 2 ways to setup Shards in Postgres with Citus**:
-   * **Schema-based sharding**: Schema-based sharding is easier to use since you don’t need a distribution key.** Good for multi-tenant SaaS** & **microservices**. Each tenant has a separate schema with its own set of tables, in the same database. The benefits is **cross-queries** across shards and **centralized management** (Monitoring and backup).
+  * It means if shards are created based on custom_id, hash value for shard 1 -11 will be saved in node 1.
 
-   * **Row-based sharding**: Row-based sharding is the traditional way Citus does sharding and is useful for all use cases, especially real-time analytics, time series, & IOT. The data from all tenants is in the same set of tables. Each table has a shardkey / tenant ID column (or equivalent) which acts as the distribution column.
+* **There are 2 ways to setup Shards in Postgres with Citus**:
+   * **Schema-based sharding**: Schema-based sharding is easier to use since you don’t need a distribution key.** Good for multi-tenant SaaS** & **microservices**. Each tenant has a separate schema with its own set of tables, in the same database. The benefits is **cross-queries** across shards and **centralized management** (Monitoring and backup). e.g. Shard1- tanentid, user, customer, contact tables and Shard2- tanentid, product, price, catalog tables
+
+   * **Row-based sharding**: Row-based sharding is the **traditional way** Citus does sharding and is useful for all use cases, especially real-time analytics, time series, & IOT. The data from all tenants is in the same set of tables. Each table has a shardkey / tenant ID column (or equivalent) which acts as the distribution column.
+****
+### How high-availability and failure of nodes are handled?
+* Citus doesn't provide high availability OOTB, but that can be achieved by integrating with HA tool.
+* If any node goes down, query will not run on that node. If Coordinator is down, complete DB will be down.
+* We can use **streaming replication** + **Patroni or repmgr** for replication and failover. 
+* Keep at-least one primary and stand by for coordinator and same for worker nodes (Primary and Standby).
+* It supports both synchronous and asynchronous replication (default). 
+* Asynchronous replication/ **WAL is default** and **faster** writes. With **WAL (Write-Ahead Log)** changes are sent to the standby after they’re written on the primary.
+* Synchronous Replication -The primary waits for confirmation that the standby has received and then commits the transaction. It slows the writes.
+
+
 
 ### How is region base Shard created in Postgre?
 Choose a Distribution Column
