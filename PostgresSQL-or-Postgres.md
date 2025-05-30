@@ -24,13 +24,29 @@
 
 ### How does Citus Sharding works in Postgres?
   * By default Citus supports only hash base sharding, range based sharding is not supported.
-  * Some small reference tables can be replicated in all shards to support joins e.g. country table. e.g. SELECT create_reference_table('products');
+  * Citus supports distributed joins across shards and nodes if tables are sharded on the same key.
+  * Some small reference tables can be replicated in all shards to support local joins. **Local joins will have better performance.**  e.g. country table. e.g. SELECT create_reference_table('products');
   * **Sharding example**
     * Distribute orders table by customer_id-
       * SELECT create_distributed_table('orders', 'customer_id');
     * Query normally-
       * SELECT * FROM orders WHERE customer_id = 50;
         * Citus automatically routes that query to the worker node holding the shard for customer_id = 50.
+
+![image](https://github.com/user-attachments/assets/01ac513b-deab-4510-bbf1-170b32112c22)
+
+### How is Postgre cluster is setup with Citus?
+* Let's say we have 4 nodes. 1 node will will setup as coordinator/controller, other 3 will be the worker nodes.
+* Each node will require Postgre + Citus installation
+* By Default Citus creates 32 shards and those will be distributed among 3 shards. e.g.
+  * node 1:  11 shards (1- 11) 
+  * node 1:  11 shards (12- 22) 
+  * node 1:  10 shards (23- 32) 
+  * It means if shards are created based on custom_id, hash value for shard 1 -11 will be saved in node 1
+* **There are 2 ways to setup Shards in Postgres with Citus**:
+   * **Schema-based sharding**: Schema-based sharding is easier to use since you don’t need a distribution key.** Good for multi-tenant SaaS** & **microservices**. Each tenant has a separate schema with its own set of tables, in the same database. The benefits is **cross-queries** across shards and **centralized management** (Monitoring and backup).
+
+   * **Row-based sharding**: Row-based sharding is the traditional way Citus does sharding and is useful for all use cases, especially real-time analytics, time series, & IOT. The data from all tenants is in the same set of tables. Each table has a shardkey / tenant ID column (or equivalent) which acts as the distribution column.
 
 ### How is region base Shard created in Postgre?
 Choose a Distribution Column
