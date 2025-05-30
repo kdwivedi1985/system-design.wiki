@@ -25,3 +25,4 @@ Used in Mulesoft. It is central backbone for integration between systems.
 producer and one or more consumers asynchronously.
 Used in Kafka, RabbitMQ, ActiveMQ. It is like Hub-and-Spoke. Acts as central hub which routes messages between producers and consumers.
   * **Use case- Simple decoupling, event distribution or queuing.**
+****
