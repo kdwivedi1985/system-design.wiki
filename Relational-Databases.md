@@ -13,12 +13,12 @@ Feature | PostgreSQL | MySQL (InnoDB) | SQL Server | Oracle Database | YugabyteD
 
 ### What is Multi-version concurrency(MVCC)?
 * Multi-version concurrency control (MVCC) is a method used by database systems to manage concurrent access to data, **allowing multiple transactions to read and write data simultaneously without blocking each other**. It achieves this by maintaining multiple versions of each row, allowing each transaction to see a consistent snapshot of the data at the time it started. 
-* It defines how versions are created, used, and garbage-collected, and how conflicts are resolved.
+* It defines how versions are created, used, garbage-collected, and how conflicts are resolved.
 
 ### What is Row Versioning?
 * It is a mechanism to achieve MVCC. It stores historical versions of rows. Used in SQL Server to achieve MVCC.
 * Row Versioning = Building block for MVCC
-* MVCC = The rules or Full Architecture
+* MVCC = The rules or Full Architecture (create, use, garbage-collected, and resolve conflicts of versioning)
 
 ### What is Shared Lock?
 * A shared lock is a type of database lock that allows multiple transactions to read the same data simultaneously, but prevents any of them from modifying that data until all shared locks are released. e.g. Most of RDBMS databases use shared lock for read operations e.g. SQLServer, Oracle without MVCC mode.
@@ -43,7 +43,7 @@ Feature | PostgreSQL | MySQL (InnoDB) | SQL Server | Oracle Database | YugabyteD
 * Used in Distributed databased like Postgres and Oracle etc.
 
 ### PostgreSQL Features and Details
-* Postgres is an open-source RDBMS used for Data warehousing, analytics, extensible apps, scientific and academics.
+* Postgres is an open-source RDBMS used for Data warehousing, analytics, high-traffic web apps, scientific and academics.
 * Postgres core provides some features of sharding using FDW (Foreign Data Wrappers), but many core capabilities like distributed 2PC, parallel foreign scan are missing. Foreign scan is sequential at the moment. It is WIP - https://wiki.postgresql.org/wiki/WIP_PostgreSQL_Sharding .
 
   * **FDW (Foreign Data Wrappers)** - This provides a mechanism to query external/sharded Postgres databases. This enables the bulk of query processing to be done on the foreign server side (Shard) and only the filtered results will be sent back to the parent node. The push down capabilities enable the shards (i.e. foreign servers) to do the heavy lifting, which greatly improves the performance of this feature. 
@@ -64,3 +64,40 @@ PostGIS adds extensive spatial data types and functions, making PostgreSQL a pop
 
 * **How does simultaneous update works on PostgreSQL?**
 
+
+
+To handle millions of web requests, raw PostgreSQL is not enough on its own. You’ll likely need:
+
+✅ 1. Connection Pooling
+Use PgBouncer or Pgpool-II to manage thousands of app connections efficiently.
+
+✅ 2. Indexing
+Proper indexes (e.g., btree, GIN, GIN/JSONB) are critical for fast lookups and filtering.
+
+✅ 3. Read Replicas
+Use replication to scale reads across multiple PostgreSQL nodes.
+
+✅ 4. Caching Layer
+Add Redis or Memcached for hot data to reduce DB load.
+
+✅ 5. Partitioning & Sharding
+Partition large tables (e.g., by time or region) using native partitioning.
+
+For very large scale, consider sharding (Citus, or manual).
+
+Native Partitioning - Veritical
+CREATE TABLE sales (
+  id SERIAL,
+  region TEXT,
+  sale_date DATE,
+  amount NUMERIC
+) PARTITION BY RANGE (sale_date);
+
+
+Citus->
+-- Distribute orders table by customer_id
+SELECT create_distributed_table('orders', 'customer_id');
+
+-- Query normally
+SELECT * FROM orders WHERE customer_id = 42;
+Citus automatically routes that query to the worker node holding the shard for customer_id = 42.
