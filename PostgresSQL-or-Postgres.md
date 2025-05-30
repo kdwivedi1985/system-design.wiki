@@ -46,7 +46,7 @@
   * It means if shards are created based on custom_id, hash value for shard 1 -11 will be saved in node 1.
 
 * **There are 2 ways to setup Shards in Postgres with Citus**:
-   * **Schema-based sharding**: Schema-based sharding is easier to use since you don’t need a distribution key.** Good for multi-tenant SaaS** & **microservices**. Each tenant has a separate schema with its own set of tables, in the same database. The benefits is **cross-queries** across shards and **centralized management** (Monitoring and backup). e.g. Shard1- tanentid, user, customer, contact tables and Shard2- tanentid, product, price, catalog tables
+   * **Schema-based sharding**: Schema-based sharding is easier to use since you don’t need a distribution key. **Good for multi-tenant SaaS** & **microservices**. Each tenant has a separate schema with its own set of tables, in the same database. The benefits is **cross-queries** across shards and **centralized management** (Monitoring and backup). e.g. Shard1- tanentid, user, customer, contact tables and Shard2- tanentid, product, price, catalog tables
 
    * **Row-based sharding**: Row-based sharding is the **traditional way** Citus does sharding and is useful for all use cases, especially real-time analytics, time series, & IOT. The data from all tenants is in the same set of tables. Each table has a shardkey / tenant ID column (or equivalent) which acts as the distribution column.
 ****
