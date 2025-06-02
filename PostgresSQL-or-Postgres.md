@@ -92,15 +92,24 @@
 
 * **What are the different data types supported by Postgres**?
   * Apart form regular data types for text, numbers etc, Postgres supports following data types:
-    * UUID: Universally Unique Identifiers
-    * Array: Arrays of any non-array type
-    * JSON: json, jsonb
-    * Binary: bytea
-    * Monetary: money
-    * Enumerated: enum
-    * Geometric: point, line, lseg, box, path, polygon, circle
-    * Network address: cidr, inet, macaddr
-    * Special types: tsvector, tsquery, xml, hstore, etc
+    * **UUID**: Universally Unique Identifiers- 128-bit unique random non-sequential values. In Sharded cluster collision may happen but chances are rare.
+    * **Array**: Can hold Arrays of any non-array type, and also search the value
+       * CREATE TABLE sal_emp (mobile_number text[], schedule text[][])
+       * SELECT mobile_number[1] FROM customer_details
+    * **JSON**: json, jsonb
+       * **JSON**: Stores JSON data as plain text, and retrieved as exact text it was retrieved.
+       * **JSONB**: Stores JSON data in a **decomposed binary format**. This allows for efficient indexing and querying, making jsonb the preferred choice for most applications.
+       * Filters and comparisons and queries can be made on Json and jsonb. jsonb supports robust comparison and containment operators. json can be compared as text, but this is less reliable.
+       * CREATE TABLE products (id serial PRIMARY KEY, attributes **jsonb**);
+       * INSERT INTO products (attributes) VALUES ('{"color": "red", "size": "M"}'), ('{"color": "blue"}');
+       * SELECT * FROM products WHERE attributes->>'size' = 'M';
+       * SELECT * FROM products WHERE attributes @> '{"color": "blue", "size": "L"}';
+    * **Binary**: bytea
+    * **Monetary**: money
+    * **Enumerated**: enum
+    * **Geometric**: point, line, lseg, box, path, polygon, circle
+    * **Network address**: cidr, inet, macaddr
+    * **Special types**: tsvector, tsquery, xml, hstore, etc
 
 
 * **How does Geo fensing/ Spatial feature works in Postgres?**
