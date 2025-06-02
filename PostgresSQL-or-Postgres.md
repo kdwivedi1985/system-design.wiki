@@ -91,6 +91,17 @@
 ****
 
 * **What are the different data types supported by Postgres**?
+  * Apart form regular data types for text, numbers etc, Postgres supports following data types:
+    * UUID: Universally Unique Identifiers
+    * Array: Arrays of any non-array type
+    * JSON: json, jsonb
+    * Binary: bytea
+    * Monetary: money
+    * Enumerated: enum
+    * Geometric: point, line, lseg, box, path, polygon, circle
+    * Network address: cidr, inet, macaddr
+    * Special types: tsvector, tsquery, xml, hstore, etc
+
 
 * **How does Geo fensing/ Spatial feature works in Postgres?**
 Postgres supports spatial through the PostGIS extension.
