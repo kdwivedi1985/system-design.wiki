@@ -99,14 +99,14 @@
     * **JSON**: json, jsonb
        * **JSON**: Stores JSON data as plain text, and retrieved as exact text it was retrieved.
        * **JSONB**: Stores JSON data in a **decomposed binary format**. This allows for efficient indexing and querying, making jsonb the preferred choice for most applications.
-       * Filters and comparisons and queries can be made on Json and jsonb. jsonb supports robust comparison and containment operators. json can be compared as text, but this is less reliable.
-       * CREATE TABLE products (id serial PRIMARY KEY, attributes **jsonb**);
-       * INSERT INTO products (attributes) VALUES ('{"color": "red", "size": "M"}'), ('{"color": "blue"}');
-       * SELECT * FROM products WHERE attributes->>'size' = 'M';
-       * SELECT * FROM products WHERE attributes @> '{"color": "blue", "size": "L"}';
-    * **Binary**: bytea
-    * **Monetary**: money
-    * **Enumerated**: enum
+       * Filters, comparisons and queries can be made on Json and jsonb. jsonb supports robust comparison and containment operators. json can be compared as text, but this is less reliable.
+          * CREATE TABLE products (id serial PRIMARY KEY, attributes **jsonb**);
+          * INSERT INTO products (attributes) VALUES ('{"color": "red", "size": "M"}'), ('{"color": "blue"}');
+          * SELECT * FROM products WHERE attributes->>'size' = 'M';
+          * SELECT * FROM products WHERE attributes @> '{"color": "blue", "size": "L"}';
+    * **Binary**: bytea- Stores binary data using the BYTEA data type.
+    * **Monetary**: money- Stores currency amounts.
+    * **Enumerated**: enum- It is custom data types that consist of a static, predefined set of values with a specific order.
     * **Geometric**: point, line, lseg, box, path, polygon, circle
     * **Network address**: cidr, inet, macaddr
     * **Special types**: tsvector, tsquery, xml, hstore, etc
