@@ -112,14 +112,40 @@
     * **Special types**: tsvector (Lexeme vector for full-text search), tsquery- Text Search Query (SELECT * FROM docs WHERE document @@ to_tsquery('search')), xml, hstore (Key-value pairs (string-to-string)), etc.
 
     * PostgreSQL supports searching XML attributes (via XPath), hstore key-value pairs (with operators and indexes), and full-text search on tsvector columns (using tsquery and indexes).
-    * tsquery enables complex, efficient full-text queries and indexing.
+    * **tsquery** enables complex, efficient full-text queries and indexing.
     * PostgreSQL can replace Elasticsearch for many moderate search needs, but Elasticsearch is still better for advanced, large-scale, or distributed search scenarios.
-
+****
 * **How does Geo fensing/ Spatial feature works in Postgres?**
-Postgres supports spatial through the PostGIS extension.
-PostGIS adds extensive spatial data types and functions, making PostgreSQL a popular choice for GIS and geospatial applications.
-
+   * Geofencing is the process of defining virtual geographic boundaries (geo-fences) and determining whether objects (such as people, vehicles, or devices) are inside or outside these boundaries. 
+   * In Postgres geofensing is acheived through the **PostGIS** extension. PostGIS adds extensive spatial data types and functions, making PostgreSQL a popular choice for GIS and geospatial applications.
+   * PostGIS uses **Spatial Index** for efficient querying.
+   * PostGIS uses GiST (Generalized Search Tree) or SP-GiST indexes on geometry/geography columns for fast spatial queries.
+   * Spatial Functions:
+     * ST_Contains(geom, point): Checks if a point is inside a polygon or other geometry.
+     * ST_Within(point, geom): Checks if a point is within a given geometry.
+     * ST_DWithin(geog1, geog2, radius): Checks if two geometries are within a specified distance (useful for circular geofences).
+     * ST_Intersects(geom1, geom2): Checks if two geometries overlap
+   * GIST and SPGIST index are created explicitly by the user using the CREATE INDEX statement.
+     * CREATE INDEX index_name ON table_name USING GIST (column_name);
+     * CREATE INDEX index_name ON table_name USING SPGIST (column_name);
+****
+* **How does GIS and SP-GIS work?**
+   * GiST (Generalized Search Tree)- GiST is a flexible, general-purpose indexing framework. Internally, it works on balance tree (e.g.  R-tree, ensures logarithmic time complexity for insertion, deletion, and search etc. regardless of the initial shape of the tree). 
+      * Nodes can overlap, good for overlapping data.
+      * Support K-NN (K-Nearest Neighbor) for search.
+      * Good for large dataset. Fits well for Uber like usecases.
+   * SP-GiST (Space-Partitioned Generalized Search Tree)- SP-GiST is designed for partitioned search trees, such as quad-trees, k-d trees, and radix trees (tries). It recursively splits the search space into non-overlapping subdomains, resulting in non-balanced trees. 
+     * SP-GiST makes search faster and more efficient and it is particularly **effective for data that can be naturally partitioned non- overlapping**, such as uniformly distributed points or data with natural clustering.
+     * SP-GiST also support K-NN.
+     * Fast for smaller or uniformly distributed datasets, but can degrade with large, overlapping data.
+****
 * **How does simultaneous update works on PostgreSQL?**
+   * MVCC ensures each transaction sees a consistent snapshot.
+   * Versioning means updates create new row versions, preserving history until old versions are vacuumed.
+   * Row-level locks prevent conflicting concurrent updates, while reads remain non-blocking.
+   * When a row is updated or deleted in PostgreSQL, the old version (dead tuple) stored on same table's file on disk and marked as obsolete.
+   * PostgreSQL uses a background process called VACUUM to periodically scan tables and identify dead tuples, and free-up the space.
+
 
 
 
