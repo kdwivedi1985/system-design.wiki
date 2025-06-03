@@ -73,7 +73,7 @@
        * pg_dist_node table holds meta-data about nodes.e.g. nodename (hostname/ip), groupid, nodeid etc.)
          - UPDATE pg_dist_node SET noderack = 'eu' WHERE nodename LIKE 'eu-%';
          - UPDATE pg_dist_node SET noderack = 'us' WHERE nodename LIKE 'us-%';
-       * It's completely customer using schema creation with region and querying like next point.
+       * It's completely custom using schema creation with region and querying like next point.
 
    * 4. **Choose a Region-Aware Sharding/hash Key**
        *  No automatic geo routing, instead it is based on where clause -  WHERE region_code = 'X'
