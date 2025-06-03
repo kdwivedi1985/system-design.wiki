@@ -85,6 +85,7 @@
          - order_date TIMESTAMP);
        * Define distributed table/shard - SELECT create_distributed_table('users', **'region_code'**);
        * Select- SELECT * FROM orders WHERE region_code = 'us';
+       * value of region_code will be hashed to determine the respective shard.
 * You can also create sub partitions if there are large tables or sub-regions.
    - CREATE TABLE orders_us_east PARTITION OF orders FOR VALUES IN ('us-east');
 
