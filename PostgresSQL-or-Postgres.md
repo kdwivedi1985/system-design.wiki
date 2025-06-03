@@ -107,10 +107,13 @@
     * **Binary**: bytea- Stores binary data using the BYTEA data type.
     * **Monetary**: money- Stores currency amounts.
     * **Enumerated**: enum- It is custom data types that consist of a static, predefined set of values with a specific order.
-    * **Geometric**: point, line, lseg, box, path, polygon, circle
-    * **Network address**: cidr, inet, macaddr
-    * **Special types**: tsvector, tsquery, xml, hstore, etc
+    * **Geometric**: point -(1.5, 2.0), line- ((1,2),(3,4)), lseg, box, path, polygon, circle- <(1,2),3>
+    * **Network address**: cidr- '192.168.1.0/24', inet, macaddr- '08:00:2b:01:02:03'
+    * **Special types**: tsvector (Lexeme vector for full-text search), tsquery- Text Search Query (SELECT * FROM docs WHERE document @@ to_tsquery('search')), xml, hstore (Key-value pairs (string-to-string)), etc.
 
+    * PostgreSQL supports searching XML attributes (via XPath), hstore key-value pairs (with operators and indexes), and full-text search on tsvector columns (using tsquery and indexes).
+    * tsquery enables complex, efficient full-text queries and indexing.
+    * PostgreSQL can replace Elasticsearch for many moderate search needs, but Elasticsearch is still better for advanced, large-scale, or distributed search scenarios.
 
 * **How does Geo fensing/ Spatial feature works in Postgres?**
 Postgres supports spatial through the PostGIS extension.
