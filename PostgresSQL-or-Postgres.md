@@ -105,6 +105,12 @@
           * INSERT INTO products (attributes) VALUES ('{"color": "red", "size": "M"}'), ('{"color": "blue"}');
           * SELECT * FROM products WHERE attributes->>'size' = 'M';
           * SELECT * FROM products WHERE attributes @> '{"color": "blue", "size": "L"}';
+          * Jsonb allows you to create custom indexes on json attributes. e.g.
+            * CREATE TABLE customers (id SERIAL PRIMARY KEY,name TEXT,attributes JSONB  -- flexible data: custom fields, preferences, etc.);
+            * attributes value- {"loyalty_level": "gold","email_verified": true, "signup_source": "mobile","tags": ["vip", "beta"]}
+              * **Gin Index(Recommended)** - CREATE INDEX idx_customers_attrs ON customers USING GIN (attributes jsonb_path_ops);
+              * **B-tree direct index on column** - CREATE INDEX idx_customers_loyalty ON customers ((attributes->>'loyalty_level'));
+
     * **Binary**: bytea- Stores binary data using the BYTEA data type.
     * **Monetary**: money- Stores currency amounts.
     * **Enumerated**: enum- It is custom data types that consist of a static, predefined set of values with a specific order.
