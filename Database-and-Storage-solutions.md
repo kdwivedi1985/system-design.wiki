@@ -20,7 +20,9 @@
  * **Use-case**: Cache frequently used data- leaderboards, frequently retrieved products etc.
 ****
 ### Wide Column DB - Cassandra, DynamoDB
+* It belongs to column familty. A "column family" (now called a "table") can contain rows with a huge number of columns (potentially millions), and each row can have a different set of columns.
 * It is another type of NoSQL DB which has rows and columns but each row may have different columns. Used for storing and querying large amount of data.
+* It supports indexing and querying on data columns, not just on partition keys.
 * Support extremly-high read/write requests.
  * **Use-case**: Write heavy apps- Web analytics (Click-stream data), Inventory updates etc.. 
 ****
