@@ -30,7 +30,9 @@
 * If network partition happens choose between Availability and Consistency.
 
 <img width="800" alt="image" src="https://github.com/user-attachments/assets/9ed418d9-7fdd-4f1e-b3cf-c540816fe86b" />
+
 ****
+
 ### **PACELC(Partitioning, Availability, Consistency --ELSE-- Latency, Consistency) Theorem**
  * It is an extension to CAP theorem, considers extra element : **Latency**.
  * In case of network partitioning, distributed systems must choose between Consistency and Availability. (Same as CAP)
