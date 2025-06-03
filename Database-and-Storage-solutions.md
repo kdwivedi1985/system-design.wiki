@@ -84,6 +84,11 @@
 * Column oriented databases stores all the data by column instead of rows. Which means all values of a column as stored together. e.g. all customer names are stored together and address are stored together.
 * Provide fast DB reads by pulling only relevant columns.
 * Column DBs often use Partitioning and Sharding.
+* Example -
+  * Column "id":      [1, 2, 3]
+  * Column "name":    [Alice, Bob, Charlie]
+  * Column "address": [NY, USA, LA, USA, Toronto, Canada]
+  * Column "age":     [32, 45, 28]
  * **Use-case**: Analytics, Business Intelligence, Reporting where only few columns are targeted. Data Aggregation(Sum, Avg) is easy, Improved compression.
 ****
 ### Hadoop - Provides foundation for Data Lake (Handles structured and unstructured data)
