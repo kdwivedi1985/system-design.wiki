@@ -112,9 +112,9 @@
     * **Network address**: cidr- '192.168.1.0/24', inet, macaddr- '08:00:2b:01:02:03'
     * **Special types**: tsvector (Lexeme vector for full-text search), tsquery- Text Search Query (SELECT * FROM docs WHERE document @@ to_tsquery('search')), xml, hstore (Key-value pairs (string-to-string)), etc.
 
-    * PostgreSQL supports searching XML attributes (via XPath), hstore key-value pairs (with operators and indexes), and full-text search on tsvector columns (using tsquery and indexes).
-    * **tsquery** enables complex, efficient full-text queries and indexing.
-    * PostgreSQL can replace Elasticsearch for many moderate search needs, but Elasticsearch is still better for advanced, large-scale, or distributed search scenarios.
+      * PostgreSQL supports searching XML attributes (via XPath), hstore key-value pairs (with operators and indexes), and full-text search on tsvector columns (using tsquery and indexes).
+      * **tsquery** enables complex, efficient full-text queries and indexing.
+      * PostgreSQL can replace Elasticsearch for many moderate search needs, but Elasticsearch is still better for advanced, large-scale, or distributed search scenarios.
 ****
 * **How does Geo fensing/ Spatial feature works in Postgres?**
    * Geofencing is the process of defining virtual geographic boundaries (geo-fences) and determining whether objects (such as people, vehicles, or devices) are inside or outside these boundaries. 
