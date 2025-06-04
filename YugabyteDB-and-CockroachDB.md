@@ -18,7 +18,38 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 * Yugabyte offer high performance by combining table partitioning and Sharding.
 
 ****
+**What are key components in YugabyteDB?**
+* Master - Metadata manager (tablet-to-node mapping, cluster state). Cluster of 1-3 master node is recommended for high-availability and fault-tolerance.
+* Tablet - A shard of a table, replicated across nodes using Raft
+* TServer (Tablet Server) - Stores actual data (tablets) and handles client read/write requests. one YB-TServer process runs per node.
+* Raft Group - A set of replicas(leader and followers) for a tablet, with a single leader. For each tablet one node can act as leader and other may be followers.
+
+****
+**How does Sharding works in YugabyteDB?**
+* Shards in Yugabytedb are called **tablets**, each of which is distributed across the cluster.
+* Each table is automatically split into **tablets** (default: 8 tablets per node).
+  * Tablet = a shard containing a subset of rows.
+  * Multiple tablets can reside on the same node (row partitioning within node).
+  * Sharding = distributing these tablets across nodes in the cluster.
+* It split tablets automatically, but only one logical table is visible to user.
+* When you create a table with hash sharding (default for YSQL tables without explicit range partitioning), YugabyteDB starts with roughly **one tablet per node** in the cluster. As data grows, tablets that exceed size thresholds (e.g., 128 MiB in the low phase, up to 100 GiB in the final phase) are automatically split into smaller tablets to **maintain balanced load and performance**. e.g. If you have 3 nodes in the cluster, it will create 1 tablet in each node. If data increases, tablets will further be splitted into sub tablets across these 3 nodes.
+* Data is replicated across multiple nodes using Raft consensus.
+****
+
 **Explain the architecture, Fault Tolerance, High availability in YugabyteDB?**
+* YugabyteDb is build on RocksDB.
+* Client queries are routed to a TServer.
+* TServer routes write to tablet leader.
+* Leader writes to local RocksDB WAL, and sends to followers and waits for QUORUM before commit.
+* By-default both read/write are handled via leader. Reads can be configured at follower but it will become eventual consistant.
+* Multi-master, multi-region deployment with replication makes it highly available and fault-tolerant.
+* **Master Configuration**: Master holds the cluster metadata, tablet placement, leader election, and cluster-wide operations.
+    * Masters and TServers can be part of same nodes- (default/shared mode) and simpler.
+    * YugabyteDB also supports dedicated master nodes, where YB-Master processes run only on specific nodes separate from the nodes running YB-TServers. (1-3 node).
+
+
+
+
 
 ****
 **What is Table Partitioning and how does that works in YugabyteDB?**
