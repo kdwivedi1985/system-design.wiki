@@ -41,3 +41,4 @@ Feature | PostgreSQL | MySQL (InnoDB) | SQL Server | Oracle Database | YugabyteD
 * Allow non-blocking reads by maintaining multiple versions.
 * Locks the transaction/row(s) while being updated. No other process can update while locked.
 * Used in Distributed databased like Postgres and Oracle etc.
+* e.g. e.g. In simultaneous update, the first transaction acquires the lock reads the value, increments, and writes back.The second transaction waits for the lock. Once it acquires the lock, it re-reads the (now updated) value, increments, and writes back.
