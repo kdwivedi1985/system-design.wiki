@@ -1,6 +1,6 @@
 ### YugabyteDB
 
-* YugabyteDB is **multi-model** distributed database supports both SQL and No-SQL features. 
+* YugabyteDB is distributed SQL database with a flexible underlying storage engine called **DocDB** that supports **multiple data models**, including relational (**SQL**) and semi-structured **JSON** document models.
 * It extends Postgres's capabilities by adding:
   * Automatic sharding
   * Fault-tolerance and
@@ -9,7 +9,7 @@
 * These features makes it suitable for cloud native and globally distributed applications.
 * Yugabyte supports row level sharding by **hashing, or range partitioning** on PK.
 * When new nodes are added, shards are **rebalanced automatically** to utilize the new resources. This enables seamless horizontal scaling.
-* It provides strong ACID compliance with distributed transactions.
+* It provides strong ACID compliance with distributed transactions in YSQL and Non distributed(single-partition) ACID with CQL.
 * Yugabyte offer high performance by combining table partitioning and Sharding.
 
 ****
