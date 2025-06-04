@@ -1,6 +1,6 @@
 ### YugabyteDB
 
-* YugabyteDB is multi-model distributed database supports both SQL and No-SQL features. 
+* YugabyteDB is **multi-model** distributed database supports both SQL and No-SQL features. 
 * It extends Postgres's capabilities by adding:
   * Automatic sharding
   * Fault-tolerance and
