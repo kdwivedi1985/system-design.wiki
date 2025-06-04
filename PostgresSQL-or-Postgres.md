@@ -1,5 +1,6 @@
 ### Postgres Usage and Support for Sharding
 * Postgres is an open-source RDBMS used for Data warehousing, analytics, high-traffic web apps, scientific and academics. it support vertical, horizontal and declarative table partitioning.
+* Postgres supports both SQL and No-SQL style data(JSOn, JSONB). 
 * Postgres core provides some features of sharding using FDW (Foreign Data Wrappers), but many core capabilities like distributed 2PC, parallel foreign scan are missing. Foreign scan is sequential at the moment. It is WIP - https://wiki.postgresql.org/wiki/WIP_PostgreSQL_Sharding .
 
   * **FDW (Foreign Data Wrappers)** - This provides a mechanism to query external/sharded Postgres databases. This enables the bulk of query processing to be done on the foreign server side (Shard) and only the filtered results will be sent back to the parent node. The push down capabilities enable the shards (i.e. foreign servers) to do the heavy lifting, which greatly improves the performance of this feature. 
@@ -92,12 +93,12 @@
 ****
 
 * **What are the different data types supported by Postgres**?
-  * Apart form regular data types for text, numbers etc, Postgres supports following data types:
+  * Postgres supports both SQL and No-SQL style data(JSOn, JSONB). Apart form regular data types for text, numbers etc, Postgres supports following data types:
     * **UUID**: Universally Unique Identifiers- 128-bit unique random non-sequential values. In Sharded cluster collision may happen but chances are rare.
     * **Array**: Can hold Arrays of any non-array type, and also search the value
        * CREATE TABLE sal_emp (mobile_number text[], schedule text[][])
        * SELECT mobile_number[1] FROM customer_details
-    * **JSON**: json, jsonb
+    * **JSON**: json, jsonb (Json attribute can be part of a relational table or separate table itself. e.g. User Data in Relational table and  preferences and other meta-data as Json in seperate table.
        * **JSON**: Stores JSON data as plain text, and retrieved as exact text it was retrieved.
        * **JSONB**: Stores JSON data in a **decomposed binary format**. This allows for efficient indexing and querying, making jsonb the preferred choice for most applications.
        * Filters, comparisons and queries can be made on Json and jsonb. jsonb supports robust comparison and containment operators. json can be compared as text, but this is less reliable.
