@@ -152,6 +152,7 @@
    * Row-level locks prevent conflicting concurrent updates, while reads remain non-blocking.
    * When a row is updated or deleted in PostgreSQL, the old version (dead tuple) stored on same table's file on disk and marked as obsolete.
    * PostgreSQL uses a background process called VACUUM to periodically scan tables and identify dead tuples, and free-up the space.
+   * e.g. The first transaction acquires the lock reads the value, increments, and writes back.The second transaction waits for the lock. Once it acquires the lock, it re-reads the (now updated) value, increments, and writes back.
 
 
 
