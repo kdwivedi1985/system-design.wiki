@@ -42,7 +42,10 @@
 
 ****
 ### **Database Partitioning**
- * **Vertical Partitioning** : Column based split. e.g. In the user table if user_id and passwords are frequently accessed. Create a separate partitionfor that.Vertical partitioning means splitting a table into multiple tables by columns.
+ * **Vertical Partitioning** : Column based split. e.g. In the user table if user_id and passwords are frequently accessed. Create a separate partition for that.Vertical partitioning means splitting a table into multiple tables by columns.
+ * **Table Partitioning**: Table Partitioning is also referred as **Horizontal Partitioning in single database**.
+   * Use when dealing with huge tables and optimize write/read performance. e.g. manage large volumes of time-series, geo, or customer-specific data.
+     * e.g. A sales table partitioned by sale_date, so January rows go in one table, February rows in another.
 
  * **Horizontal Partitioning / Sharding**: Horizontal Partitioning is also called Sharding.
 * A shard is a subset of your data stored in a separate database instance or server. 
