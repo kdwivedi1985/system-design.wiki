@@ -1,6 +1,11 @@
 ### YugabyteDB
 
 * YugabyteDB is distributed SQL database with a flexible underlying storage engine called **DocDB** that supports **multiple data models**, including relational (**SQL**) and semi-structured **JSON** document models.
+* **DocDB** is the underlying distributed storage engine that powers both the YSQL and CQL. It is short for Document Database which stores 
+data as key-value pair. Each row is stored as a document-like structure. e.g. **[Table ID] + [Primary Key] + [Columns/Subfield] + [Hybrid Timestamp]** -> {Value}
+  * (table_id, id, 'name', ts) → "abc"
+  * (table_id, id, 'email', ts) → "abc@example.com"
+
 * It extends Postgres's capabilities by adding:
   * Automatic sharding
   * Fault-tolerance and
