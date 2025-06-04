@@ -11,6 +11,10 @@
 * When new nodes are added, shards are **rebalanced automatically** to utilize the new resources. This enables seamless horizontal scaling.
 * It provides strong ACID compliance with distributed transactions.
 * Yugabyte offer high performance by combining table partitioning and Sharding.
+
+****
+**Explain the architecture, Fault Tolerance, High availability in YugabyteDB?**
+
 ****
 **What is Table Partitioning and how does that works in YugabyteDB?**
  * Table Partitioning is Horizontal scaling in single DB. Yugabyte supports:
@@ -40,9 +44,8 @@
 * Use YSQL if tables are **created and managed via Postgres compatible interface**. It uses postgres provides oerators and functions to query JSON/JSONB attributes.
 * Use YCQL if tables are **created via cassandra compatible interface**. It uses CQL like syntax for querying JSON data.
 
+****
 **When should we use YugabyteDB for No-SQL use-case over Cassandra?**
 * Use if you need **Strong consistency and ACID behavior in No-SQL**, have more data like **5-10TB** over cassandra's support to 1-2TB.
 * YCQL combines Cassandra-like API with strong consistency and ACID guarantees but **doesn't support distributed ACID**.
-
-Fault tolerance,
-High availability
+****
