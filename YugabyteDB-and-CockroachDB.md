@@ -37,7 +37,8 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 ****
 
 **Explain the architecture, Fault Tolerance, High availability in YugabyteDB?**
-* YugabyteDb is build on RocksDB.
+* YugabyteDb is open-source, build on top of **RocksDB** and further enhanced. RockDB is high-performance, embeddable, persistent key-value store **developed by Facebook**.
+* RockDB is based on Log-Structured Merge Trees (LSM trees), and **each tablet is a RocksDB instance, stored as LSM tree**. So it will have many LSM trees.
 * Client queries are routed to a TServer.
 * TServer routes write to tablet leader.
 * Leader writes to local RocksDB WAL, and sends to followers and waits for QUORUM before commit.
