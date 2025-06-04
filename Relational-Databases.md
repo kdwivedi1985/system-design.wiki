@@ -36,7 +36,7 @@ Feature | PostgreSQL | MySQL (InnoDB) | SQL Server | Oracle Database | YugabyteD
 * If conflict is detected during commit, it enforce rollback and retry (re-read/update). 
 * Each row has timestamp and version. **OCC is achieved by matching timestamp and version**.
 * Used in Distributed databased like CockroachDB and YugabyteDB
-
+* e.g. Two processes may read the same original version of the row. When the first transaction updates and commits, PostgreSQL creates a new version of the row with a new transaction ID. The second transaction, when it tries to update and commit, finds that the row version it read is now obsolete (because of the first transaction’s update).
 ### What MVCC + Pessimistic Locking?
 * Allow non-blocking reads by maintaining multiple versions.
 * Locks the transaction/row(s) while being updated. No other process can update while locked.
