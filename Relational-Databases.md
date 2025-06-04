@@ -3,7 +3,7 @@
 Feature | PostgreSQL | MySQL (InnoDB) | SQL Server | Oracle Database | YugabyteDB | CockroachDB
 -- | -- | -- | -- | -- | -- | --
 **License** | Open-Source (PostgreSQL License) | Open Source (GPL) / Commercial | Microsoft | Oracle | Open Source (Apache 2.0) | CockroachLabs
-**Partitioning** | Manual,Declarative (RANGE, LIST, HASH) | Manual | No native sharding | Yes, RAC (Real Application Cluster) | Native, Automatic,Declarative (RANGE, LIST, HASH) | Native, Automatic, Declarative (RANGE, LIST, HASH)
+**Partitioning** | Manual,Declarative (RANGE, LIST, HASH) | Manual | No native sharding | Yes, RAC (Real Application Cluster) | Native, Automatic,Declarative (HASH) | Native, Automatic, Declarative 
 **Distributed 2PC** | No | No | Yes, using MSDTC Microsoft Distibuted Transaction Coordinator) | Yes | Yes | Yes
 **Spatial Features** | PostGIS Extension | Limited. | Yes, supports bothGeometry and Geography | Extensive Sapatial capabilities | Not native but, PostGIS-Compatible | Not native but, PostGIS-Compatible
 **Concurrency Control** | MVCC + Pessimistic Locking | MVCC + Pessimistic Locking | Pessimistic Locking (default), row versioning to emulate MVCC if enabled | MVCC + Pessimistic Locking | Distributed MVCC + OCC | Distributed MVCC + OCC
