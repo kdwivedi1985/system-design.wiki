@@ -1,5 +1,5 @@
 ### Postgres Usage and Support for Sharding
-* Postgres is an open-source RDBMS used for Data warehousing, analytics, high-traffic web apps, scientific and academics.
+* Postgres is an open-source RDBMS used for Data warehousing, analytics, high-traffic web apps, scientific and academics. it support vertical, horizontal and declarative table partitioning.
 * Postgres core provides some features of sharding using FDW (Foreign Data Wrappers), but many core capabilities like distributed 2PC, parallel foreign scan are missing. Foreign scan is sequential at the moment. It is WIP - https://wiki.postgresql.org/wiki/WIP_PostgreSQL_Sharding .
 
   * **FDW (Foreign Data Wrappers)** - This provides a mechanism to query external/sharded Postgres databases. This enables the bulk of query processing to be done on the foreign server side (Shard) and only the filtered results will be sent back to the parent node. The push down capabilities enable the shards (i.e. foreign servers) to do the heavy lifting, which greatly improves the performance of this feature. 
