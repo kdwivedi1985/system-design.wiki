@@ -20,7 +20,7 @@
 ****
 
 **What is GIS (Global secondary index)?**
-* A global secondary index is an index that enables fast queries on **non-partition key** attributes. e.g. other columns of the table.
+* A global secondary index is an index that **enables fast queries** on **non-partition key** attributes. e.g. other columns of the table.
 * It covers all records across partitions or shards, and is independent of the table’s primary partition key.
 * Used mainly in distributed databases (like YugabyteDB, DynamoDB, Citus, or CockroachDB),  enables fast queries on non-partition key attributes.
 * e.g. A time-series app: Partitions data by created_at (monthly). Uses a GSI on user_id to quickly find all events for a given user across months.
