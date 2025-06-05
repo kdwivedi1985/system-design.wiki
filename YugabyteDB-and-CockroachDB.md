@@ -39,10 +39,10 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 **Explain the architecture, Fault Tolerance, High availability in YugabyteDB?**
 * YugabyteDb is open-source, build on top of **RocksDB** and further enhanced. RockDB is high-performance, embeddable, persistent key-value store **developed by Facebook**.
 * RockDB is based on Log-Structured Merge Trees (LSM trees), and **each tablet is a RocksDB instance, stored as LSM tree**. So it will have many LSM trees.
-* Client requests can initially land on any node in the cluster because clients typically connect through a load balancer or a cluster-aware driver that routes requests to any available node.
-* Client queries are handled by TServer in the node, which caches the master's meta-data locally, and routes write to tablet's leader.
+* Client requests can initially land on any node in the cluster because clients typically connect through a load balancer that routes requests to any available node.
+* Client queries are handled by **TServer in the node**, which caches the master's meta-data locally, and routes write to tablet's leader.
 * Leader writes to local RocksDB WAL, and sends to followers and waits for QUORUM before commit.
-* YugabyteDB uses the Raft consensus protocol to replicate data and ensure fault tolerance and strong consistency across distributed nodes. Among the replicas in a Raft group, one node is elected as the leader.The leader receives client write requests and appends them to its write-ahead log.
+* YugabyteDB uses the **Raft consensus protocol** to replicate data and ensure fault tolerance and strong consistency across distributed nodes. Among the replicas in a Raft group, one node is elected as the leader.The leader receives client write requests and appends them to its write-ahead log.
 * Not all reads always go to the leader, it depends on the consistency requirements and configuration, but the **leader handles all writes** and coordinates replication to follower replicas.
 * By-default both read/write are handled via leader. Reads can be configured at follower but it will become eventual consistant.
 * Multi-master, multi-region deployment with replication makes it highly available and fault-tolerant.
