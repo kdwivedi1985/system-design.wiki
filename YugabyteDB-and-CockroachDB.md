@@ -53,6 +53,13 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 * Each Raft group tracks **its own leader and followers** for that specific tablet, not for all tablets cluster-wide.
 * Meta-data at master is maintained while table is created, re-sharded etc.
 
+###  **Cluster Configuration Tyep1**
+
+<img width="667" alt="image" src="https://github.com/user-attachments/assets/c557a258-c101-4b27-a052-9e4c7cd24049" />
+
+### **Cluster Configuration Tyep2**
+
+<img width="902" alt="image" src="https://github.com/user-attachments/assets/fb514052-495f-4e46-bce6-e6d9eb0641d1" />
 
 ****
 **What is Table Partitioning and how does that works in YugabyteDB?**
