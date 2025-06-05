@@ -51,7 +51,7 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
     * Masters and TServers can be part of same nodes- (default/shared mode) and simpler.
     * YugabyteDB also supports dedicated master nodes, where YB-Master processes run only on specific nodes separate from the nodes running YB-TServers. (1-3 node).
 * Each Raft group tracks **its own leader and followers** for that specific tablet, not for all tablets cluster-wide.
-
+* Meta-data at master is maintained while table is created, re-sharded etc.
 
 
 ****
