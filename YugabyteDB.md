@@ -25,16 +25,6 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 * Raft Group - A set of replicas(leader and followers) for a tablet, with a single leader. For each tablet one node can act as leader and other may be followers.
 
 ****
-**How does Sharding works in YugabyteDB?**
-* Shards in Yugabytedb are called **tablets**, each of which is distributed across the cluster.
-* Each table is automatically split into **tablets** (default: 8 tablets per node).
-  * Tablet = a shard containing a subset of rows.
-  * Multiple tablets can reside on the same node (row partitioning within node).
-  * Sharding = distributing these tablets across nodes in the cluster.
-* It split tablets automatically, but only one logical table is visible to user.
-* When you create a table with hash sharding (default for YSQL tables without explicit range partitioning), YugabyteDB starts with roughly **one tablet per node** in the cluster. As data grows, tablets that exceed size thresholds (e.g., 128 MiB in the low phase, up to 100 GiB in the final phase) are automatically split into smaller tablets to **maintain balanced load and performance**. e.g. If you have 3 nodes in the cluster, it will create 1 tablet in each node. If data increases, tablets will further be splitted into sub tablets across these 3 nodes.
-* Data is replicated across multiple nodes using Raft consensus.
-****
 
 **Explain the architecture, Fault Tolerance, High availability in YugabyteDB?**
 * YugabyteDb is open-source, build on top of **RocksDB** and further enhanced. RockDB is high-performance, embeddable, persistent key-value store **developed by Facebook**.
@@ -62,12 +52,25 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 <img width="902" alt="image" src="https://github.com/user-attachments/assets/fb514052-495f-4e46-bce6-e6d9eb0641d1" />
 
 ****
+
 **What is Table Partitioning and how does that works in YugabyteDB?**
  * Table Partitioning is Horizontal scaling in single DB. Yugabyte supports:
    * **Range Partitioning**: Based on a range of values (e.g., date ranges).
    * **List Partitioning**: Based on a list of values (e.g., country names).
    * **Hash Partitioning**: Based on a hash function for even data distribution.
    * **Composite**: Combining two types (e.g., hash + range).
+
+****
+
+**How does Sharding works in YugabyteDB?**
+* Shards in Yugabytedb are called **tablets**, each of which is distributed across the cluster.
+* Each table is automatically split into **tablets** (default: 8 tablets per node).
+  * Tablet = a shard containing a subset of rows.
+  * Multiple tablets can reside on the same node (row partitioning within node).
+  * Sharding = distributing these tablets across nodes in the cluster.
+* It split tablets automatically, but only one logical table is visible to user.
+* When you create a table with hash sharding (default for YSQL tables without explicit range partitioning), YugabyteDB starts with roughly **one tablet per node** in the cluster. As data grows, tablets that exceed size thresholds (e.g., 128 MiB in the low phase, up to 100 GiB in the final phase) are automatically split into smaller tablets to **maintain balanced load and performance**. e.g. If you have 3 nodes in the cluster, it will create 1 tablet in each node. If data increases, tablets will further be splitted into sub tablets across these 3 nodes.
+* Data is replicated across multiple nodes using Raft consensus.
 
 ****
 
