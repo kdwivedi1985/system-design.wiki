@@ -74,6 +74,8 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 
 ****
 
+**How does regional sharding works in YugabyteDb?**
+
 **What is GIS (Global secondary index) in Yugabyte?**
 * A global secondary index is an index that **enables fast queries** on **non-partition key** attributes. e.g. other columns of the table.
 * It covers all records across partitions or shards, and is independent of the table’s primary partition key.
