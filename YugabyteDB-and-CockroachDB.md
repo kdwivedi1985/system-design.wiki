@@ -47,9 +47,14 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 * **Master Configuration**: Master holds the cluster metadata, tablet placement, leader election, and cluster-wide operations.
     * Masters and TServers can be part of same nodes- (default/shared mode) and simpler.
     * YugabyteDB also supports dedicated master nodes, where YB-Master processes run only on specific nodes separate from the nodes running YB-TServers. (1-3 node).
+YugabyteDB uses the Raft consensus protocol to replicate data and ensure fault tolerance and strong consistency across distributed nodes.
+Among the replicas in a Raft group, one node is elected as the leader.
+The leader receives client write requests and appends them to its write-ahead log.
+In YugabyteDB, not all reads always go to the leader; it depends on the consistency requirements and configuration:
+The leader handles all writes and coordinates replication to follower replicas.
+In YugabyteDB, client requests can initially land on any node in the cluster because clients typically connect through a load balancer or a cluster-aware driver that routes requests to any available node.
 
-
-
+The node receiving the request then determines if it is the leader for the tablet responsible for the requested data.
 
 
 ****
