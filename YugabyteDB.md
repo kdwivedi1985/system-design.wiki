@@ -19,10 +19,10 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 
 ****
 **What are key components in YugabyteDB?**
-* Master - Metadata manager (tablet-to-node mapping, cluster state). Cluster of 1-3 master node is recommended for high-availability and fault-tolerance.
-* Tablet - A shard of a table, replicated across nodes using Raft
-* TServer (Tablet Server) - Stores actual data (tablets) and handles client read/write requests. one YB-TServer process runs per node.
-* Raft Group - A set of replicas(leader and followers) for a tablet, with a single leader. For each tablet one node can act as leader and other may be followers.
+* **Master** - Metadata manager (tablet-to-node mapping, cluster state). Cluster of 1-3 master node is recommended for high-availability and fault-tolerance.
+* **Tablet** - A shard of a table, replicated across nodes using Raft
+* **TServer** (Tablet Server) - Stores actual data (tablets) and handles client read/write requests. one YB-TServer process runs per node.
+* **Raft Group** - A set of replicas(leader and followers) for a tablet, with a single leader. For each tablet one node can act as leader and other may be followers.
 
 ****
 
