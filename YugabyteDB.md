@@ -68,13 +68,33 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
   * Tablet = a shard containing a subset of rows.
   * Multiple tablets can reside on the same node (row partitioning within node).
   * Sharding = distributing these tablets across nodes in the cluster.
-* It split tablets automatically, but only one logical table is visible to user.
+* It split tablets automatically, but only one logical table is visible to user. The **default** limit of tablet is around **10 GB per tablet**, but can be changed. Tablet splitting (resharding) happens automatically when a tablet grows beyond configured size thresholds.
 * When you create a table with hash sharding (default for YSQL tables without explicit range partitioning), YugabyteDB starts with roughly **one tablet per node** in the cluster. As data grows, tablets that exceed size thresholds (e.g., 128 MiB in the low phase, up to 100 GiB in the final phase) are automatically split into smaller tablets to **maintain balanced load and performance**. e.g. If you have 3 nodes in the cluster, it will create 1 tablet in each node. If data increases, tablets will further be splitted into sub tablets across these 3 nodes.
 * Data is replicated across multiple nodes using Raft consensus.
 
 ****
+**How does range based sharding works in YugabyteDb?**
+* To achieve range based sharding we can specify the number of tablets or tablet boundaries at table creation. e.g.
+   * CREATE TABLE census_stats (age INT,user_id INT,**PRIMARY KEY (age ASC, user_id)**) SPLIT INTO TABLETS (VALUES (0), (20), (40), (60), (80), (100));
+   * This would create tablets covering age ranges: (-∞, 0), [0, 20), [20, 40), [40, 60), [60, 80), [80, 100), [100, +∞)
 
-**How does regional sharding works in YugabyteDb?**
+****
+
+**How does region based sharding works in YugabyteDb?**
+* It is custom, YugabyteDB partitions data based on a user-specified column (such as a region or country) and maps those partitions (range shards) to specific geographic regions and nodes within those regions.
+* Region to Node mapping is done by associating tablets with **tablespaces or placement blocks** that define geographic or cloud-region boundaries.
+* View tablespaces- SELECT spcname FROM pg_tablespace;
+  * We might see tablespaces like us_central1_ts, europe_west1_ts, etc., corresponding to cluster regions. or create new
+* Create a partitioned table by region with tablespaces
+  * CREATE TABLE users (user_id UUID NOT NULL, region TEXT NOT NULL, name TEXT, email TEXT, PRIMARY KEY (region, user_id)) PARTITION BY LIST (region);
+* Create partitions assigned to region-specific tablespaces
+  * CREATE TABLE users_us_central1 PARTITION OF users FOR VALUES IN ('us-central1') TABLESPACE us_central1_ts;
+  * CREATE TABLE users_europe_west1 PARTITION OF users FOR VALUES IN ('europe-west1') TABLESPACE europe_west1_ts;
+
+* Select the data for us-central1-  
+  * SELECT * FROM users WHERE region = 'us-central1';
+
+****
 
 **What is GIS (Global secondary index) in Yugabyte?**
 * A global secondary index is an index that **enables fast queries** on **non-partition key** attributes. e.g. other columns of the table.
