@@ -1,4 +1,4 @@
-### YugabyteDB
+## ### YugabyteDB
 * YugabyteDB is distributed PostgreSQL for Modern Apps with a flexible underlying storage engine called **DocDB** that supports **multiple data models**, including relational (**SQL**) and semi-structured **JSON** document models.
 * **DocDB** is the underlying distributed storage engine that powers both the YSQL and CQL. It is short for Document Database which stores 
 data as key-value pair. Each row is stored as a document-like structure. e.g. **[Table ID] + [Primary Key] + [Columns/Subfield] + [Hybrid Timestamp]** -> {Value}
@@ -124,7 +124,10 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 * An LSM (Log-Structured Merge) tree is a data structure primarily used for storing key-value pairs in storage systems. 
 * It is optimized for **high write throughput** by batching and sequentially writing data to disk, for faster writes.
 * It optimizes for fast write operations by using a tiered structure of memory
-* LSM trees accumulate writes in memory, batching them before flushing to disk to minimize the number of disk writes
+* LSM trees accumulate writes in memory, batching them before flushing to disk to minimize the number of disk writes.
+* LSM trees are build as multiple levels. Level 0 is kept in main memory, and might be represented using a tree. The on-disk data is organized into sorted runs of data. Each run contains data sorted by the index key. A run can be represented on disk as a single file, or alternatively as a collection of files with non-overlapping key ranges.
+![image](https://github.com/user-attachments/assets/701bb160-35f8-4aae-a83b-00b4007f17f0)
+
 ****
 #### Who is using Yugabytedb in industry?
 * Check - https://www.yugabyte.com/success-stories/
