@@ -110,10 +110,10 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 * Both APIs are separate but runs in parallel under the same distributed storage layer support both relational and No-SQL data in separate tables.
 * YSQL is for transactional, relational apps (e.g., e-commerce, finance, ERP, user management).
 * YCQL is for real-time NoSQL apps (e.g., telemetry, IoT, shopping carts, analytics).
-* Justuno has consolidated Cassandra, Neo4j, MSQL Server, and CockroachDB in single YugabyteDB cluster to simplify the oepration. Justuno provides Conversion Rate Optimization (CRO) for e-commerce websites to help retailers increase their revenue.
 * NO-SQL/semi-structured data is supported through JSON or JSONB, which can be part of a relational table or separate table.
 * Use YSQL if tables are **created and managed via Postgres compatible interface**. It uses postgres provides oerators and functions to query JSON/JSONB attributes.
 * Use YCQL if tables are **created via cassandra compatible interface**. It uses CQL like syntax for querying JSON data.
+* **Justuno** has consolidated Cassandra, Neo4j, MSQL Server, and CockroachDB in single YugabyteDB cluster to simplify the oepration. Justuno provides Conversion Rate Optimization (CRO) for e-commerce websites to help retailers increase their revenue.
 
 ****
 **When should we use YugabyteDB for No-SQL use-case over Cassandra?**
