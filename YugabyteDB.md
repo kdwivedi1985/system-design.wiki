@@ -121,8 +121,10 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 ****
 
 #### What is LSM tree and how does that work?
-*
-
+* An LSM (Log-Structured Merge) tree is a data structure primarily used for storing key-value pairs in storage systems. 
+* It is optimized for **high write throughput** by batching and sequentially writing data to disk, for faster writes.
+* It optimizes for fast write operations by using a tiered structure of memory
+* LSM trees accumulate writes in memory, batching them before flushing to disk to minimize the number of disk writes
 ****
 #### Who is using Yugabytedb in industry?
 * Check - https://www.yugabyte.com/success-stories/
