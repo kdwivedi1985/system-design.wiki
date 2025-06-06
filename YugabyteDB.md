@@ -120,3 +120,6 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 * Use if you need **Strong consistency and ACID behavior in No-SQL**, have more data like **5-10TB** over cassandra's support to 1-2TB.
 * YCQL combines Cassandra-like API with strong consistency and ACID guarantees but **doesn't support distributed ACID**.
 ****
+
+#### What is LSM tree and how does that work?
+*
