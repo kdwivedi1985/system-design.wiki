@@ -128,5 +128,5 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 ****
 #### Who is using Yugabytedb in industry?
 * Check - https://www.yugabyte.com/success-stories/
-* Paramount+, Kroger and many other are using Yugabyte. **It’s distributed PostgreSQL with scale on-demand and built-in resilience**.
+* **Paramount+, Kroger** and many other are using Yugabyte. **It’s distributed PostgreSQL with scale on-demand and built-in resilience**.
 Kroger has build ecommerce microservices platform on Yugabyte.
