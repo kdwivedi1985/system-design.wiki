@@ -18,7 +18,9 @@
 **Eviction Policy** | LRU only | Multiple policies (LRU, LFU, etc.)
 **Replication** | No | Yes (master-slave, replication)
 **Pub/Sub Support** | No | Yes
-**Atomic Operations** | Very limited | Extensive atomic operations
+**Atomic Operations** | Very limited( SET, ADD, REPLACE, DELETE, APPEND, PREPEND, CAS (Check-And-Set) | Extensive atomic operations (INCR, DECR, LPUSH, LPOP, SADD, ZADD, LPUSH, LPOP, LTRIM etc.)
 **Use as DB/Cache/Broker** | Only a cache | Can be used as cache, DB, or broker
 **Performance** | Very fast | Also very fast, slightly more overhead
+
+* Memcached **does not support atomic operations on complex data types like lists or dictionaries** natively. To atomically update such structures, you typically use the CAS operation to fetch-modify-set with concurrency control.
 
