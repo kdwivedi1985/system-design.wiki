@@ -7,7 +7,7 @@
 * **Memcache doesn't support clustering, while we can setup distributed memcache environment, without automatic failover**, it doen't have master/slave architecture or replication framework, that is the reason it's not a highly available cache.
 * Client is responsible for partitioning. 
 * The client or application uses a hashing algorithm (often consistent hashing) to map each cache key to one of the Memcached nodes. This ensures keys are distributed evenly across the cluster. 
-* Adding or removing nodes changes the hash ring, which causes some keys to remap to different nodes. Consistent hashing minimizes the number of keys that need to move during scaling.****
+* Adding or removing nodes changes the hash ring, which causes some keys to remap to different nodes. Consistent hashing minimizes the number of keys that need to move during scaling.
 
 ### Memcache VS Redis?
 
