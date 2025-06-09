@@ -9,7 +9,7 @@
   * Event streaming is capturing data in real-time from event sources like- DB, sensors, applications, mobiles etc.
 ****
 * #### How does Kafka works?
-  * It is consists or servers and clients which communicates using TCP network protocol.
+  * It is consists of servers and clients which communicates using TCP network protocol.
   * **Server**: Are distributed and have two categories:
     * **Broker Server**: 
       * Receives messages from producer and send to consumer.
