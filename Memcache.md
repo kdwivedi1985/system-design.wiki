@@ -22,5 +22,6 @@
 **Use as DB/Cache/Broker** | Only a cache | Can be used as cache, DB, or broker
 **Performance** | Very fast | Also very fast, slightly more overhead
 
+
 * Memcached **does not support atomic operations on complex data types like lists or dictionaries** natively. To atomically update such structures, you typically use the CAS operation to fetch-modify-set with concurrency control.
 
