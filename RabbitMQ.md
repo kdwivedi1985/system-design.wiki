@@ -16,7 +16,7 @@
 * **Binding**: The relationship between an exchange and a queue, defining how messages should be routed.
 * **Channel**: A lightweight, virtual connection within a TCP connection, used for publishing and consuming messages.
 * **Virtual Host (vhost)**: Provides logical separation for multi-tenant environments, allowing isolation of users, queues, and exchanges within the same broker instance.
-   * Each RabbitMQ broker can host multiple virtual hosts (vhosts), and each vhost can contain its own set of exchanges, queues, bindings, and user permissions. e.g. There may be separate vhost for Dev, SIT, UAT on same cluster and each client must know the the which vhost they are connecting to.
+   * Each RabbitMQ broker can host multiple virtual hosts (vhosts), and each vhost can contain its own set of exchanges, queues, bindings, and user permissions. e.g. There may be separate vhost for Dev, SIT, UAT on same cluster and each client must know the which vhost they are connecting to.
 ****
 ### How does RabbitMQ works?
 * There can be one or more producers and consumers.
