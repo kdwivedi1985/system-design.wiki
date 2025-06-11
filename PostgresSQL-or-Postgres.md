@@ -44,9 +44,9 @@
 * Coordinator hold the meta-data about shards and work nodes store the actual data.
 * By Default Citus creates 32 shards and those will be distributed among 3 shards. e.g.
   * node 1:  11 shards (1- 11) 
-  * node 1:  11 shards (12- 22) 
-  * node 1:  10 shards (23- 32) 
-  * It means if shards are created based on custom_id, **one node will host about 10 or 11 separate shard tables**.
+  * node 2:  11 shards (12- 22) 
+  * node 3:  10 shards (23- 32) 
+  * It means if shards are created based on custom_id hash, and data is distributed among shards based on hash. **one node will host about 10 or 11 separate shard tables**.
 
 * **There are 2 ways to setup Shards in Postgres with Citus**:
    * **Schema-based sharding**: Schema-based sharding is easier to use since you don’t need a distribution key. **Good for multi-tenant SaaS** & **microservices**. Each tenant has a separate schema with its own set of tables, in the same database. The benefits is **cross-queries** across shards and **centralized management** (Monitoring and backup). e.g. Shard1- tanentid, user, customer, contact tables and Shard2- tanentid, product, price, catalog tables
@@ -161,6 +161,3 @@
   * Citus allows to add new Shards while application is live by using - SELECT master_add_node('<host>', <port>).
   * Rebalancing in Citus doesn't happend automatically, it needs to be triggered explicitly.
   * Rebalancing in Citus can be done with running application but will have performance impact.
-
-Split gespetial data
-if shared data based on customerid, how much data one shard can hold, is that cofigured somewhere?
