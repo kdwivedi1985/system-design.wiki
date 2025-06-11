@@ -43,12 +43,12 @@ data as key-value pair. Each row is stored as a document-like structure. e.g. **
 * Meta-data at master is maintained while table is created, re-sharded etc.
 
 ###  **Cluster Configuration Tyep1**
+<img width="1046" alt="image" src="https://github.com/user-attachments/assets/c595b2f3-55d1-49c4-999d-018aa43a12b7" />
 
-<img width="667" alt="image" src="https://github.com/user-attachments/assets/c557a258-c101-4b27-a052-9e4c7cd24049" />
 
 ### **Cluster Configuration Tyep2**
+<img width="1372" alt="image" src="https://github.com/user-attachments/assets/e7880fab-2d37-4452-9112-a581a14da147" />
 
-<img width="902" alt="image" src="https://github.com/user-attachments/assets/fb514052-495f-4e46-bce6-e6d9eb0641d1" />
 
 ****
 
