@@ -46,7 +46,7 @@
   * node 1:  11 shards (1- 11) 
   * node 1:  11 shards (12- 22) 
   * node 1:  10 shards (23- 32) 
-  * It means if shards are created based on custom_id, hash value for shard 1 -11 will be saved in node 1.
+  * It means if shards are created based on custom_id, **one node will host about 10 or 11 separate shard tables**.
 
 * **There are 2 ways to setup Shards in Postgres with Citus**:
    * **Schema-based sharding**: Schema-based sharding is easier to use since you don’t need a distribution key. **Good for multi-tenant SaaS** & **microservices**. Each tenant has a separate schema with its own set of tables, in the same database. The benefits is **cross-queries** across shards and **centralized management** (Monitoring and backup). e.g. Shard1- tanentid, user, customer, contact tables and Shard2- tanentid, product, price, catalog tables
