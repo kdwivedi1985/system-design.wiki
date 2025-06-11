@@ -162,4 +162,5 @@
   * Rebalancing in Citus doesn't happend automatically, it needs to be triggered explicitly.
   * Rebalancing in Citus can be done with running application but will have performance impact.
 
-
+Split gespetial data
+if shared data based on customerid, how much data one shard can hold, is that cofigured somewhere?
