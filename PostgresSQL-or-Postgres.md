@@ -142,7 +142,7 @@
       * Nodes can overlap, good for overlapping data.
       * Support K-NN (K-Nearest Neighbor) for search.
       * Good for large dataset. Fits well for Uber like usecases.
-   * SP-GiST (Space-Partitioned Generalized Search Tree)- SP-GiST is designed for partitioned search trees, such as quad-trees, k-d trees, and radix trees (tries). It recursively splits the search space into non-overlapping subdomains, resulting in non-balanced trees. 
+   * SP-GiST (Space-Partitioned Generalized Search Tree)- SP-GiST is designed for partitioned search trees, such as **quad-trees**, k-d trees, and radix trees (tries). It recursively splits the search space into non-overlapping subdomains, resulting in non-balanced trees. 
      * SP-GiST makes search faster and more efficient and it is particularly **effective for data that can be naturally partitioned non- overlapping**, such as uniformly distributed points or data with natural clustering.
      * SP-GiST also support K-NN.
      * Fast for smaller or uniformly distributed datasets, but can degrade with large, overlapping data.
