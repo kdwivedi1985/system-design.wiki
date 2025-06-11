@@ -156,7 +156,7 @@
    * e.g. The first transaction acquires the lock reads the value, increments, and writes back.The second transaction waits for the lock. Once it acquires the lock, it re-reads the (now updated) value, increments, and writes back.
 
 ****
-* Does Postgres supports automatic sharding if new shards are added?
+* **Does Postgres supports automatic sharding if new shards are added?**
   * FDW doesn't support automatic sharding while Citus does.
   * Citus allows to add new Shards while application is live by using - SELECT master_add_node('<host>', <port>).
   * Rebalancing in Citus doesn't happend automatically, it needs to be triggered explicitly.
