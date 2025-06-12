@@ -8,7 +8,7 @@
 ****
 
 #### CouchDb Cluster Architecture
-![image](https://github.com/user-attachments/assets/6944f6c0-b78e-4ec9-bdc2-a0525b565ad2)
+![image](https://github.com/user-attachments/assets/7deb6cce-e58a-4630-818f-c138483f2522)
 
 * CouchDB supports multi-master (active-active) replication, meaning **every node in the cluster can accept writes independently**.
 * Changes made on one node are asynchronously replicated to others. Replication can be continuous or one-off.
