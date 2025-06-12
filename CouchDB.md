@@ -37,10 +37,10 @@ UseCase | Good for read-heavy, Large, stable datasets where queries are known in
 
 ****
 
-#### Popularity
+#### How to choose between CouchDB and MongoDB?
 * CouchDB was introduced before MongoDB but Mongo is more popular than CouchDB.
 * IBM's Cloudant is build on CouchDB.
-* Chose CouchDB if - resilience is priority over consistency for you.
+* Chose CouchDB if - resilience is priority over consistency for you. If you are ok with offline data sync and eventual consistency. 
      - CouchDB has carved out a niche, especially in environments where replication, offline-first sync, and resilience are critical.
 
 
