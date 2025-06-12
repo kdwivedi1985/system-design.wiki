@@ -7,6 +7,19 @@
 
 ****
 
+#### CouchDb Cluster Architecture
+![image](https://github.com/user-attachments/assets/6944f6c0-b78e-4ec9-bdc2-a0525b565ad2)
+
+* CouchDB supports multi-master (active-active) replication, meaning **every node in the cluster can accept writes independently**.
+* Changes made on one node are asynchronously replicated to others. Replication can be continuous or one-off.
+* Replication is peer-coordinated; any node can initiate replication with any other node
+* Replication is of data depends on replication factor.
+* Sharding is based on consistent hashing.
+* When a client sends a request to any node in the cluster, that node acts as a coordinator. If the node does not hold the shard containing the requested document, it proxies the request internally to one of the nodes that do hold the shard replica.
+* Each node maintains Cluster Proxies (Smartproxy/Dumbproxy), which holds meta-data for shards.
+
+****
+
 #### CouchDB VS MongoDB
 
 
@@ -21,6 +34,8 @@ UseCase | Good for read-heavy, Large, stable datasets where queries are known in
 
 * **CouchDB with Map/Reduce is best for predictable, high-performance queries on large data**.
 * **Mango is best for rapid development and flexible, simple queries**.
+
+****
 
 #### Popularity
 * CouchDB was introduced before MongoDB but Mongo is more popular than CouchDB.
