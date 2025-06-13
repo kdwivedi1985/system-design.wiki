@@ -1,17 +1,15 @@
 ### What is MongoDB?
 * MongoDb is open-source NoSQL document based data store.
-* Every document in MongoDB has a primary key called the **_id** field, which uniquely identifies the document. A document can also contain another document as the value of one of its fields— that is known as an **embedded document**. e.g. User and Address in one single JSON object- {"_id": 1, "name": "Alice", "address": { "city": "New York", "zip": "10001" }}.
-* Mongo also supports reference collection called- Object collection. In this approach related data is stored in separate document. e.g. User- { "_id": 1,"name": "Alice","address_id": 101 }  and Address will be stored separatly- { "_id": 101, "city": "New York", "zip": "10001 }
+* Every document in MongoDB has a primary key called the **_id** field, which uniquely identifies the document. A document can also contain another document as the value of one of its fields— that is known as an **embedded document**. e.g. User and Address in one single JSON object- _{"_id": 1, "name": "Alice", "address": { "city": "New York", "zip": "10001" }}_.
+* Mongo also supports **reference collection called- Object collection**. In this approach related data is stored in separate document. e.g. User- > _{ "_id": 1,"name": "Alice","address_id": 101 }_  and Address will be stored separatly-> _{ "_id": 101, "city": "New York", "zip": "10001 }_
 * Mongo is a sharded database, useful in high through secnarios. It default provides **strong consistency and partition tolerant**. Default cofiguration of Read and Write through primary node makes it strongly consistent.
-* 
-* Mongo 4.0 and + are considered as ACID compliant. previous versions did not have Atomicity.
+* Usually NOSQL DBs are considered are non ACID compliant but **Mongo 4.0 and + are considered as ACID compliant**. previous versions did not have Atomicity.
+* Any field in Mongo can be used for querying but index must be created over those used for filters.
 
+****
 
-Mongo 4.0 and + are considered as ACID compliant. previous versions did not have Atomicity.
-
-* Objects can be stored in separate docs- order/orderentry. - called Referencial Doc.
-Any field can be used for querying but index must be created over those used for filters.
-It has a shard_key as well if sharding is enabled. e.g. region key if partitioned with region etc.
+### How does Mongo cluster works?
+It has a shard_key as well if sharding is enabled. e.g. region key if partitioned with region etc.ed with region etc.
 MongoDB uses a similar approach like multiple masters and slaves like Redis with little difference. It has (master + replica set) 
 
 <img width="1200" height="800" alt="image" src="https://github.com/user-attachments/assets/3351114c-88b7-4dad-8561-a2d260a81d15" />
