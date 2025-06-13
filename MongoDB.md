@@ -17,14 +17,10 @@ Supports **hash-based, range-based or zone-based partitioning**.
 * In a MongoDB replica set, all writes go to the primary node. The primary records the operations in a special collection called the **oplog (operations log)**. Secondary nodes replicate data by reading the oplog and applying those changes **asynchronously**.
 * By default Read also goes to primary for strong consistency but that can be changed to secondary for read preferences.
 * Mongo can handle millions of write requests if it is sharded properly.
+* If sharding is enabled in MongoDB, each collection must have a shard key— a field (or compound of fields) used to determine how data is distributed across shards. e.g., you might use a **region** field as the shard key to partition data by region."
 
 
-
-<img width="1200" height="800" alt="image" src="https://github.com/user-attachments/assets/3351114c-88b7-4dad-8561-a2d260a81d15" />
-
-
-
-It has a shard_key as well if sharding is enabled. e.g. region key if partitioned with region etc.ed with region etc.
+<img width="800" height="500" alt="image" src="https://github.com/user-attachments/assets/3351114c-88b7-4dad-8561-a2d260a81d15" />
 
 
 ****
@@ -39,6 +35,6 @@ With this change mogo becomes a **Fully ACID compliant**, but the **trade off of
 
 ### MongoDB Capability
 * Mongo schema is more flexible with better querying capabilities, compared to Cassandra. Cassandra has limited querying.
-* Mongo supports hash-based, range-based and zone-based sharding (geo-based partitioning).
+* Mongo supports **hash-based, range-based and zone-based sharding (geo-based partitioning)**.
 
 ****
