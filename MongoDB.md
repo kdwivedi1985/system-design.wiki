@@ -34,7 +34,7 @@ With this change mogo becomes a **Fully ACID compliant**, but the **trade off of
 ****
 
 ### MongoDB Capability
-* Mongo schema is more flexible with better querying capabilities, compared to Cassandra. Cassandra has limited querying.
 * Mongo supports **hash-based, range-based and zone-based sharding (geo-based partitioning)**.
+* Mongo schema is more flexible with better querying capabilities, compared to Cassandra. Cassandra has limited querying.
 
 ****
