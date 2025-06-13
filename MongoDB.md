@@ -9,27 +9,29 @@
 ****
 
 ### How does Mongo cluster works?
-* MongoDB uses a **multiple-masters** architecture which has **Multiple Masters + Replica Sets** [Primary + Secondary].
-* There is one Controller with replica set (followers) which holds, Meta-data about shards.
-* All writes happens through master and data is written to followers (replica set) for high-availability. It has (master + replica set configuration). Controller(config-server) and Shards both has master and replicas.
-* Writes always goes in the primary node in each replica set. it writes its OPLOGS, Secondaries replicate the changes through oplog asynchronously.
+* MongoDB uses a **multiple-master architecture with replica set**. which means **Multiple Masters + followers** [Primary + Secondary].
+* Replica set is formed at both controller(config-server) and shared level. It means Controller(config-server) and Shards both has master and followers.
+* Mongo has a config-server that acts as controller, and maintains the meta-data about shards. And Config-server has its own replica set.
+Supports **hash-based, range-based or zone-based partitioning**. 
+* All writes happens through master and data is written to followers for high-availability. 
+* In a MongoDB replica set, all writes go to the primary node. The primary records the operations in a special collection called the **oplog (operations log)**. Secondary nodes replicate data by reading the oplog and applying those changes **asynchronously**.
+* By default Read also goes to primary for strong consistency but that can be changed to secondary for read preferences.
+* Mongo can handle millions of write requests if it is sharded properly.
+* Mongo-DB Atlas cloud managed supports auto scaling in cloud, on-perm is manual or through script.
 
-It has a shard_key as well if sharding is enabled. e.g. region key if partitioned with region etc.ed with region etc.
 
 
 <img width="1200" height="800" alt="image" src="https://github.com/user-attachments/assets/3351114c-88b7-4dad-8561-a2d260a81d15" />
 
 
--> 
-Write always goes in the primary node in each replica set. it writes its OPLOGS, Secondaries replicate the changes through oplog asynchronously.
-By default Read also goes to primary for strong consistency but that can be changed to secondary for read preferences.
-Mongo can handle millions of write requests if it is sharded properly.
-Mongo has a config-server that acts as controller, and maintains the meta-data about shards. And Config-server has its own replica set.
-Supports hash-based, range-based or zone-based partitioning. 
 
-Cloud managed Mongo and Redis supports auto scaling. On-perm scaling is manual.
-Mongo-DB Atlas cloud managed supports auto scaling, on-perm is manual or through script.
-Mongo 4.0 and + are considered as ACID compliant. previous versions did not have Atomicity.
+It has a shard_key as well if sharding is enabled. e.g. region key if partitioned with region etc.ed with region etc.
+
+
+
+
+
+
 Atomicity is supported through collections and Mongo supports multi-document transactions and distributed multi-document transactions .
 Mongo 4.2+ has a distributed transaction coordinator or SAGA or 2PC in a distributed environment that supports distributed multi-document transactions.
 With this change mogo becomes a Fully ACID compliant, but the trade off of Atomicity is performance. It’s good for small, quick transactions but large transactions may have conflicts so not recommended to use where relations and strong ACID compliance as they are meant for unstructured data.
