@@ -9,15 +9,18 @@
 ****
 
 ### How does Mongo cluster works?
+* MongoDB uses a **multiple-masters** architecture which has **Multiple Masters + Replica Sets** [Primary + Secondary].
+* There is one Controller with replica set (followers) which holds, Meta-data about shards.
+* All writes happens through master and data is written to followers (replica set) for high-availability. It has (master + replica set configuration). Controller(config-server) and Shards both has master and replicas.
+* Writes always goes in the primary node in each replica set. it writes its OPLOGS, Secondaries replicate the changes through oplog asynchronously.
+
 It has a shard_key as well if sharding is enabled. e.g. region key if partitioned with region etc.ed with region etc.
-MongoDB uses a similar approach like multiple masters and slaves like Redis with little difference. It has (master + replica set) 
+
 
 <img width="1200" height="800" alt="image" src="https://github.com/user-attachments/assets/3351114c-88b7-4dad-8561-a2d260a81d15" />
 
 
--> Multiple Masters + Replica Sets [Primary + Secondary]
--> Writing happens through Primary. Replica set is used for high-availability.
-MongoDB uses multiple primaries (across shards) and secondaries within each replica set.
+-> 
 Write always goes in the primary node in each replica set. it writes its OPLOGS, Secondaries replicate the changes through oplog asynchronously.
 By default Read also goes to primary for strong consistency but that can be changed to secondary for read preferences.
 Mongo can handle millions of write requests if it is sharded properly.
