@@ -17,7 +17,6 @@ Supports **hash-based, range-based or zone-based partitioning**.
 * In a MongoDB replica set, all writes go to the primary node. The primary records the operations in a special collection called the **oplog (operations log)**. Secondary nodes replicate data by reading the oplog and applying those changes **asynchronously**.
 * By default Read also goes to primary for strong consistency but that can be changed to secondary for read preferences.
 * Mongo can handle millions of write requests if it is sharded properly.
-* Mongo-DB Atlas cloud managed supports auto scaling in cloud, on-perm is manual or through script.
 
 
 
@@ -28,12 +27,18 @@ Supports **hash-based, range-based or zone-based partitioning**.
 It has a shard_key as well if sharding is enabled. e.g. region key if partitioned with region etc.ed with region etc.
 
 
+****
 
+#### Is Mongo ACID compliant?
+* Mongo 4.2+ has a distributed transaction coordinator or SAGA or **2PC in a distributed environment** that supports distributed multi-document transactions.
+* **Atomicity** is supported through collections and Mongo supports multi-document transactions and distributed multi-document transactions.
+With this change mogo becomes a **Fully ACID compliant**, but the **trade off of Atomicity is performance**. It’s good for small, quick transactions but large transactions may have conflicts so not recommended to use where relations and strong ACID compliance as they are meant for unstructured data.
+* Mongo-DB Atlas cloud managed supports auto scaling in cloud, on-perm is manual or through script.
 
+****
 
+### MongoDB Capability
+* Mongo schema is more flexible with better querying capabilities, compared to Cassandra. Cassandra has limited querying.
+* Mongo supports hash-based, range-based and zone-based sharding (geo-based partitioning).
 
-Atomicity is supported through collections and Mongo supports multi-document transactions and distributed multi-document transactions .
-Mongo 4.2+ has a distributed transaction coordinator or SAGA or 2PC in a distributed environment that supports distributed multi-document transactions.
-With this change mogo becomes a Fully ACID compliant, but the trade off of Atomicity is performance. It’s good for small, quick transactions but large transactions may have conflicts so not recommended to use where relations and strong ACID compliance as they are meant for unstructured data.
-Mongo schema is more flexible with better querying capabilities, compared to Cassandra. Cassandra has limited querying.
-Mongo supports hash-based, range-based and zone-based sharding (geo-based partitioning)
+****
