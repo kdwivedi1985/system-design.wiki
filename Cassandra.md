@@ -1,7 +1,24 @@
 ### What is Cassandra?
-* Cassandra is a distributed NoSQL database that stores data across the nodes. It is a wide-column DB, similar to Dynamodb. Wide column DBs have rows and columns but each row may have different columns. 
-* Wide column DBs have rows and columns but each row may have different columns. 
-* Query can be formed on **partition key + cluster key**, but not all the columns.Two rows which don't have the same rows can't be queried. Even if two columns are the same, only columns which are indexed can be used for querying.
+* Cassandra is a distributed NoSQL **wide-column DB** database that stores data across the nodes. It is similar to Dynamodb. Wide column DBs have rows and columns but each row may have different columns. 
+* These databases store data in tables, but unlike traditional relational databases, each row can have a different number of columns, and columns are grouped into column families.
+* Sample data for User_Activity:
+
+user_id | activity_date | activity_data
+-- | -- | --
+user_123 | 2024-06-01 | {"login": true, "time": "08:15"}
+user_123 | 2024-06-02 | {"login": true, "time": "09:10"}
+user_123 | 2024-06-03 | {"login": false}
+
+* Data in Cassandra table:
+
+Row Key | Activity:2024-06-01 | Activity:2024-06-02 | Activity:2024-06-03
+-- | -- | -- | --
+user_123 | {"login": true, "time": "08:15"} | {"login": true, "time": "09:10"} | {"login": false}
+
+* Query can be formed on **partition key + cluster key**, 
+* The partition key determines how data is distributed across the cluster. It decides which node stores a particular row. e.g. **user_id** can be a partition key.
+**Clusterning Key**
+but not all the columns.Two rows which don't have the same columns can't be queried. Even if two columns are the same, only columns which are indexed can be used for querying.
 * Data can be filtered based on the partition key. e.g. orderid.
   * Partition key- order_id
   * Primary Key index - PRIMARY KEY ((order_id), item_id)
