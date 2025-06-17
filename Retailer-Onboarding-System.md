@@ -1,4 +1,5 @@
 Retailer Onboarding System
 
 
-![image](https://github.com/user-attachments/assets/a8eaea13-8a5e-4ba0-8bf7-8d7b95524859)
+![image](https://github.com/user-attachments/assets/cd41021e-05d8-40c6-a6e8-c1cdf9d82b6b)
+
