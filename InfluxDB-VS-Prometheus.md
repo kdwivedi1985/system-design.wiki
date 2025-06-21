@@ -21,8 +21,22 @@
 
 <img width="768" alt="image" src="https://github.com/user-attachments/assets/f502f915-dd6d-4d73-9258-42c747990a05" />
 
-
 ****
+
+### Clustering with Prometheus
+* Prometheus is single node system by design. **Thanos** is an open-source project that extends Prometheus to provide:
+  * High-availability, Horizontal Scaling, Deduplication of HA data, Long-term storage (S3 etc.), Global view of multiple prometheus instances.
+* Thanos cluster is not like traditional tightly couple cluster like DB but it is loosely coupled set of components that works together to extend prometheus.
+* **Prometheus instances run normally while Thanos is deployed as side car.**
+* Thanos act as query engine and storage gateway.
+* **Thanos instances can be scalled horizontally (Multiple sidecars, store gateways, query nodes, etc.) which makes it like a cluster.**
+* There can be multiple Prometheus instances connected to Thanos through side car.
+* We may have a regional cluster like below:
+   * prometheus-us-east + sidecar-us-east
+   * prometheus-eu-west + sidecar-eu-west
+   * prometheus-k8s + sidecar-k8s
+
+<img width="786" alt="image" src="https://github.com/user-attachments/assets/133748cb-b3f3-4778-8270-9c55a1607930" />
 
 ### Compare InfluxDB and Prometheus
 
@@ -43,5 +57,3 @@
 * **Many organizations use both Prometheus and InfluxDB, leveraging Prometheus for real-time monitoring and InfluxDB for historical data analysis and long-term storage.**
 
 ****
-
-###
