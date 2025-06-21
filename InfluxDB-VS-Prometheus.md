@@ -1,0 +1,47 @@
+### InfluxDB:
+* InfluxDB is **general purpose time-series database** handle **high write** loads with **flexible data structure**. It is used for **IoT applications, data logging, and real-time analytics**. 
+* InfluxDB 1.x and 2.x are open-source but some features like clustering etc, are not available.
+* InfluxDB Cloud/Enterprise are proprietary. Designed for scale, high availability, and clustering.
+
+****
+
+### Prometheus: 
+* Prometheus is open-source time-series database, specially used for **real-time monitor systems and applications**, especially in dynamic environments like microservices and Kubernetes. 
+
+
+****
+
+### How does Prometheus Stores Data?
+* Prometheus stores time-series in Disc identified as **Metric Name + Label(Key-Value)**.
+   * e.g. http_requests_total{method="GET", handler="/api", status="200"}
+* It uses WAL(write ahead log) + block storage for durability.
+  * First data is written in WAL for safety.
+  * Every 2 hours durability.
+* Time-Series engine manages **block, index and queries.**
+
+<img width="768" alt="image" src="https://github.com/user-attachments/assets/f502f915-dd6d-4d73-9258-42c747990a05" />
+
+
+****
+
+### Compare InfluxDB and Prometheus
+
+
+**Feature** | **Prometheus** | **InfluxDB**
+-- | -- | --
+**Data Collection** | Pull-based (pull from clients in few seconds- http://my-app:8080/metrics) | Push-based
+**Data Model** | Metric name + labels | Measurement, tags, fields
+**Query Language** | PromQL | InfluxQL, Flux
+**Data Types** | float64 (main), limited string | float, int, bool, string
+**Timestamp Precision** | Millisecond | Nanosecond
+**Clustering** | No native (open source) | Enterprise only
+**Alerting** | Built-in (Alertmanager) | External (Kapacitor)
+**Visualization** | Grafana, basic UI | Grafana, Chronograf, InfluxDB UI
+**Best For** | Monitoring, alerting, cloud-native infra | Historical data, IoT, event logging
+
+
+* **Many organizations use both Prometheus and InfluxDB, leveraging Prometheus for real-time monitoring and InfluxDB for historical data analysis and long-term storage.**
+
+****
+
+###
