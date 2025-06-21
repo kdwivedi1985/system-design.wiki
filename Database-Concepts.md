@@ -10,6 +10,11 @@
 * 2PC is Two-Phase Commit in distributed system used to ensure that a transaction across multiple databases or systems either commits completely or rolls back entirely. It ensures data consistency and ACID compliance across distributed systems.
 * The drawbacks of 2PC is potential blocking issues, performance overhead, and complexity in handling failures. 
 ****
+
+### SAGA Pattern
+
+****
+
 ### **Optimistic Lock**
 * Optimistic locking assumes that multiple transactions can complete without affecting each other. It **allows transactions to proceed without locking** the data resources they affect. 
 * Before committing, each transaction verifies that no other transaction has modified the data since it was last read. If a conflict is detected, the transaction is rolled back or retry (re-enforce read/update).
