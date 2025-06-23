@@ -40,7 +40,7 @@
 * Handles continuous writes from thousands from resources.
  * **Use-case**: Monitoring and Observability (Logs ect.), IOT and Sensor data, financial trading platform
 ****
-### Vector DB- FAISS, PineCone
+### Vector DB- FAISS, PineCone, Milvus (Apache)
 * Vector DBs are specialized to store, **index**, and search multi-dimensional vector data - numerical representation (Embeddings) of unstructured data (doc, text, image, audio, video etc).
 * **Use-case**: Retrieval-augmented generation (RAG) for LLMs. Semantic search, recommendation system, Chatbots etc.
 ****
