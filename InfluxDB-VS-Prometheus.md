@@ -7,6 +7,7 @@
 
 ### Prometheus: 
 * Prometheus is open-source time-series database, specially used for **real-time monitor systems and applications**, especially in dynamic environments like microservices and Kubernetes. 
+* It can be configured to send alerts like- High CPU, Memory Issue, Kublet down, Container CPU Throttling, High Network Latency etc.
 
 
 ****
