@@ -16,4 +16,16 @@
    * Has both a text and binary format
    * Designed for high performance, schema flexibility, and machine readability
 
-### Ethereum (a block chain DB)
+### Ethereum (block chain DB)
+* Ethereum is a decentralized state machine that **maintains data across thousand of nodes** using block chain architecture.
+* Each block contains: Transactions Logs, events and Hashes of previous blocks.
+* It maintains Append-only transaction logs.
+
+#### Components of Ethereum
+
+**Component** | Acts Like | Purpose
+-- | -- | --
+**Blockchain** | Append-only transaction log | Immutable history
+**World state (MPT)** | Key-value DB + Merkle Trie | Current snapshot of Ethereum state
+**Contract storage trie** | Nested key-value DB | Smart contract data (variables, storage)
+**Key-Value engine** | Physical storage backend | Persistence layer (LevelDB/RocksDB)
