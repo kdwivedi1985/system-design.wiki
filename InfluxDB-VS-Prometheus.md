@@ -19,7 +19,8 @@
   * Every 2 hours durability.
 * Time-Series engine manages **block, index and queries.**
 
-<img width="800" hieght="700" alt="image" src="https://github.com/user-attachments/assets/c412f955-8eef-4a7b-8abc-3bc9065a2a02" />
+<img width="800" hieght="700" alt="image" src="https://github.com/user-attachments/assets/5bf85d40-69af-45f8-a920-3b047fe9bb9d" />
+
 
 ****
 
