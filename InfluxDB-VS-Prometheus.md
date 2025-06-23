@@ -37,7 +37,7 @@
    * prometheus-eu-west + sidecar-eu-west
    * prometheus-k8s + sidecar-k8s
 
-<img width="800" hieght="700" alt="image" src="https://github.com/user-attachments/assets/88eacca3-388d-4ed1-8c4a-a66b2f75378e" />
+<img width="800" hieght="700" alt="image" src="https://github.com/user-attachments/assets/cdc69219-9654-4153-ac8e-32887a56c5a6" />
 
 ### Compare InfluxDB and Prometheus
 
