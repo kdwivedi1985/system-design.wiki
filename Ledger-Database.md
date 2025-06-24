@@ -28,4 +28,8 @@
 **Blockchain** | Append-only transaction log | Immutable history
 **World state (MPT)** | Key-value DB + Merkle Trie | Current snapshot of Ethereum state
 **Contract storage trie** | Nested key-value DB | Smart contract data (variables, storage)
-**Key-Value engine** | Physical storage backend | Persistence layer (LevelDB/RocksDB)
+**Key-Value engine** | Physical storage backend | Persistence layer (LevelDB/**RocksDB**)
+
+#### How does block chain works?
+
+![image](https://github.com/user-attachments/assets/185f9e89-9f2a-40ac-9b66-ae7dc145ca6f)
