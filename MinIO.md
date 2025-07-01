@@ -7,17 +7,26 @@
 
 ####
 
-### Compare MinIO with S3 and HDFS
+### Compare MinIO with SeaweedFS and S3
 
-**Feature** | **Amazon S3** | **MinIO** | **HDFS (Hadoop Distributed File System)**
+Feature | MinIO | SeaweedFS | Amazon S3
 -- | -- | -- | --
-**Type** | Cloud Object Storage | Self-hosted Object Storage | Distributed File System (block-based)
-**Storage Format** | Object-based | Object-based (S3-compatible) | Block-based (POSIX-like semantics)
-**Deployment** | Managed AWS service | **On-prem, cloud, container-native** | On-prem or cloud (with Hadoop ecosystem)
-**API Interface** | RESTful (S3 API) | RESTful (S3 API compatible) | Java-based API, CLI, limited HTTP support
-**Performance** | High, but abstracted | **Very high (optimized for speed)** | Moderate to high (for big data workloads)
-**Scalability** | Virtually unlimited | High (horizontal scaling) | High (scales with Hadoop nodes)
-**Consistency** | Strong | **Strong** (read-after-write) | Eventually consistent for some operations
-**Use Cases** | Cloud storage, backup, CDN | S3 replacement, hybrid, edge storage | Big Data, analytics, Hadoop/MapReduce jobs
-**Security** | IAM, encryption, fine-grained | IAM, encryption, policy control | Kerberos, ACLs, less granular
-**License** | Proprietary | Open source (AGPLv3) | Open source (Apache 2.0)
+**Storage Format** | Object storage (S3-compatible); flat key-value | Hybrid: Object storage + POSIX-like file system via Filer | Object storage; flat key-value
+**Deployment** | Self-hosted; lightweight binary or container; Kubernetes-native | Self-hosted; standalone or clustered; supports Kubernetes | Fully managed by AWS (no self-hosted version)
+**API Interface** | **Full S3 API compatibility**; AWS SDK-compatible | **S3-compatible API** + gRPC + REST + Filer API (POSIX-like) | Native S3 REST API; AWS SDKs & CLI support
+**Performance** | **Very high**(optimized for throughput and latency); supports erasure coding | **Very high** (fast writes, seeks, streaming); efficient small file storage | High (backed by AWS infra; performance abstracted from user)
+**Scalability** | Horizontally scalable; distributed mode supports multi-node and petabytes | Horizontally scalable; supports volume tiering and replication | Virtually unlimited (scales with AWS infrastructure globally)
+**Consistency** | Strong consistency (read-after-write by default) | Strong consistency across volumes and files | Strong consistency for most operations; eventual for multipart uploads
+**Use Cases** | AI/ML pipelines, hybrid cloud storage, backup/archive, S3 replacement | Media storage, edge systems, document storage, file-object hybrid use | General-purpose cloud apps, web/mobile apps, analytics, SaaS
+**Security** | TLS, IAM-style access control, encryption-at-rest & in-transit, audit logs | TLS, volume-level security, JWT/token-based auth, optional encryption | IAM, bucket policies, encryption (KMS/SSE), access logs, compliance tools
+**License** | AGPL v3 (open source, commercial license available for enterprise) | Apache 2.0 (fully open source, permissive) | Proprietary (AWS)
+
+####
+
+### Usecases
+**Use Case** | **Best Option**
+-- | --
+Lightweight S3-compatible storage | MinIO or SeaweedFS
+Massive-scale unified storage (object/block/file) | Ceph
+Geo-replicated clusters with minimal setup | Garage
+
