@@ -4,6 +4,16 @@
 * Full support for the S3 API (GET, PUT, POST, DELETE, etc.)
 * Supports Horizontal Scaling: Easily scales from a single node to thousands of nodes.
 * MinIO is more popular than HDFS for on-perm use cases for Object storage.
+* MinIO can be used for Big Data / Machine Learning environments, HDFS replacements, High performance data lake, Cloud native applications (replacing file and block) etc.
+
+####
+
+![image](https://github.com/user-attachments/assets/40567907-3b80-4f21-8d05-982c9f5da987)
+
+* The nodes in MinIO cluster are grouped into a server pool. Each node is aware of the entire cluster topology, so any client can connect to any node. The node receiving the request routes internal operations to the correct nodes and returns the final response to the client.
+* MinIO splits each object into **data and parity shards** using Reed-Solomon **erasure coding**. For example, with 12 disks, an object might be split into 6 data shards and 6 parity shards. This allows the system to tolerate the loss of up to half the nodes or drives without data loss.
+* While clients can connect to any node, it is recommended to use a load balancer.
+* Data and meta-data synchronization between nodes is managed automatically through erasure coding and internal healing processes.
 
 ####
 
