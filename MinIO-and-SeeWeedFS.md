@@ -18,12 +18,16 @@
 ####
 
 ### SeeWeedFS
-* SeeWeedFS is an open source distributed storage system optimized for **speed, low overhead, and high scalability**.
+* SeaweedFS is a** distributed file system** with a layered architecture designed for **scalability, high performance, and efficient metadata management**.
 * Supports both:
    * File system semantics (POSIX-like via Filer)
    * Object storage semantics (S3-compatible API)
 * Built-in support for Geo Replication (cross-data center replication.
 * It Can be mounted via FUSE or exposed via NFS.
+* Core Components:
+   * **Master Server** : Manages cluster metadata, volume assignments, and topology. Coordinates volume servers.
+   * **Volume Server** : Stores actual file data in chunks and in large disk files (volumes). Handles read/write operations.
+   * **Filer Server (optional)** : Provides advanced features (POSIX, S3, WebDAV) and manages rich metadata via an external database.
 
 ### Compare MinIO with SeaweedFS and S3
 
