@@ -6,7 +6,7 @@
 * MinIO is more popular than HDFS for on-perm use cases for Object storage.
 * MinIO can be used for Big Data / Machine Learning environments, HDFS replacements, High performance data lake, Cloud native applications (replacing file and block) etc.
 
-####
+######
 
 ![image](https://github.com/user-attachments/assets/40567907-3b80-4f21-8d05-982c9f5da987)
 
@@ -15,7 +15,7 @@
 * While clients can connect to any node, it is recommended to use a load balancer.
 * Data and meta-data synchronization between nodes is managed automatically through erasure coding and internal healing processes.
 
-####
+######
 
 ### SeeWeedFS
 * SeaweedFS is a** distributed file system** with a layered architecture designed for **scalability, high performance, and efficient metadata management**.
@@ -28,6 +28,8 @@
    * **Master Server** : Manages cluster metadata, volume assignments, and topology. Coordinates volume servers.
    * **Volume Server** : Stores actual file data in chunks and in large disk files (volumes). Handles read/write operations.
    * **Filer Server (optional)** : Provides advanced features (POSIX, S3, WebDAV) and manages rich metadata via an external database.
+
+#####
 
 ### Compare MinIO with SeaweedFS and S3
 
@@ -43,7 +45,7 @@ Feature | MinIO | SeaweedFS | Amazon S3
 **Security** | TLS, IAM-style access control, encryption-at-rest & in-transit, audit logs | TLS, volume-level security, JWT/token-based auth, optional encryption | IAM, bucket policies, encryption (KMS/SSE), access logs, compliance tools
 **License** | AGPL v3 (open source, commercial license available for enterprise) | Apache 2.0 (fully open source, permissive) | Proprietary (AWS)
 
-####
+#####
 
 ### Usecases
 **Use Case** | **Best Option**
