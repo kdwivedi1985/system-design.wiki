@@ -50,7 +50,7 @@
 * Transactions are cryptographically hashed to prevent tempering. 
  * **Use-case**: Banking (transactions, balances etc.), supply-chain, healthcare, regulatory compliance, blockchain etc.
 ****
-### Blob/Object Storage- S3, Azure Blob Storage, MinIO (open-source), HDFS can act as blob store
+### Blob/Object Storage- S3, Azure Blob Storage, MinIO, SeaweedFS (open-source), HDFS can act as blob store
 * Can store large amount of unstructured data e.g. Documents, media (Images, audio, video) and other content(vmware, db backup as blobs" (Binary Large Objects).
 * **Types of Blob Storage**
   * **Block Blobs**: Efficiently stores large files into chunks and supports parallel update/uploads. e.g. document, images, media, backups.
