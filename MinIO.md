@@ -3,7 +3,7 @@
 * It is API-compatible with Amazon S3, which means it can act as a drop-in replacement for AWS S3 in on-premises or hybrid cloud environments.
 * Full support for the S3 API (GET, PUT, POST, DELETE, etc.)
 * Supports Horizontal Scaling: Easily scales from a single node to thousands of nodes.
-
+* MinIO is more popular than HDFS for on-perm use cases for Object storage.
 
 ####
 
