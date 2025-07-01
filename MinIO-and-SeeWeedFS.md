@@ -17,6 +17,14 @@
 
 ####
 
+### SeeWeedFS
+* SeeWeedFS is an open source distributed storage system optimized for **speed, low overhead, and high scalability**.
+* Supports both:
+   * File system semantics (POSIX-like via Filer)
+   * Object storage semantics (S3-compatible API)
+* Built-in support for Geo Replication (cross-data center replication.
+* It Can be mounted via FUSE or exposed via NFS.
+
 ### Compare MinIO with SeaweedFS and S3
 
 Feature | MinIO | SeaweedFS | Amazon S3
