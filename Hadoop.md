@@ -13,11 +13,20 @@
 
 * Beyond HDFS, YARN, and MapReduce there are other tools and applications to help collect, store, process, analyze, and manage big data. These include Apache Pig, Apache Hive, Apache HBase, Apache Spark, Presto, and Apache Zeppelin etc.
 
+![image](https://github.com/user-attachments/assets/b58fb6f0-9e95-4f81-8a87-b729fae661e6)
+
 ### How does Hadoop works?
 * Hadoop allows distribution of datasets across a cluster. **Processing is performed in parallel on multiple servers simultaneously**.
 * Client applications input data into Hadoop. **HDFS handles metadata and the distributed file system**. MapReduce then processes and converts the data. Finally, **YARN divides the jobs across the computing cluster.**
 
-### Hadoop Architecture
+### Hadoop Cluster Architecture
+* In a Hadoop cluster has Master and Slave architecture. Master node controls or manages other nodes.
+* Master Node consists of **NamedNode** (HDFS) and **ResourceManager** (YARN).
+* Requests are served by Primary node. Secondary Master Node is setup for high availability.
+* Zookeeper Promote Standby to Active if the current Active node fails.
+
+a "NameNode" is specifically responsible for managing the file system metadata (like file locations) within the HDFS, essentially acting as the "master node" for the file system, 
+while "YARN" is a separate resource management system that allocates computing resources across the entire cluster, allowing different applications to run on the same nodes without conflicting with each other; meaning a "master node" could refer to either the NameNode (for HDFS operations) or the YARN ResourceManager depending on the context.
 
 
 
