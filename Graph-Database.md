@@ -28,9 +28,23 @@
 
 ### How does Neo4J internally works?
 * Neo4j uses a **native graph storage engine** which uses **fixed-size record structures with pointers** for high-performance traversal. It **doesn’t store data in relational tables, JSON documents, or key-value** pairs like many other databases.
-  * Each **node** is stored as a fixed-size record in the **neostore.nodestore.db** file. Which contains: **nodeid**, **pointer to first relation**, **pointer to properties**, **pointer to labels**.
-  * Each **relationship** is also a fixed-size record stored in **neostore.relationshipstore.db** file, it includes: **relationship id, start node id and end node id, relationship type, A pointer to properties, Pointers to the next relationship for each node (doubly-linked list)**. This makes traversing from a node to its connected nodes O(1) in most cases.
-  * **Properties** are stored separately in the **neostore.propertystore.db**. Each property is a record of: **Property type (string, int, float, etc.), Key ID (e.g., “name” → 101), Value (e.g., "Alice"), Pointer to next property**.
+  * Each **node** is stored as a fixed-size record in the **neostore.nodestore.db** file. Which contains: 
+      - **nodeid**, 
+      - **pointer to first relation**, 
+      - **pointer to properties**, 
+      - **pointer to labels**.
+  * Each **relationship** is also a fixed-size record stored in **neostore.relationshipstore.db** file, it includes: 
+      - **relationship id**, 
+      - **start node id and end node id**, 
+      - **relationship type**, 
+      - **A pointer to properties**, 
+      - **Pointers to the next relationship for each node (doubly-linked list)**. 
+      * This makes traversing from a node to its connected nodes O(1) in most cases.
+  * **Properties** are stored separately in the **neostore.propertystore.db**. Each property is a record of: 
+      - **Property type (string, int, float, etc.)**, 
+      - **Key ID (e.g., “name” → 101)**, 
+      - **Value (e.g., "Alice")**, 
+      - **Pointer to next property**.
   * Labels and relationship types are stored as integers internally.
   * Indexes are stored separately to speed up lookups. Index are build using B-tree and fulltext indexes (via Lucene). Constraints (e.g., uniqueness) are also tracked internally.
   * Neo4j uses a write-ahead log (WAL) for durability.
