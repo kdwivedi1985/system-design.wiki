@@ -51,8 +51,10 @@
   * _**Neo4j uses property chains (linked lists) when there are multiple properties on a node or relationship.**_
 
 # Amazon Neptune
-
-
+* Amazon Neptune is a fully managed graph database service offered by Amazon Web Services (AWS). It is designed to store and query highly connected data, making it ideal for applications like social networks, recommendation engines, fraud detection, knowledge graphs, and network/IT operations.
+* **Amazon Neptune supports two popular graph models**:
+  * **Property Graph (PG)**: Accessed using Gremlin (query language from Apache TinkerPop). Use it for general-purpose graphs (e.g., social networks).
+  * **RDF (Resource Description Framework)**: Accessed using SPARQL. Use it for semantic web/linked data (e.g., knowledge graphs like Wikidata).
 
 # Use cases for GraphDB
 * **Social networks**: Friend relationships, group memberships, interactions.
