@@ -20,13 +20,27 @@
 * Client applications input data into Hadoop. **HDFS handles metadata and the distributed file system**. MapReduce then processes and converts the data. Finally, **YARN divides the jobs across the computing cluster.**
 
 ### Hadoop Cluster Architecture
-* In a Hadoop cluster has Master and Slave architecture. Master node controls or manages other nodes.
-* Master Node consists of **NamedNode** (HDFS) and **ResourceManager** (YARN).
+* Hadoop cluster follows Master and Slave architecture. Master node controls other nodes.
 * Requests are served by Primary node. Secondary Master Node is setup for high availability.
-* Zookeeper Promote Standby to Active if the current Active node fails.
+* Zookeeper Promotes Standby to Active if the current Active node fails.
 
-a "NameNode" is specifically responsible for managing the file system metadata (like file locations) within the HDFS, essentially acting as the "master node" for the file system, 
-while "YARN" is a separate resource management system that allocates computing resources across the entire cluster, allowing different applications to run on the same nodes without conflicting with each other; meaning a "master node" could refer to either the NameNode (for HDFS operations) or the YARN ResourceManager depending on the context.
+![image](https://github.com/user-attachments/assets/22c59417-bdd9-4b4a-b1be-52261d63559c)
+
+* **Master Node**: Handles meta-data management, resource management and Parallel processing for Map-Reduce. It consists of **NamedNode** (HDFS) and **ResourceManager** (YARN).
+  * **NameNode** is specifically responsible for managing the file system **metadata within the HDFS**.
+    * **Meta-data** consists of file name, permission, block id, block location, number of replicas etc.
+  * **ResourceManager**: YARN is a separate resource management system that **allocates computing resources across the entire cluster**, allowing different applications to run on the same nodes without conflicting with each other. 
+  * **Master Node** could refer to either the NameNode (for HDFS operations) or the YARN ResourceManager depending on the context.
+
+* **Slave Nodes**: Slave Node is a worker machine in the cluster that stores **data and/or runs computation tasks**. It receives instructions from master nodes like the NameNode (HDFS) or ResourceManager (YARN).
+  * **DataNode** and **NodeManager** are the key components of Slave node.
+  * **DataNode**: 
+    * DataNode Stores the actual HDFS data blocks**.
+    * DataNode communicates with NamedNode, sends heart-beat, handle replication, read/write etc.
+  * **NodeManager**: It is a YARN Component. **Manages compute resources and containers** on that node.
+    * NodeManager communicates with ResourceManager and Application Master.
+    * It **launches and monitors containers for Map/Reduce or other applications**.
+    * Reports resource usage and node health to ResourceManager.
 
 
 
