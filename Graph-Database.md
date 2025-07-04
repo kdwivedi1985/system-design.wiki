@@ -60,3 +60,5 @@
 * **Fraud detection**: Identifying suspicious activity via graph patterns.
 * **Knowledge graphs**: Managing complex domain knowledge (e.g., in healthcare or law).
 * **Network & IT operations**: Infrastructure modeling, impact analysis.
+
+<img width="933" alt="image" src="https://github.com/user-attachments/assets/7e176e60-6fce-44e4-81d2-68c7066410b3" />
