@@ -52,13 +52,16 @@
 
 * **Components Of YARN**: It has two main components **Resource Manager and Node Manager**.
   * **Resource Manager**: ResourceManager (RM) is the central authority that includes two key internal components
-    * **Application Manager**:
+    * **Application Manager**: Works with Client, Scheduler, NodeManager and ApplicationMaster
         * Receives job submissions from clients.
         * Maintains a registry of running applications.
-        * Works with the scheduler to allocate the first container for each new job — this container runs the ApplicationMaster.
+        * Works with the scheduler to **allocate the first container** for each new job — this container runs the **ApplicationMaster**.
         * Coordinates the launch of the ApplicationMaster on a NodeManager.
-        * Handles application life cycle tracking and recovery in case of failure.
-    * **Scheduler**:
+        * **Handles application life cycle tracking and recovery in case of failure.**
+    * **Scheduler**: Allocates containers and resources and works with Application Manager, Node Manager and Application Master.
+        * Allocates resources (CPU, memory), Container across applications.
+        * Makes decisions based on scheduling policies (e.g., **Capacity Scheduler, Fair Scheduler, FIFO**).
+        * The Scheduler decides which application gets how much resource (like CPU and memory) on which node, based on the current availability and policies.
 
   * **Node Manager**:
     * **Application Manager**:
