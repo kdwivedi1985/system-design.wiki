@@ -48,11 +48,16 @@
 * Supports running different types of applications (e.g., MapReduce, Spark, Hive) simultaneously on the same cluster.
 * Monitoring & Coordination: Keeps track of running jobs, application progress, and node health.
 
-![image](https://github.com/user-attachments/assets/7ce2f6fd-8ea7-487e-a8d2-d6349793a740)
+![image](https://github.com/user-attachments/assets/aa1426e4-ea80-42ff-a0b3-659403ea1fd7)
 
-* **Components Of YARN**:
-  * **Resource Manager**:
+* **Components Of YARN**: It has two main components **Resource Manager and Node Manager**.
+  * **Resource Manager**: ResourceManager (RM) is the central authority that includes two key internal components
     * **Application Manager**:
+        * Receives job submissions from clients.
+        * Maintains a registry of running applications.
+        * Works with the scheduler to allocate the first container for each new job — this container runs the ApplicationMaster.
+        * Coordinates the launch of the ApplicationMaster on a NodeManager.
+        * Handles application life cycle tracking and recovery in case of failure.
     * **Scheduler**:
 
   * **Node Manager**:
