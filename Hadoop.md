@@ -24,7 +24,7 @@
 * Requests are served by Primary node. Secondary Master Node is setup for high availability.
 * Zookeeper Promotes Standby to Active if the current Active node fails.
 
-![image](https://github.com/user-attachments/assets/22c59417-bdd9-4b4a-b1be-52261d63559c)
+![image](https://github.com/user-attachments/assets/a09bf2e6-9e4d-4d32-8f98-37a13748a8c4)
 
 * **Master Node**: Handles meta-data management, resource management and Parallel processing for Map-Reduce. It consists of **NamedNode** (HDFS) and **ResourceManager** (YARN).
   * **NameNode** is specifically responsible for managing the file system **metadata within the HDFS**.
