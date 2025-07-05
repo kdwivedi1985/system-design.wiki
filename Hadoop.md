@@ -32,7 +32,7 @@
   * **ResourceManager**: YARN is a separate resource management system that **allocates computing resources across the entire cluster**, allowing different applications to run on the same nodes without conflicting with each other. 
   * **Master Node** could refer to either the NameNode (for HDFS operations) or the YARN ResourceManager depending on the context.
 
-* **Slave Nodes**: Slave Node is a worker machine in the cluster that stores **data and/or runs computation tasks**. It receives instructions from master nodes like the NameNode (HDFS) or ResourceManager (YARN).
+* **Slave Nodes**: Slave Node is a **worker node/machine** in the cluster that stores **data and/or runs computation tasks**. It receives instructions from master nodes like the NameNode (HDFS) or ResourceManager (YARN).
   * **DataNode** and **NodeManager** are the key components of Slave node.
   * **DataNode**: 
     * **DataNode Stores the actual HDFS data blocks**.
@@ -43,7 +43,19 @@
     * Reports resource usage and node health to ResourceManager.
 
 ### YARN and it's Architecture
-
+* YARN (Yet Another Resource Negotiator) serves as **resource management layer** in Hadoop Ecosystem.  resource management and job scheduling.
+* YARN performs **centralized resource management, job scheduling and handles scalability & efficiency**.
+* Supports running different types of applications (e.g., MapReduce, Spark, Hive) simultaneously on the same cluster.
+* Monitoring & Coordination: Keeps track of running jobs, application progress, and node health.
 
 ![image](https://github.com/user-attachments/assets/7ce2f6fd-8ea7-487e-a8d2-d6349793a740)
+
+* **Components Of YARN**
+  * **Resource Manager**:
+    * **Application Manager**:
+    * **Scheduler**:
+
+  * **Node Manager**:
+    * **Application Manager**:
+    * **Container**:
 
