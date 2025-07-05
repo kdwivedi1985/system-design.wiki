@@ -45,5 +45,5 @@
 ### YARN and it's Architecture
 
 
-![image](https://github.com/user-attachments/assets/78409c57-1bc5-4111-a108-0fd291c35347)
+![image](https://github.com/user-attachments/assets/7ce2f6fd-8ea7-487e-a8d2-d6349793a740)
 
