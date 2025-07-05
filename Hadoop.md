@@ -50,7 +50,7 @@
 
 ![image](https://github.com/user-attachments/assets/7ce2f6fd-8ea7-487e-a8d2-d6349793a740)
 
-* **Components Of YARN**
+* **Components Of YARN**:
   * **Resource Manager**:
     * **Application Manager**:
     * **Scheduler**:
