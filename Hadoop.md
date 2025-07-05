@@ -35,7 +35,7 @@
 * **Slave Nodes**: Slave Node is a worker machine in the cluster that stores **data and/or runs computation tasks**. It receives instructions from master nodes like the NameNode (HDFS) or ResourceManager (YARN).
   * **DataNode** and **NodeManager** are the key components of Slave node.
   * **DataNode**: 
-    * DataNode Stores the actual HDFS data blocks**.
+    * **DataNode Stores the actual HDFS data blocks**.
     * DataNode communicates with NamedNode, sends heart-beat, handle replication, read/write etc.
   * **NodeManager**: It is a YARN Component. **Manages compute resources and containers** on that node.
     * NodeManager communicates with ResourceManager and Application Master.
