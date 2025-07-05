@@ -42,5 +42,8 @@
     * It **launches and monitors containers for Map/Reduce or other applications**.
     * Reports resource usage and node health to ResourceManager.
 
+### YARN and it's Architecture
 
+
+![image](https://github.com/user-attachments/assets/78409c57-1bc5-4111-a108-0fd291c35347)
 
