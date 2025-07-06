@@ -92,3 +92,6 @@
 
 ### How does application master runs containers on different slaves than it's own?
 * ApplicationMaster doesn't launch containers itself. It requests containers from the ResourceManager(Scheduler), and the NodeManagers on the assigned nodes actually launch them. ApplicationMaster contacts the ResourceManager, asking for containers to run tasks with resource requirement and preference. **Scheduler then allocates containers on appropriate nodes.**
+
+### Does Hadoop Support Auto-Scaling?
+* No, Out of the box, Hadoop (including YARN) does not support native auto-scaling like cloud-native platforms such as Kubernetes does. However, auto-scaling can be implemented in Cloud.
