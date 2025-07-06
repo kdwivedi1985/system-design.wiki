@@ -85,7 +85,7 @@
  * ResourceManager maintains a global view of all available resources across the cluster based on above information.
  * When an ApplicationMaster requests containers, the ResourceManager allocates them based on what’s available on the worker nodes.
 
-### Haw are failures handled if a distributed node or a container is crashed?
+### How are failures handled if a distributed node or a container is crashed?
  * If **container** is crashed, **Application Master** will retry the task on another container.
  * If **Application Master** Fails- YARN supports automatic ApplicationMaster recovery. If configured, the **ResourceManager** restarts the ApplicationMaster on a different healthy node. If recovery is enabled, new AM can recover the job’s previous state and continue managing the app without restarting tasks.
  * If **Node** Fails- Resource Manager removes it from the list of healthy nodes. All containers that were running on that node are marked as failed. Application Master sees which containers were lost and reschedules those tasks on other nodes. If AM fails, ResourceManager restarts the ApplicationMaster on a different healthy node.
