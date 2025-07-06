@@ -75,4 +75,5 @@
       * Handles task re-execution on failure
     * **Container**:
       * YARN Containers are little different than Docker containers. A is a logical bundle of physical resources (CPU, memory, etc.) assigned by YARN to run a task (Map task, Spark executor, etc.). YARN can be configured to launch its containers as Docker containers.
+      * It grants rights to an application to use a specific amount of resources (memory, CPU etc.) on a specific host.
 
