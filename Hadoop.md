@@ -77,3 +77,4 @@
       * YARN Containers are little different than Docker containers. A is a logical bundle of physical resources (CPU, memory, etc.) assigned by YARN to run a task (Map task, Spark executor, etc.). YARN can be configured to launch its containers as Docker containers.
       * **It grants rights to an application to use a specific amount of resources (memory, CPU etc.) on a specific host**.
 
+### How does Resource Manager from Master knows are resources while resources resides in Worker Nodes?
