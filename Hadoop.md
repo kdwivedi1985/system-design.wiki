@@ -72,9 +72,15 @@
       * It is like a **project manager** for a specific application, manages the lifecycle for single Job(MapReduce, Spark, or Hive query etc.).
       * It negotiates tasks with Resource Manager.
       * It monitor tasks by communicating with Node manager to **launch and monitor containers**.
-      * Handles task re-execution on failure
+      * Handles task re-execution on failure.
     * **Container**:
       * YARN Containers are little different than Docker containers. A is a logical bundle of physical resources (CPU, memory, etc.) assigned by YARN to run a task (Map task, Spark executor, etc.). YARN can be configured to launch its containers as Docker containers.
       * **It grants rights to an application to use a specific amount of resources (memory, CPU etc.) on a specific host**.
 
-### How does Resource Manager from Master knows are resources while resources resides in Worker Nodes?
+### How does Resource Manager on the Master knows about resources while resources are allocated to Worker Nodes?
+    * NodeManager on a worker node sends heartbeats to the ResourceManager and reports:
+      - Total memory & vCores available
+      - Containers running
+      - Node health
+    * ResourceManager maintains a global view of all available resources across the cluster based on above information.
+    * When an ApplicationMaster requests containers, the ResourceManager allocates them based on what’s available on the worker nodes.
