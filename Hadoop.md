@@ -43,7 +43,7 @@
     * Reports resource usage and node health to ResourceManager.
 
 ### YARN and it's Architecture
-* YARN (Yet Another Resource Negotiator) serves as **resource management layer** in Hadoop Ecosystem.  resource management and job scheduling.
+* YARN (Yet Another Resource Negotiator) serves as **resource management layer** in Hadoop Ecosystem.  It consists of resource management and job scheduling.
 * YARN performs **centralized resource management, job scheduling and handles scalability & efficiency**.
 * Supports running different types of applications (e.g., MapReduce, Spark, Hive) simultaneously on the same cluster.
 * Monitoring & Coordination: Keeps track of running jobs, application progress, and node health.
