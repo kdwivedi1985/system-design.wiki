@@ -63,7 +63,16 @@
         * Makes decisions based on scheduling policies (e.g., **Capacity Scheduler, Fair Scheduler, FIFO**).
         * The Scheduler decides which application gets how much resource (like CPU and memory) on which node, based on the current availability and policies.
 
-  * **Node Manager**:
-    * **Application Manager**:
+  * **Node Manager**: It is an Worker Agent runs on every node, responsible for **managing containers and monitoring resources**. 
+    - It has two components **Application Master and Container**. 
+    - Node Manager communicates with - 
+      - **Resource Manager** for sending heart beats and receiving container commands and 
+      - **Application Manager** to launch tasks inside containers.
+    * **Application Master**:
+      * It is like a **project manager** for a specific application, manages the lifecycle for single Job(MapReduce, Spark, or Hive query etc.).
+      * It negotiates tasks with Resource Manager.
+      * It monitor tasks by communicating with Node manager to **launch and monitor containers**.
+      * Handles task re-execution on failure
     * **Container**:
+      * YARN Containers are little different than Docker containers. A is a logical bundle of physical resources (CPU, memory, etc.) assigned by YARN to run a task (Map task, Spark executor, etc.). YARN can be configured to launch its containers as Docker containers.
 
