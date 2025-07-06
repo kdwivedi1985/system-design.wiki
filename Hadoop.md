@@ -89,3 +89,6 @@
  * If **container** is crashed, **Application Master** will retry the task on another container.
  * If **Application Master** Fails- YARN supports automatic ApplicationMaster recovery. If configured, the **ResourceManager** restarts the ApplicationMaster on a different healthy node. If recovery is enabled, new AM can recover the job’s previous state and continue managing the app without restarting tasks.
  * If **Node** Fails- Resource Manager removes it from the list of healthy nodes. All containers that were running on that node are marked as failed. Application Master sees which containers were lost and reschedules those tasks on other nodes. If AM fails, ResourceManager restarts the ApplicationMaster on a different healthy node.
+
+### How does application master runs containers on different slaves than it's own?
+* ApplicationMaster doesn't launch containers itself. It requests containers from the ResourceManager(Scheduler), and the NodeManagers on the assigned nodes actually launch them. ApplicationMaster contacts the ResourceManager, asking for containers to run tasks with resource requirement and preference. **Scheduler then allocates containers on appropriate nodes.**
