@@ -1,4 +1,4 @@
-### What is Hadoop?
+## What is Hadoop?
 * Apache Hadoop is an **open source framework** for **storing and processing of large datasets across distributed clusters**. It can scale up from a single computer to thousands of clustered computers, with each machine offering local computation and storage. It supports datasets from gigabytes to petabytes of data. [**We can say Hadoop is Big data platform which has storage and computation capabilities**]. 
 
 ### What are the components/modules of Hadoop?
@@ -95,3 +95,19 @@
 
 ### Does Hadoop Support Auto-Scaling?
 * No, Out of the box, Hadoop (including YARN) does not support native auto-scaling like cloud-native platforms such as Kubernetes does. However, auto-scaling can be implemented in Cloud.
+
+
+####
+
+## What is Hive?
+
+
+## What is HBase?
+
+
+## What is Pig?
+
+
+## What is SQOOP?
+
+## What is OZIEE?
