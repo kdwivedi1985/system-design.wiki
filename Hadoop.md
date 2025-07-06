@@ -84,3 +84,8 @@
    - Node health
  * ResourceManager maintains a global view of all available resources across the cluster based on above information.
  * When an ApplicationMaster requests containers, the ResourceManager allocates them based on what’s available on the worker nodes.
+
+### Haw are failures handled if a distributes node or a container is crashed?
+ * If container is crashed, Application Master will retry the task on another container.
+ * If Application Master Fails, Resource Manger can restart Application Master and recover the state.
+ * If Node Fails- RM removes it from the list of healthy nodes, All containers that were running on that node are marked as failed, AM sees which containers were lost and reschedules tasks on other nodes, RM can restart the AM on a different node (if configured)
