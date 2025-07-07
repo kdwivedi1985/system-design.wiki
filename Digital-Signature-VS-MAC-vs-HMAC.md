@@ -1,8 +1,16 @@
-* Message Authentication Code- A short, fixed-size tag generated using a secret key and a message to ensure data integrity and authentication. Integrity and authentication only.(e.g., CBC-MAC, CMAC). Use Case- Smart cards, embedded systems, low-level protocols [
+* Message Authentication Code- A short, fixed-size tag generated using a secret key and a message to ensure data integrity and authentication. 
+it uses a secret key to generate a fixed-size output (the MAC) from a variable-length message. This MAC is then appended to the message and transmitted. The receiver can then use the same secret key and algorithm to generate a MAC from the received message. If the generated MAC matches the received MAC, the message is verified as authentic and unaltered. 
+Integrity and authentication only.(e.g., CBC-MAC, CMAC). Use Case- Smart cards, embedded systems, low-level protocols [
 MACs can be faster and simpler than hash-based options.]
+![image](https://github.com/user-attachments/assets/feb5acd4-1b2f-436b-9632-9e55e2193c17)
+
 * Hash-based Message Authentication Code- cryptographic hash function (like SHA-256) along with a secret key to produce the tag. It's more standardized and widely used. Integrity and authentication only, Symmetric cryptography (Shared secret key), (HMAC-SHA256, HMAC-SHA1, etc.). Use Cases- API authentication (e.g., AWS), TLS, JWT, webhooks these includes SHA256.
+![image](https://github.com/user-attachments/assets/34b5c22a-724c-4a52-992d-a99ad599b8e3)
+
+
 * Digital Signature- Integrity, authentication, non-repudiation, Asymmetric cryptography (Public/Private key pair), (RSA, ECDSA, EdDSA)
 UseCase- TLS cert, Secure email, legal docs (docusign)
+
 
 Feature / Property | MAC | HMAC | Digital Signature
 -- | -- | -- | --
