@@ -11,7 +11,7 @@
 ### Why MongoDB is not considered as highly-available?
 * In Mongo, only one node is selected as primary taking the write operations.
 * MongoDB may become unavailable for few seconds during leader section when primary is down.
-* It prioritises consistency over availability during network partition: If **majority of your replicas (secondary node) are not reachable**, primary node will stop taking the request to maintain consistency. 
+* It prioritizes consistency over availability during network partition: If **majority of your replicas (secondary node) are not reachable**, primary node will stop taking the request to maintain consistency. 
 
 ****
 
