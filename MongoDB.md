@@ -8,6 +8,13 @@
 
 ****
 
+### Why MongoDB is not considered as highly-available?
+* In Mongo, only one node is selected as primary taking the write operations.
+* MongoDB may become unavailable for few seconds during leader section when primary is down.
+* It prioritises consistency over availability during network partition: If **majority of your replicas (secondary node) are not reachable**, primary node will stop taking the request to maintain consistency. 
+
+****
+
 ### How does Mongo cluster works?
 * MongoDB uses a **multiple-master architecture with replica set**. which means **Multiple Masters + followers** [Primary + Secondary].
 * Replica set is formed at both controller(config-server) and shared level. It means Controller(config-server) and Shards both has master and followers.
