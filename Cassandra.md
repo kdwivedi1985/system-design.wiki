@@ -20,7 +20,7 @@ user_123 | {"login": true, "time": "08:15"} | {"login": true, "time": "09:10"} |
   * **user_id** is the partition key, and **activity_date** is the clustering key. All activities for a user are stored together, sorted by date.
 * The **partition key** determines how data is distributed across the cluster. It decides which node stores a particular row. e.g. **user_id** can be a partition key.
 **Clustering Key** determines the **order** in which rows are stored within a partition. All rows with the same partition key are **sorted** and stored on disk according to their clustering key values.
-* Apart for cluster key, an **index** (secondary index or storage-attached index) can be created which allows you to efficiently query data using columns that are not part of the primary key (partition or clustering key). Only columns which are indexed can be used for querying.
+* Apart from cluster key, an **index** (secondary index or storage-attached index) can be created which allows you to efficiently query data using columns that are not part of the primary key (partition or clustering key). Only columns which are indexed can be used for querying.
   * **Index**- Use for applications that require fast read and write speeds. 
 * It is considered eventually-consistent as reads and writes both can happen on any node.
 
