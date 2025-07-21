@@ -1,4 +1,4 @@
-### Synchronous- Request-Response/ One-to-One/ Point-to-Point/ (Client-Server):
+### Synchronous Communication:
 * One component(Client) sends a request and waits for a response. 
 ****
 ### Asynchronous Communication:
