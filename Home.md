@@ -11,5 +11,6 @@ Hive
 HBase
 Pig
 Flink
+Redshift
 
 
