@@ -96,11 +96,14 @@
 ### Does Hadoop Support Auto-Scaling?
 * No, Out of the box, Hadoop (including YARN) does not support native auto-scaling like cloud-native platforms such as Kubernetes does. However, auto-scaling can be implemented in Cloud.
 
-
-####
-
 ## What is Hive?
-
+* Hive is data **warehouse system**/fnfrastructure build on top of Hadoop. It allows us to **manage and query** the large dataset stored in distributed storage system using **SQL like queries** called **HiveQL**.
+* In other words, we can say that Hive acts as an abstraction layer on top of HDFS, allowing users to interactively query and retrieve data through familiar SQL syntax.
+* It translates SQL like queries to Map-Reduce and Spark jobs etc.
+* Hive can be used for data summarization, batch processing, ETL and ad-hoc queries.
+* Hive can store meta-data pointing to data stored in HDFS or it can store the actual data in Hive tables as well.
+* Tables in hive can point to data stored in various formats in HDFS: Text, Parquet, ORC(Optimized Row Columnar-default), etc.
+* ORC is column-oriented format and supports ACID transactions.
 
 ## What is HBase?
 
