@@ -111,3 +111,7 @@
 ## What is SQOOP?
 
 ## What is OZIEE?
+
+## EMR
+
+## Redshift
