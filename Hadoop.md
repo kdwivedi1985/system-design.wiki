@@ -108,7 +108,17 @@
 <img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/70d6eaa6-8e13-4dde-bb31-683ccc571140" />
 
 ## What is HBase?
+* HBase is an open source key-value based, column oriented, No-SQL distributed database, build on top of HDFS.
+* Supports real time read/write to large dataset.
+* HBase can store billions of rows and millions of columns. 
+* Cassandra and HBase are similar but differs in architecture and consistency. HBase follows Master-Salve(Worker) architecture and provides strong consistency while Cassandra is single master architecture and eventual consistent. 
+* HBase is good for read heady workloads.
 
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/68153481-f469-4da0-aa9d-88f10d3124eb" />
+
+* **HMaster (Master Node)**: Manages the cluster and maintains meta-data. 
+* **RegionServers** (Worker Nodes): These are the actual worker nodes which handle actual read/write operations from clients. **_Serve one or more regions, which are horizontal partitions of tables_**.
+* Client can directly talk to RegionServers.
 
 ## What is Pig?
 
