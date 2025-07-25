@@ -105,7 +105,7 @@
 * Tables in hive can point to data stored in various formats in HDFS: Text, Parquet, ORC(Optimized Row Columnar-default), etc.
 * ORC is column-oriented format and supports ACID transactions.
 
-<img width="2273" height="1805" alt="image" src="https://github.com/user-attachments/assets/611705f5-e7df-4ab8-94ba-028f1388bb85" />
+<img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/70d6eaa6-8e13-4dde-bb31-683ccc571140" />
 
 ## What is HBase?
 
