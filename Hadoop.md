@@ -129,6 +129,8 @@
 * It speeds up the development with fewer lines of code.
 * It works on same structured data like logs, JSON and can be used for data analysis and ETL jobs. 
 * It can work as alternate to Hive and Spark.
+* HBase is suited for **data warehousing and batch processing of structured data**, while Pig is designed for **complex data transformations** and **ETL** (Extract, Transform, Load) processes on **both structured and unstructured data**.
+
 
 ## What is SQOOP?
 
