@@ -104,15 +104,18 @@
 * Hive can store meta-data pointing to data stored in HDFS or it can store the actual data in Hive tables as well.
 * Tables in hive can point to data stored in various formats in HDFS: Text, Parquet, ORC(Optimized Row Columnar-default), etc.
 * ORC is column-oriented format and supports ACID transactions.
+* Hive is used for OLAP.
 
 <img width="600" height="600" alt="image" src="https://github.com/user-attachments/assets/70d6eaa6-8e13-4dde-bb31-683ccc571140" />
 
 ## What is HBase?
-* HBase is an open source key-value based, column oriented, No-SQL distributed database, build on top of HDFS.
-* Supports real time read/write to large dataset.
+* HBase is an open source key-value based, **column oriented, No-SQL** distributed database, build on top of HDFS.
+* Supports **real time read/write** to large dataset.
 * HBase can store billions of rows and millions of columns. 
 * Cassandra and HBase are similar but differs in architecture and consistency. HBase follows Master-Salve(Worker) architecture and provides strong consistency while Cassandra is single master architecture and eventual consistent. 
 * HBase is good for read heady workloads.
+* Hive is used for OLTP.
+
 
 <img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/22a5583d-2a7e-4d16-8861-e0b01757d207" />
 
