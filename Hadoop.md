@@ -124,7 +124,11 @@
 * Client can directly talk to RegionServers.
 
 ## What is Pig?
-
+* Pig is a **data flow language and execution framework** developed by Yahoo that sits on top of Hadoop. It simplifies data processing and analysis.
+* It uses a simple **SQL-like scripting language** called **Pig Latin**, which is translated into MapReduce jobs, so we don't have to write low-level Java code.
+* It speeds up the development with fewer lines of code.
+* It works on same structured data like logs, JSON and can be used for data analysis and ETL jobs. 
+* It can work as alternate to Hive and Spark.
 
 ## What is SQOOP?
 
