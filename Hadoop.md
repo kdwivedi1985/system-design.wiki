@@ -114,7 +114,7 @@
 * HBase can store billions of rows and millions of columns. 
 * Cassandra and HBase are similar but differs in architecture and consistency. HBase follows Master-Salve(Worker) architecture and provides strong consistency while Cassandra is single master architecture and eventual consistent. 
 * HBase is good for read heady workloads.
-* Hive is used for OLTP.
+* Hive is used for OLTP, it is **used for Reporting (Batch-processing), ad-hoc(on-the-fly) queries**.
 
 
 <img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/22a5583d-2a7e-4d16-8861-e0b01757d207" />
@@ -126,10 +126,8 @@
 ## What is Pig?
 * Pig is a **data flow language and execution framework** developed by Yahoo that sits on top of Hadoop. It simplifies data processing and analysis.
 * It uses a simple **SQL-like scripting language** called **Pig Latin**, which is translated into MapReduce jobs, so we don't have to write low-level Java code.
-* It speeds up the development with fewer lines of code.
-* It works on same structured data like logs, JSON and can be used for data analysis and ETL jobs. 
-* It can work as alternate to Hive and Spark.
 * HBase is suited for **data warehousing and batch processing of structured data**, while Pig is designed for **complex data transformations** and **ETL** (Extract, Transform, Load) processes on **both structured and unstructured data**.
+* It can work as alternate to Hive and Spark.
 
 
 ## What is SQOOP?
