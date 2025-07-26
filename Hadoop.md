@@ -114,7 +114,7 @@
 * Cassandra and HBase are similar but differs in architecture and consistency. HBase follows Master-Salve(Worker) architecture and provides strong consistency while Cassandra is single master architecture and eventual consistent. 
 * HBase is good for read heady workloads.
 
-<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/68153481-f469-4da0-aa9d-88f10d3124eb" />
+<img width="600" height="400" alt="image" src="https://github.com/user-attachments/assets/22a5583d-2a7e-4d16-8861-e0b01757d207" />
 
 * **HMaster (Master Node)**: Manages the cluster and maintains meta-data. 
 * **RegionServers** (Worker Nodes): These are the actual worker nodes which handle actual read/write operations from clients. **_Serve one or more regions, which are horizontal partitions of tables_**.
