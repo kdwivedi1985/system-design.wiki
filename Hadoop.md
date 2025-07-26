@@ -126,7 +126,7 @@
 ## What is Pig?
 * Pig is a **data flow language and execution framework** developed by Yahoo that sits on top of Hadoop. It simplifies data processing and analysis.
 * It uses a simple **SQL-like scripting language** called **Pig Latin**, which is translated into MapReduce jobs, so we don't have to write low-level Java code.
-* HBase is suited for **data warehousing and batch processing of structured data**, while Pig is designed for **complex data transformations** and **ETL** (Extract, Transform, Load) processes on **both structured and unstructured data**.
+* HBase is suited for **data warehousing and batch processing of structured data**, while Pig is designed for **complex data transformations** and **ETL** (Extract, Transform, Load) processes on **both structured and unstructured data**. Both can be used together as well.
 * It can work as alternate to Hive and Spark.
 
 
