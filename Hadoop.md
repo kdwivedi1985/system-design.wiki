@@ -137,6 +137,11 @@
 * It is used when we are building a dataware house pipipline with Hive or HDFS.
 
 ## What is OZIEE?
+* Apache Oozie is a workflow scheduler system specifically **designed for managing Hadoop jobs and complex data pipelines**.
+* Coordinate and automate execution of various Hadoop jobs: MapReduce, Hive queries, Pig scripts, Sqoop imports/exports and Spark jobs etc.
+
+## What is Airflow?
+* Apache Airflow is an open-source platform to programmatically **author, schedule, and monitor workflows**. It’s widely used for **managing complex data pipelines** across many environments, not just Hadoop.
 
 ## EMR
 
