@@ -129,8 +129,12 @@
 * HBase is suited for **data warehousing and batch processing of structured data**, while Pig is designed for **complex data transformations** and **ETL** (Extract, Transform, Load) processes on **both structured and unstructured data**. Both can be used together as well.
 * It can work as alternate to Hive and Spark.
 
-
 ## What is SQOOP?
+* Apache Sqoop (pronounced "scoop"), Sqoop stands for SQL-to-Hadoop. 
+* It is a **data transfer tool** used in the Hadoop ecosystem to efficiently **import and export** data between Hadoop and relational databases (RDBMS) such as MySQL, Oracle, PostgreSQL, and SQL Server.
+* It automates the process of **importing data from a database to HDFS, Hive, or HBase**. and **exporting data from Hadoop back to an RDBMS**, but **can't export to NO-SQL db**.
+* It is batch-oriented, command-line tool with parallel transfer support. Sqoop doesn’t run continuously on its own, butit can be set up as recurring job (e.g., via cron, Oozie, or Airflow) to simulate continuous data transfer.
+* It is used when we are building a dataware house pipipline with Hive or HDFS.
 
 ## What is OZIEE?
 
