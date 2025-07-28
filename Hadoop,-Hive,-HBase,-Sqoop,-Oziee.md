@@ -144,5 +144,6 @@
 * Apache Airflow is an open-source platform to programmatically **author, schedule, and monitor workflows**. It’s widely used for **managing complex data pipelines** across many environments, not just Hadoop.
 
 ## EMR
-
+* Amazon EMR(Elastic MapReduce) is a big data processing service which handles compute/ infrastructure to run Apache Spark, Trino, Apache Flink, and Apache Hive in AWS Cloud. It provides built-in auto-scaling, intelligent monitoring, and managed infrastructure,
+ 
 ## Redshift
