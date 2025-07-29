@@ -151,3 +151,6 @@
 
 
 ## Redshift
+* Amazon Redshift is a fully managed, petabyte-scale cloud data warehouse service. It is designed for analytical workloads, enabling users to perform complex queries and generate reports on large datasets with high performance.
+* Data is stored in a columnar format.
+* Redshift is based on PostgreSQL and works with most SQL client applications and business intelligence tools.
