@@ -145,5 +145,9 @@
 
 ## EMR
 * Amazon EMR(Elastic MapReduce) is a big data processing service which handles compute/ infrastructure to run Apache Spark, Trino, Apache Flink, and Apache Hive in AWS Cloud. It provides built-in auto-scaling, intelligent monitoring, and managed infrastructure,
- 
+* EMR can stores data in S3, Hive or can send to Kafka, Kinesis, RDS, Redshift etc.
+* EMR can be deployed as serverless, EC2 or in EKS.
+* While running Hive on EMR, EBS backed by EC2 can form HDFS cluster but instead use S3 for data storage instead HDFS.
+
+
 ## Redshift
