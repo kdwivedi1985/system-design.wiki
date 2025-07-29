@@ -4,6 +4,7 @@
 * It is used for interactive querying but not for OLTP to be accessed from Web. Spark SQL can be used to query the data from HDFS and processes query parallelly in separate nodes.
 * SPARK supports Batch Processing, used for ML, Graph Processing etc. It read data from one source and move that to another. Spark Streaming can be integrated with Kinesis, Kafka, or EMR.
 * Spark doesn't support raw HTTP requests , need a streaming system or connector for processing streaming data from Web apps. e.g. Kafka, Kinensis etc. can be used as connectors.
+* It can process data in real-time or batches. Batch processing is default.
 
 ### Can we run Spark with Kafka, EMR, Kinesis?
 * Yes, Apache Spark integrates with Kafka and Kinesis mainly to consume (read) streaming data for real-time processing, and sometimes to produce (write) results back into those systems or other sinks like databases or data lakes.
