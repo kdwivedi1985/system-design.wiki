@@ -30,11 +30,11 @@
 
 
 ### Core Components of Spark
-* **Spark Core**- 
-* **Spark SQL**-
-* **Spark Streaming / Structured Streaming**-
-* **MLlib (Machine Learning Library)**- 
-* **GraphX**-
+* **Spark Core**- Enables distributed execution on a cluster, and handles task scheduling, memory management, fault recovery, I/O, etc.
+* **Spark SQL**- It supports structured data processing using SQL or the DataFrame API. It supports SQL syntax, Hive-compatible queries, and integrating with JDBC/ODBC. It can read data from Parquet, ORC, JSON, Hive, JDBC, etc.
+* **Spark Streaming / Structured Streaming**- It is for real-time data processing. It can ingest data from Kafka, Kinesis, sockets, files, etc.
+* **MLlib (Machine Learning Library)**- Works with DataFrames and Pipelines and supports classification, regression, clustering, PCA, and feature engineering.
+* **GraphX**- Supports graph-parallel computations. It allows graph processing (like PageRank, connected components, etc.).
 
 ![Apache Spark Ecosystem](https://github.com/user-attachments/assets/b403b5af-88ed-4386-8e7a-d9d8a2d718b1)
 
