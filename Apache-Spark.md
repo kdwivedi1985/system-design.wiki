@@ -6,13 +6,13 @@
 * Spark doesn't support raw HTTP requests , need a streaming system or connector for processing streaming data from Web apps. e.g. Kafka, Kinensis etc. can be used as connectors.
 * It can process data in real-time or batches. Batch processing is default.
 
-<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/b936a0e5-1734-4981-9f21-fb18275b2e65" />
+<img width="700" height="350" alt="image" src="https://github.com/user-attachments/assets/b936a0e5-1734-4981-9f21-fb18275b2e65" />
 
 ----------
 
 ### **Spark vs MapReduce**
 
-<img width="1200" height="1000" alt="image" src="https://github.com/user-attachments/assets/5af5e58b-220b-4631-9e61-ee5bdf0e4e13" />
+<img width="1200" height="900" alt="image" src="https://github.com/user-attachments/assets/5af5e58b-220b-4631-9e61-ee5bdf0e4e13" />
 
 
 ### Can we run Spark with Kafka, EMR, Kinesis?
