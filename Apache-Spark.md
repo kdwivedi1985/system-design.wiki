@@ -38,6 +38,10 @@
 
 ![Apache Spark Ecosystem](https://github.com/user-attachments/assets/b403b5af-88ed-4386-8e7a-d9d8a2d718b1)
 
+### Hadoop Cluster Architecture and it's components
+
+<img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/0865d89d-d826-48cc-abd6-1f782e505523" />
+
 
 
 
