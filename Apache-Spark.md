@@ -23,13 +23,19 @@
 * Kinesis -> Spark Structured Streaming -> ETL / Aggregation -> Redshift / S3 / DynamoDB
 
 ### What are the real time use cases for Spark?
-* Ecommerce clicks stream analysis- Kinesis-> Spark (real-time product recommendations)-> Elastic Search/ DB
-Fraud Detection- Kinesis-> ML Spark -> Alert/Database
-* IOT Fleet- Kafka-> Spark (sensor data, location, speed) -> DB/Notification
-* Video Platform- Kafka-> Spark (clicks)-> Adds
+* **Ecommerce clicks stream **analysis- Kinesis-> Spark (real-time product recommendations)-> Elastic Search/ DB
+**Fraud Detection**- Kinesis-> ML Spark -> Alert/Database
+* **IOT Fleet**- Kafka-> Spark (sensor data, location, speed) -> DB/Notification
+* **Video Platform**- Kafka-> Spark (clicks)-> Adds
 
 
-###
+### Core Components of Spark
+* **Spark Core**- 
+* **Spark SQL**-
+* **Spark Streaming / Structured Streaming**-
+* **MLlib (Machine Learning Library)**- 
+* **GraphX**-
+
 ![Apache Spark Ecosystem](https://github.com/user-attachments/assets/b403b5af-88ed-4386-8e7a-d9d8a2d718b1)
 
 
