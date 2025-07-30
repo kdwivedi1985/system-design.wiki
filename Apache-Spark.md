@@ -44,6 +44,15 @@
 
 <img width="800" height="400" alt="image" src="https://github.com/user-attachments/assets/0865d89d-d826-48cc-abd6-1f782e505523" />
 
+* **Driver Program**: Runs the main function and coordinates the job. It translates code into tasks.
+  * **Spark Contex**t:  It is part of Driver program that represents a connection between your Spark application (the driver) and the Spark cluster.
+* **Cluster Manager**:Allocates resources across the cluster (e.g., YARN, Kubernetes, Standalone, Mesos).
+* **Worker Nodes**: Machines in the cluster that run tasks and store data.
+  * **Executors**: JVM processes on worker nodes that actually run the tasks and hold data.
+  * **Tasks**: The smallest units of work sent to executors by the driver.
+  * **Cache**: It stores data in memory on the worker nodes to avoid recomputing it across multiple actions.
+
+
 
 
 
