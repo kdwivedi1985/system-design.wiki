@@ -2,6 +2,8 @@
 * Apache Flink is an open-source, distributed **in-memory stream-processing framework** designed for **high-throughput, low-latency, and scalable data processing**. It can process both streaming (real-time) and batch (historical) data, though its **core model is based on streaming**.
 * It can be used for Real-time analytics, Event-driven applications, ETL pipelines, Monitoring and alerting and Fraud detection.
 
+----
+
 ### Apache Flink Architecture
 
 <img width="1100" height="800" alt="image" src="https://github.com/user-attachments/assets/00af2f07-7978-4d39-8dbe-b82eda69a0dc" />
@@ -25,6 +27,8 @@
   * It is an **executors** that run tasks assigned by the JobManager, Provide slots (execution resources) to run subtasks and manage task state and participate in checkpointing.
   * Each TaskManager runs multiple task slots (configurable), and each slot can run one parallel subtask of a job.
   * Flink jobs are distributed and parallelized, so each operator can run on multiple TaskManagers. **DataStream** between TaskManagers is a network connection that transfers data records (events, rows, etc.) from one operator’s task to another operator’s task. DataStream handles stream partitioning.
+
+----
 
 ### Spark vs Flink
 
