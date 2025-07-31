@@ -1,5 +1,5 @@
 ### Apache Flink
-* Apache Flink is an open-source, distributed **stream-processing framework** designed for **high-throughput, low-latency, and scalable data processing**. It can process both streaming (real-time) and batch (historical) data, though its **core model is based on streaming**.
+* Apache Flink is an open-source, distributed **in-memory stream-processing framework** designed for **high-throughput, low-latency, and scalable data processing**. It can process both streaming (real-time) and batch (historical) data, though its **core model is based on streaming**.
 * It can be used for Real-time analytics, Event-driven applications, ETL pipelines, Monitoring and alerting and Fraud detection.
 
 ### Apache Flink Architecture
@@ -27,3 +27,15 @@
   * Flink jobs are distributed and parallelized, so each operator can run on multiple TaskManagers. **DataStream** between TaskManagers is a network connection that transfers data records (events, rows, etc.) from one operator’s task to another operator’s task. DataStream handles stream partitioning.
 
 ### Spark vs Flink
+
+
+**Features** | **Apache Spark** | **Apache Flink**
+-- | -- | --
+**Processing Model** | Originally **batch processing** with micro-batching for streaming. Handles streams as small batches which may introduce higher latency. | True **stream processing** engine designed for real-time, low-latency streaming. Batch processing is also supported.
+**Latency & Throughput** | **Higher latency** in streaming due to micro-batching, suitable for batch and near real-time. | **Low latency** and high throughput for real-time stream analytics due to event-by-event processing.
+**Use Case** | **Batch processing**, iterative algorithms, machine learning, SQL analytics, ETL workflows. | **Real-time analytics**, event-driven applications, complex event processing, stream processing with advanced windowing.
+**Ecosystem Maturity** | More mature with extensive libraries (**MLlib, GraphX, Structured Streaming**) and broad language support (Scala, Java, Python, R). | **Growing ecosystem**, slightly less mature, strong in Java/Scala, Python support improving.
+**Scalability & Resource Management** | Bulk synchronous processing; requires tasks in a stage to finish before advancing, which can cause bottlenecks. | **Flexible dataflow model with dynamic scaling**, efficient resource use, and backpressure handling.
+**API Style** | **Declarative** (SQL, DataFrames, Datasets) and functional programming. | Mostly **functional/reactive streaming APIs** with rich windowing and event-time support.
+
+
