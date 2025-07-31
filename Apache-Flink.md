@@ -4,7 +4,7 @@
 
 ### Apache Flink Architecture
 
-<img width="1100" height="900" alt="image" src="https://github.com/user-attachments/assets/00af2f07-7978-4d39-8dbe-b82eda69a0dc" />
+<img width="1100" height="800" alt="image" src="https://github.com/user-attachments/assets/00af2f07-7978-4d39-8dbe-b82eda69a0dc" />
 
 
 * **Flink works on master-worker architecture.** 
