@@ -25,3 +25,5 @@
   * It is an **executors** that run tasks assigned by the JobManager, Provide slots (execution resources) to run subtasks and manage task state and participate in checkpointing.
   * Each TaskManager runs multiple task slots (configurable), and each slot can run one parallel subtask of a job.
   * Flink jobs are distributed and parallelized, so each operator can run on multiple TaskManagers. **DataStream** between TaskManagers is a network connection that transfers data records (events, rows, etc.) from one operator’s task to another operator’s task. DataStream handles stream partitioning.
+
+### Spark vs Flink
