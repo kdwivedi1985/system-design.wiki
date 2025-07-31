@@ -5,10 +5,18 @@
 ### Apache Flink Architecture
 * Flink works on master-worker architecture. 
 * **JobManager (Master Node)**: It works as brain of Flink cluster.
-  * Accepts jobs submitted by users,  splitting those into tasks, scheduling and TaskManagers
+  * Accepts jobs submitted by users,  splitting those into tasks, scheduling and TaskManagers.
+  * For each running job, a JobMaster instance is created, that owns the full lifecycle of its job (maintains meta-data) which coordinates with ResourceManager to acquire TaskManagers and slots.
   * Managing checkpoints and restarts on failure
   * Tracking task and cluster health
   * Flink supports High Availability (HA) mode with multiple JobManagers (only one is active).
+  * JobManager has following components:
+    * Resource manager: Responsible for resource de-/allocation, manages task slots
+    * Dispatcher: Provides a REST interface to submit Flink applications for execution and starts a new JobMaster.
+    * JobMaster: It is responsible for managing the execution of a single [JobGraph].
+      * Scheduler: Decides when and where to run the tasks.
+      * Checkpoint Coordinator: Manages state snapshots (checkpoints) for fault tolerance and state consistency across all tasks of a job.
+
 * **TaskManagers (Worker Nodes)**: 
-  * It is an executors that run tasks assigned by the JobManager, Provide slots (execution resources) to run subtasks and manage task state and participate in checkpointing.
+  * It is an **executors** that run tasks assigned by the JobManager, Provide slots (execution resources) to run subtasks and manage task state and participate in checkpointing.
   * Each TaskManager runs multiple task slots (configurable), and each slot can run one parallel subtask of a job.
