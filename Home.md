@@ -12,9 +12,9 @@
 
 [System Design Concepts](https://github.com/kdwivedi1985/system-design/wiki/System-Design-Concepts)
 
-[System Design](https://github.com/kdwivedi1985/system-design/wiki/System-Design)
+- [System Design](https://github.com/kdwivedi1985/system-design/wiki/System-Design)
 
-[Design-Problems](https://github.com/kdwivedi1985/system-design/wiki/Design-Problems)
+- [Design-Problems](https://github.com/kdwivedi1985/system-design/wiki/Design-Problems)
 
 [Digital-Signature-VS-MAC-vs-HMAC](https://github.com/kdwivedi1985/system-design/wiki/Digital-Signature-VS-MAC-vs-HMAC)
 
