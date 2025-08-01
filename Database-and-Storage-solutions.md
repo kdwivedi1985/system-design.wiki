@@ -62,13 +62,13 @@
 * Handles continuous writes from thousands from resources.
  * **Use-case**: Monitoring and Observability (Logs ect.), IOT and Sensor data, financial trading platform
 
-[Prometheus and InfluxDB](https://github.com/kdwivedi1985/system-design/wiki/InfluxDB-VS-Prometheus)
+- [Prometheus and InfluxDB](https://github.com/kdwivedi1985/system-design/wiki/InfluxDB-VS-Prometheus)
 ****
 ### Vector DB- FAISS, PineCone, Milvus (Apache)
 * Vector DBs are specialized to store, **index**, and search multi-dimensional vector data - numerical representation (Embeddings) of unstructured data (doc, text, image, audio, video etc).
 * **Use-case**: Retrieval-augmented generation (RAG) for LLMs. Semantic search, recommendation system, Chatbots etc.
 
--[VectorDB](https://github.com/kdwivedi1985/system-design/wiki/Vector-Databases)
+- [VectorDB](https://github.com/kdwivedi1985/system-design/wiki/Vector-Databases)
 ****
 ### Ledger Database - Amazon QLDB (Quantum Ledger),MS SQL Server Ledger, Ethereum (a block chain DB)
 * Specialized in blockchain transactions.
