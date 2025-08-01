@@ -1,7 +1,9 @@
-SOAP VS REST
+* **SOAP VS REST**:
 
-Graph vs Grpc
+* **Graph vs gRPC**:
 
-Websocket vs Webhook
+* **Websocket vs Webhook**:
 
-MQTT vs AMQP
+* **MQTT vs AMQP**:
+
+* **EDI**:
