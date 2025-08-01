@@ -20,11 +20,5 @@
 
 [Security-Aspects- OSI Model](http://github.com/kdwivedi1985/system-design/wiki/Security-Aspects)
 
-Spark
-Hive
-HBase
-Pig
-Flink
-Redshift
 
 
