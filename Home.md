@@ -4,9 +4,9 @@
 
 [Database-Concepts](https://github.com/kdwivedi1985/system-design/wiki/Database-Concepts)
 
-[Data-Transport-and-Communication-Patterns](https://github.com/kdwivedi1985/system-design/wiki/Data-Transport-and-Communication-Patterns)
+- [Data-Transport-and-Communication-Patterns](https://github.com/kdwivedi1985/system-design/wiki/Data-Transport-and-Communication-Patterns)
 
-[Database-and-Storage-solutions](https://github.com/kdwivedi1985/system-design/wiki/Database-and-Storage-solutions)
+- [Database-and-Storage-solutions](https://github.com/kdwivedi1985/system-design/wiki/Database-and-Storage-solutions)
 
 [Communication-Protocols](https://github.com/kdwivedi1985/system-design/wiki/Communication-Protocols)
 
