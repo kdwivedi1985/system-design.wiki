@@ -76,7 +76,7 @@
 * Transactions are cryptographically hashed to prevent tempering. 
  * **Use-case**: Banking (transactions, balances etc.), supply-chain, healthcare, regulatory compliance, blockchain etc.
 
--[Ledger Database](http://github.com/kdwivedi1985/system-design/wiki/Ledger-Database)
+- [Ledger Database](http://github.com/kdwivedi1985/system-design/wiki/Ledger-Database)
 ****
 ### Blob/Object Storage- S3, Azure Blob Storage, MinIO, SeaweedFS (open-source), HDFS can act as blob store
 * Can store large amount of unstructured data e.g. Documents, media (Images, audio, video) and other content(vmware, db backup as blobs" (Binary Large Objects).
@@ -107,14 +107,13 @@
    * Edge Computing- IOT devices
    * Game Development/ Desktop Applications- Local store for use profile, settings, offline data etc.
 
-
 ****
 ### Hierarchical Store - ZooKeeper
 * Data is structured as tree. One parent and many children
 * Zookeeper is not a Db, but considered as service.
 * Path is considered as key and data stored at a path is value.
 
-
+- [Zookeeper](https://github.com/kdwivedi1985/system-design/wiki/Zookeeper)
 ****
 ### Columnar Databases - Amazon Redshift, Google BigQuery, Snowflake, Apache Parquet (storage format)
 * Column oriented databases stores all the data by column instead of rows. Which means all values of a column as stored together. e.g. all customer names are stored together and address are stored together.
@@ -126,6 +125,8 @@
   * Column "address": [NY, USA, LA, USA, Toronto, Canada]
   * Column "age":     [32, 45, 28]
  * **Use-case**: Analytics, Business Intelligence, Reporting where only few columns are targeted. Data Aggregation(Sum, Avg) is easy, Improved compression.
+
+- [Apache Parquet](https://github.com/kdwivedi1985/system-design/wiki/Apache-Parquet)
 ****
 ### Hadoop - Provides foundation for Data Lake (Handles structured and unstructured data)
 * Hadoop is a distributed storage and processing framework, **not a database**. 
@@ -134,6 +135,8 @@
   * **Hive**: Adds SQL-like querying on top of Hadoop.
   * **HBase**: NoSQL wide-column DB build on top of Hadoop.
   * **Impala, Drill, Presto**: Enable fast, interactive analytics on data stored in Hadoop.
+
+- [Hadoop](https://github.com/kdwivedi1985/system-design/wiki/Hadoop,-Hive,-HBase,-Sqoop,-Oziee)
 ****
 
 
