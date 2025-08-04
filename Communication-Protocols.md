@@ -39,18 +39,18 @@
 
 * **WebSockets** establish a persistent, **full-duplex communication** channel between a client and a server over a single TCP connection. **Designed for bidirectional, real-time communication**.
 
-Feature | WebSocket | Webhook
+**Feature** | **WebSocket** | **Webhook**
 -- | -- | --
-Type | Full-duplex, persistent connection | One-way, HTTP callback
-Communication | Real-time bi-directional communication | Event-driven one-time push from server
-Initiator | Client initiates and maintains the connection | Server initiates HTTP POST to a client URL
-Connection | Long-lived (kept open) | Short-lived (per request)
-Protocol | WebSocket protocol (ws:// or wss://) | HTTP/HTTPS (usually POST)
-Use Cases | Chat, gaming, stock tickers, live notifications | Payment status updates, GitHub push events, Stripe events
-Setup Complexity | Higher (needs state management, scaling) | Lower (just expose an HTTP endpoint)
-Scalability | Harder to scale (needs connection handling) | Easier to scale (stateless HTTP requests)
-Security | Needs protection from DoS, must manage sessions | Requires endpoint validation and secret keys
-Client Control | Client can send & receive messages | Client only receives messages (passive)
+**Type** | Full-duplex, persistent connection | One-way, HTTP callback
+**Communication** | Real-time bi-directional communication | Event-driven one-time push from server
+**Initiator** | Client initiates and maintains the connection | Server initiates HTTP POST to a client URL
+**Connection** | Long-lived (kept open) | Short-lived (per request)
+**Protocol** | WebSocket protocol (ws:// or wss://) | HTTP/HTTPS (usually POST)
+**Use Cases** | Chat, gaming, stock tickers, live notifications | Payment status updates, GitHub push events, Stripe events
+**Setup Complexity** | Higher (needs state management, scaling) | Lower (just expose an HTTP endpoint)
+**Scalability** | Harder to scale (needs connection handling) | Easier to scale (stateless HTTP requests)
+**Security** | Needs protection from DoS, must manage sessions | Requires endpoint validation and secret keys
+**Client Control** | Client can send & receive messages | Client only receives messages (passive)
 
 ----
 
