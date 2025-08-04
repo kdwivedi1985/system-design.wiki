@@ -54,6 +54,9 @@
 
 ----
 
-* **MQTT vs AMQP**:
+### MQTT vs AMQP:
 
-* **EDI**:
+
+----
+
+### EDI:
