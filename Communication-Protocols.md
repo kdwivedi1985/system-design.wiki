@@ -35,7 +35,7 @@
 ### Websocket vs Webhook:
 
 * **Webhooks** are a "push" mechanism where one application sends automated notifications to another application when a specific event occurs. **They are typically one-way, event-driven push (server-to-server communication)**. 
- * In REST API (Pull), client initiates the communication by sending a request to the server, and the server then sends a response, while Webhook push the notification, but don't expect a response except success/failure. e.g. Getting a notifications on mobile apps. e.g. Security App sending you notification in App if un-usual activity is detected.
+  * In REST API (Pull), client initiates the communication by sending a request to the server, and the server then sends a response, while Webhook push the notification, but don't expect a response except success/failure. e.g. Getting a notifications on mobile apps. e.g. Security App sending you notification in App if un-usual activity is detected.
 
 * **WebSockets** establish a persistent, **full-duplex communication** channel between a client and a server over a single TCP connection. **Designed for bidirectional, real-time communication**.
 
