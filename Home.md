@@ -24,7 +24,7 @@
 
 [System Design Concepts](https://github.com/kdwivedi1985/system-design/wiki/System-Design-Concepts)
 
-- [System Design](https://github.com/kdwivedi1985/system-design/wiki/System-Design)
+- [System Design Problems](https://github.com/kdwivedi1985/system-design/wiki/Common-System-Design-Problems)
 
 - [Design-Problems](https://github.com/kdwivedi1985/system-design/wiki/Design-Problems)
 
