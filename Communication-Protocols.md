@@ -55,8 +55,20 @@
 ----
 
 ### MQTT vs AMQP:
+* MQTT (Message Queuing Telemetry Transport) and AMQP (Advanced Message Queuing Protocol) are both popular messaging protocols that facilitate asynchronous communication between applications. 
+* **MQTT (Message Queuing Telemetry Transport)** is lightweight, publish-subscribe (pub/sub) protocol optimized for constrained devices, low-bandwidth networks, and applications requiring efficient telemetry data exchange.
+* **AMQP (Advanced Message Queuing Protocol)** is more feature-rich, robust protocol emphasizing reliable and flexible messaging for enterprise-level applications, supporting a wider range of messaging patterns beyond pub/sub.
 
 
-----
+**Feature** | **MQTT (Message Queuing Telemetry Transport)** | **AMQP (Advanced Message Queuing Protocol)**
+-- | -- | --
+**Designed For** | Lightweight IoT communication | Enterprise messaging and broker interoperability
+**Message Pattern** | Publish/Subscribe | Message Queuing (Point-to-Point), Pub/Sub, Routing
+**Transport Protocol** | TCP | TCP
+**Data Format** | Binary, very lightweight | Binary, more structured
+**Broker Examples** | Mosquitto, EMQX, HiveMQ | RabbitMQ, Apache Qpid
+**Use Cases** | IoT, mobile, constrained networks | Banking, enterprise integration, B2B systems
+
 
 ### EDI:
+* **Electronic Data Interchange (EDI)** is the computer-to-computer exchange of business documents in a standard electronic format between trading partners. Specialized EDI software converts the document into a standardized EDI format, adhering to a specific standard like ANSI X12 (used in North America) or EDIFACT (used internationally). It can be used for order processing, inventory management, EDI in ecommerce between supplier and partners etc.
