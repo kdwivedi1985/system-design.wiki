@@ -1,8 +1,44 @@
-* **SOAP VS REST**:
+### SOAP VS REST:
 
-* **Graph vs gRPC**:
+* **SOAP** is a standardized messaging protocol with strict rules for message structure and communication. **SOAP is used for ACID-compliant transactions**. 
+* **REST** is an architectural style that leverages existing web standards and protocols, primarily HTTP and it is **Highly flexible and scalable**.
 
-* **Websocket vs Webhook**:
+**Feature** | **SOAP (Simple Object Access Protocol)** | **REST (Representational State Transfer)**
+-- | -- | --
+**Protocol** | Strict protocol, uses XML and WSDL | Architectural style, uses HTTP
+**Data Format** | XML only | XML, JSON, HTML, plain text (mostly JSON)
+**Transport** | Can use HTTP, SMTP, TCP, etc. | Uses HTTP only
+**Security** | Built-in security (WS-Security) | HTTPS, OAuth, custom implementations
+**Performance** | Slower due to XML and overhead | Faster, lightweight due to JSON and statelessness
+**Statefulness** | Can be stateful | Stateless by default
+**Use Case** | Enterprise-level, ACID-compliant transactions | Web services for mobile, web apps, and APIs
+**Flexibility** | Less flexible, more rigid | Highly flexible and scalable
+
+----
+
+### GraphQL vs gRPC:
+* **GraphQL** is a query language for APIs and a runtime for executing those queries. It allows clients to request exactly the data they need, preventing over-fetching or under-fetching of data. **Designed to let clients define what data they want.**
+* **gRPC** is a high-performance, open-source RPC framework for building distributed systems. It allows applications to directly call methods on a server application in a different location as if it were a local object. ****Designed for efficient communication between services.****
+
+
+**Feature** | **GraphQL** | **gRPC**
+-- | -- | --
+**Protocol** | HTTP (typically over REST) | HTTP/2
+**Data Format** | JSON (text-based) | Protocol Buffers (protobuf - binary)
+**Performance** | Medium (text-based, heavier payload) | High (efficient binary serialization)
+**Communication Style** | Request-response (client controls shape) | Request-response, streaming (client/server/bidirectional)
+**Typing** | Strongly typed (schema defined in SDL) | Strongly typed (via .proto files)
+**Use Case** | Flexible APIs for frontend clients | High-performance internal APIs, microservices
+
+----
+
+### Websocket vs Webhook:
+
+* **Webhooks** are a "push" mechanism where one application sends automated notifications to another application when a specific event occurs. They are typically one-way (server-to-server).
+
+* **WebSockets** establish a persistent, **full-duplex communication** channel between a client and a server over a single TCP connection. **Designed for bidirectional, real-time communication**.
+
+----
 
 * **MQTT vs AMQP**:
 
