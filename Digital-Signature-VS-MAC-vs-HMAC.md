@@ -1,4 +1,4 @@
-* Message Authentication Code- A short, fixed-size tag generated using a secret key and a message to ensure data integrity and authentication. 
+* **Message Authentication Code**- A short, fixed-size tag generated using a secret key and a message to ensure data integrity and authentication. 
 it uses a secret key to generate a fixed-size output (the MAC) from a variable-length message. This MAC is then appended to the message and transmitted. The receiver can then use the same secret key and algorithm to generate a MAC from the received message. If the generated MAC matches the received MAC, the message is verified as authentic and unaltered. 
 Integrity and authentication only.(e.g., CBC-MAC, CMAC). Use Case- Smart cards, embedded systems, low-level protocols [
 MACs can be faster and simpler than hash-based options.]
