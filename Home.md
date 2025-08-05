@@ -2,7 +2,7 @@
 
 [System-Design-Elements-Tools](https://github.com/kdwivedi1985/system-design/wiki/System-Design-Elements-Tools)
 
-[Digital-Signature-VS-MAC-vs-HMAC](https://github.com/kdwivedi1985/system-design/wiki/Digital-Signature-VS-MAC-vs-HMAC)
+[Cryptographic-(TechniquesEncryption-and-Decryption)](https://github.com/kdwivedi1985/system-design/wiki/Cryptographic-Techniques%E2%80%90-Encryption-and-Decryption)
 
 [Security-Aspects- OSI Model](http://github.com/kdwivedi1985/system-design/wiki/Security-Aspects)
 
