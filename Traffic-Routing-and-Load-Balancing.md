@@ -11,7 +11,7 @@
    * **Path-Based Routing** : Routes traffic based on the URL path of the request.
      * /api/* → microservice A
      * /admin/* → microservice B
-   * ** Host-Based Routing** : Routes requests based on the host or domain name in the HTTP header.
+   * **Host-Based Routing** : Routes requests based on the host or domain name in the HTTP header.
      * api.example.com → API service
      * shop.example.com → e-commerce frontend
    * **Header-Based Routing** : Routes traffic based on the custom HTTP headers.
