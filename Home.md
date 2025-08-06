@@ -11,6 +11,10 @@
 [Database Concepts](https://github.com/kdwivedi1985/system-design/wiki/Database-Concepts)
 - [Data Transport and Communication Patterns](https://github.com/kdwivedi1985/system-design/wiki/Data-Transport-and-Communication-Patterns)
 - [Relational Databases](https://github.com/kdwivedi1985/system-design/wiki/Relational-Databases)
+  - [RDBMS Properties](https://github.com/kdwivedi1985/system-design/wiki/Relational-Databases)
+     - [Postgress](https://github.com/kdwivedi1985/system-design/wiki/PostgresSQL-or-Postgres)
+     - [YugabyteDB](https://github.com/kdwivedi1985/system-design/wiki/YugabyteDB)
+     - [CockroachDB](https://github.com/kdwivedi1985/system-design/wiki/CockroachDB)
 - [Database and Storage solutions](https://github.com/kdwivedi1985/system-design/wiki/Database-and-Storage-solutions)
 
 [Data-Streaming-and-Processing-Systems](https://github.com/kdwivedi1985/system-design/wiki/Data-Streaming-and-Processing-Systems)
