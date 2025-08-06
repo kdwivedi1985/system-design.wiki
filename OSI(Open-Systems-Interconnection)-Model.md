@@ -1,6 +1,6 @@
 ### OSI Model
 * The Open Systems Interconnection (OSI) model is a conceptual framework that divides network communications functions into seven layers. 
-![Application Layer](https://github.com/user-attachments/assets/10c1b9f7-0974-419a-a01a-533e88c4b732)
+<img width="692" height="589" src="https://github.com/user-attachments/assets/10c1b9f7-0974-419a-a01a-533e88c4b732" />
 
 Layer | Name | Role | Example
 -- | -- | -- | --
