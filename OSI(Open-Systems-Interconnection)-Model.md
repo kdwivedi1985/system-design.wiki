@@ -21,6 +21,8 @@ Layer | Name | Role | Example
 
 * **TCP vs UDP**:
    * The main difference between TCP (transmission control protocol) and UDP (user datagram protocol) is that TCP is a connection-based protocol and UDP is connectionless. While TCP is more reliable, it transfers data more slowly. UDP is less reliable but works more quickly.
+<img width="692" height="589" alt="Pasted Graphic" src="https://github.com/user-attachments/assets/ac410a50-e163-4518-8b3a-d486bd666efb" />
+
 
 * **TCP vs HTTP**
   * HTTP relies on the TCP standard to successfully do its job. Before a client and server can exchange an HTTP request/response, they must first establish a TCP connection.
