@@ -1,6 +1,6 @@
 ### How does a DNS resolver work?
 
-<img width="1600" height="640" alt="AD_4nXdrO7pF478q_A_ynSrIjefUJyyUNo6bs19EiU0HDlu2Wcse0PQoSGQLEkfVudMQAWJSdUnPvO74AzbE4kyKOZf_7l7YEGcRUiX-SANHm5Eq5IMBSdknaMxd" src="https://github.com/user-attachments/assets/2896e97a-67f7-4216-a028-17f85781478d" />
+<img width="900" height="450" alt="AD_4nXdrO7pF478q_A_ynSrIjefUJyyUNo6bs19EiU0HDlu2Wcse0PQoSGQLEkfVudMQAWJSdUnPvO74AzbE4kyKOZf_7l7YEGcRUiX-SANHm5Eq5IMBSdknaMxd" src="https://github.com/user-attachments/assets/2896e97a-67f7-4216-a028-17f85781478d" />
 
 
 * **User Request**- When we type a domain name like https://shop.xyz.com/ into our browser, our computer starts the process of finding the corresponding IP address to connect to the website. 
