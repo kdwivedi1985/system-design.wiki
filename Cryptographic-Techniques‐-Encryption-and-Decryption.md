@@ -122,16 +122,15 @@ Encryption uses a reversible process (algorithm) based on a ​key that is only 
 
 
 ### Digital Envelope: 
-A digital envelope is a secure method used to protect sensitive data during transmission by combining symmetric and asymmetric encryption techniques. It is a core concept in secure communications, especially in systems like email encryption, secure file sharing, and cloud key management. [+Digital Signature]
-
-The actual data is encrypted using a symmetric key algorithm (e.g., AES).
-Symmetric encryption is fast and efficient for large data.
-The symmetric key used for encryption is then encrypted using the recipient’s public key (asymmetric encryption, e.g., RSA).
-Only the recipient can decrypt this key using their private key.
-Together, this encrypted data + encrypted key = digital envelope.
-Digital Signature (Optional for Authentication):
-The sender can digitally sign the encrypted envelope (including the data and the encrypted symmetric key) using their private key.
-The recipient can verify the sender’s authenticity by using the sender’s public key to validate the signature.
+* A digital envelope is a secure method used to protect sensitive data during transmission by combining symmetric and asymmetric encryption techniques. It is a core concept in secure communications, especially in systems like email encryption, secure file sharing, and cloud key management. 
+* The actual data is encrypted using a symmetric key algorithm (e.g., AES).
+* Symmetric encryption is fast and efficient for large data.
+* The symmetric key used for encryption is then encrypted using the recipient’s public key (asymmetric encryption, e.g., RSA).
+* Only the recipient can decrypt this key using their private key.
+* Together, this **encrypted data + encrypted key = digital envelope**.
+* Digital Signature (Optional for Authentication):
+* The sender can digitally sign the encrypted envelope (including the data and the encrypted symmetric key) using their private key.
+* The recipient can verify the sender’s authenticity by using the sender’s public key to validate the signature.
 
 
 ----
@@ -151,6 +150,8 @@ Tamper Detection | ✅ | ✅ | ✅
 Public Verification | ❌ | ❌ | ✅
 Example Algorithms | CBC-MAC, CMAC | HMAC-SHA256, HMAC-SHA1 | RSA, ECDSA, EdDSA
 Used in | Internal systems, devices | API keys (e.g., AWS, Stripe) | TLS certs, PGP, blockchain, secure email
+
+----
 
 ### mTLS (mutual TLS) Protocol
 * mTLS is an extension of TLS where both the client and the server authenticate each other using certificates.
