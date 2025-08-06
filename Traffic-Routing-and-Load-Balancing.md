@@ -1,68 +1,57 @@
-How Does network load balancer works? Can we have more than one network load balance?
-All external traffic is routed from DNS (e.g. Route 53) to one external IP which is your network load balancer IP. At a time, there can be only one N/W load balancer which can point to multiple Global load balancers.
-DNS can point to multiple load balances. E.g. one primary and another for failover. All this routing has to be done at DNS level.
+### Network Load Balancer
+* Works at layer 4 and handles TCP, UDP or TLS protocol.
+* Good for intelligent routing and sticky sessions.
+* Used when you have static or elastic ip
 
-At the DNS Level (e.g., Route 53, Azure Traffic Manager, GCP Cloud DNS)
-* The DNS service returns different NLB IPs (or DNS names) based on:
-    * Geolocation (send users to the closest region).
-    * Latency-based routing (send users to the fastest responding region).
-    * Weighted routing (manually split traffic, e.g., 70/30).
-    * Health checks (failover if one NLB is unhealthy).
-* This is the most common approach for cross-NLB load balancing.
-📌 Example: app.company.com is a DNS name that resolves to either:
-* nlb-us-east.company.com
-* nlb-europe.company.com
-based on user location or latency.
-Akamai is not a DNS provider; it can use DNS-like techniques within its CDN. Or Edge cache.
-What is the difference between Network and Application load Balancers?
+### Application Load Balancer
+* Works at layer 7 and handles HTTP, HTTPS protocol.
+* It Millions of requests per second.
+* Slower than NLB.
+* Application load balancers are designed to handle multiple types of routing based on following:
+   * **Path-Based Routing** : Routes traffic based on the URL path of the request.
+     * /api/* → microservice A
+     * /admin/* → microservice B
+   * ** Host-Based Routing** : Routes requests based on the host or domain name in the HTTP header.
+     * api.example.com → API service
+     * shop.example.com → e-commerce frontend
+   * **Header-Based Routing** : Routes traffic based on the custom HTTP headers.
+     * X-Env: staging → staging environment targets
+     * User-Agent: Mobile → mobile-optimized backend
+   * **Query String Parameter Routing** : Routes traffic based on query parameters in the URL.
+     * /products?type=books → books service
+     * /offers?region=us → US-specific offer service
+   * **HTTP Method-Based Routing**:  Routes requests based on the HTTP method (GET, POST, etc.).
+     * GET /products → read replica
+     * POST /products → write backend
+   * **Weighted Target Group Routing (Canary or Blue/Green)** : Routes a percentage of traffic to different target groups.
+     * 90% → stable version
+     * 10% → canary release
 
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
-<html>
-<head>
-
-
-Feature | Network Load Balancer (NLB) | Application Load Balancer (ALB)
+### What is the difference between Network and Application load Balancers?
+**Feature** | **Network Load Balancer (NLB)** | **Application Load Balancer (ALB)**
 -- | -- | --
-Layer | Layer 4 (Transport layer) | Layer 7 (Application layer)
-Protocol | TCP/UDP (raw connections) | HTTP/HTTPS (application-aware)
-Performance | Extremely fast, handles millions of requests per second | High, but not as low-latency as NLB
-Sticky Sessions | N | Y
-Path-based Routing | N | Y
-Host-based Routing | N | Y
-WebSocket / HTTP/2 | N | Y
-IP Target Support | Y | Y
+**Layer** | Layer 4 (Transport layer) | Layer 7 (Application layer)
+**Protocol** | TCP/UDP (raw connections) | HTTP/HTTPS (application-aware)
+**Performance** | Extremely fast, handles millions of requests per second | High, but not as low-latency as NLB
+**Sticky Sessions** | N | Y
+**Path-based Routing** | N | Y
+**Host-based Routing** | N | Y
+**WebSocket / HTTP/2** | N | Y
+**IP Target Support** | Y | Y
 
-How Does network load balancer works? Can we have more than one network load balance?
-All external traffic is routed from DNS (e.g. Route 53) to one external IP which is your network load balancer IP. At a time, there can be only one N/W load balancer which can point to multiple Global load balancers.
-DNS can point to multiple load balances. E.g. one primary and another for failover. All this routing has to be done at DNS level.
-
-At the DNS Level (e.g., Route 53, Azure Traffic Manager, GCP Cloud DNS)
+### How Does network load balancer works? Can we have more than one network load balance?
+* All external traffic is routed from DNS (e.g. Route 53) to one external IP which is your network load balancer IP. At a time, there can be only one N/W load balancer which can point to multiple Global load balancers.
+* DNS can point to multiple load balances. E.g. one primary and another for failover. All this routing has to be done at DNS level.
 * The DNS service returns different NLB IPs (or DNS names) based on:
-    * Geolocation (send users to the closest region).
-    * Latency-based routing (send users to the fastest responding region).
-    * Weighted routing (manually split traffic, e.g., 70/30).
-    * Health checks (failover if one NLB is unhealthy).
+    * **Geolocation** (send users to the closest region).
+    * **Latency-based routing** (send users to the fastest responding region).
+    * **Weighted routing** (manually split traffic, e.g., 70/30).
+    * **Health checks** (failover if one NLB is unhealthy).
 * This is the most common approach for cross-NLB load balancing.
-📌 Example: app.company.com is a DNS name that resolves to either:
-* nlb-us-east.company.com
-* nlb-europe.company.com
-based on user location or latency.
-Akamai is not a DNS provider; it can use DNS-like techniques within its CDN. Or Edge cache.
-What is the difference between Network and Application load Balancers?
-Feature | Network Load Balancer (NLB) | Application Load Balancer (ALB)
--- | -- | --
-Layer | Layer 4 (Transport layer) | Layer 7 (Application layer)
-Protocol | TCP/UDP (raw connections) | HTTP/HTTPS (application-aware)
-Performance | Extremely fast, handles millions of requests per second | High, but not as low-latency as NLB
-Sticky Sessions | N | Y
-Path-based Routing | N | Y
-Host-based Routing | N | Y
-WebSocket / HTTP/2 | N | Y
-IP Target Support | Y | Y
-
-
-
-
+  * **Example**: app.company.com is a DNS name that resolves to either:
+     * nlb-us-east.company.com
+     * nlb-europe.company.com 
+     * based on user location or latency.
 
 ### Reverse Proxy vs. Forward Proxy
 * **Reverse Proxy** is for incoming traffic. That hides the actual server details from client.
