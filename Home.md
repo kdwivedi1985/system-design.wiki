@@ -20,7 +20,9 @@
 - [Hadoop Map-Reduce](https://github.com/kdwivedi1985/system-design/wiki/Hadoop,-Hive,-HBase,-Sqoop,-Oziee)
 
 [BigData Platform- Hadoop](https://github.com/kdwivedi1985/system-design/wiki/Hadoop,-Hive,-HBase,-Sqoop,-Oziee)
-
+- [Apache-Flink](https://github.com/kdwivedi1985/system-design/wiki/Apache-Flink)
+- [Apache-Spark](https://github.com/kdwivedi1985/system-design/wiki/Apache-Spark)
+- [Hadoop Map-Reduce](https://github.com/kdwivedi1985/system-design/wiki/Hadoop,-Hive,-HBase,-Sqoop,-Oziee)
 
 [System Design Concepts](https://github.com/kdwivedi1985/system-design/wiki/System-Design-Concepts)
 
