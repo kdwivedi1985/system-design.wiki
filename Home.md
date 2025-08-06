@@ -10,6 +10,7 @@
 
 [Database Concepts](https://github.com/kdwivedi1985/system-design/wiki/Database-Concepts)
 - [Data Transport and Communication Patterns](https://github.com/kdwivedi1985/system-design/wiki/Data-Transport-and-Communication-Patterns)
+- [Relational Databases](https://github.com/kdwivedi1985/system-design/wiki/Relational-Databases)
 - [Database and Storage solutions](https://github.com/kdwivedi1985/system-design/wiki/Database-and-Storage-solutions)
 
 [Data-Streaming-and-Processing-Systems](https://github.com/kdwivedi1985/system-design/wiki/Data-Streaming-and-Processing-Systems)
