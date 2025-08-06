@@ -152,3 +152,18 @@ Public Verification | ❌ | ❌ | ✅
 Example Algorithms | CBC-MAC, CMAC | HMAC-SHA256, HMAC-SHA1 | RSA, ECDSA, EdDSA
 Used in | Internal systems, devices | API keys (e.g., AWS, Stripe) | TLS certs, PGP, blockchain, secure email
 
+### mTLS (mutual TLS) Protocol
+* mTLS is an extension of TLS where both the client and the server authenticate each other using certificates.
+* While TLS only ensures that the server is authenticated, mTLS provides two-way authentication, where both the client and server verify each other’s identity using digital certificates. This ensures that both parties are who they claim to be.
+* **Use Case**: mTLS is typically used in secure API communications, where you want both the client and the server to prove their identities, such as in enterprise environments or microservices architectures.
+* **Example**: In a microservices setup, services authenticate each other using mTLS to ensure only trusted services communicate.
+Status: mTLS is used when stronger security is needed, such as internal communications in a company.
+
+
+**Feature** | **SSL** | **TLS** | **mTLS**
+-- | -- | -- | --
+**Authentication** | Server only | Server only | Client and server
+**Security** | Outdated, insecure | More secure than SSL (current standard) | Provides mutual authentication and encryption
+**Version** | SSL 2.0, SSL 3.0 (deprecated) | TLS 1.0, 1.1, 1.2, 1.3 | Built on TLS
+**Use Case** | Legacy, outdated sites | Modern secure websites, apps | Secure, internal service-to-service communication
+**Certificates** | Server cert only | Server cert required | Both client and server need certificates
