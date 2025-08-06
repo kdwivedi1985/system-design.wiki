@@ -65,7 +65,7 @@ Layer | Name | Role | Example
 
 * **CNAME**- Transfers traffic from one domain to another. [xyz.com](http://xyz.com/) -> [internal.xyz.com](http://xyz.internal.xyz.com/) [External network to internal network]
 
-* **FDQN** (Fully qualified domain name]-> <hostname>.<domain>.<top-level-domain> [www.hpe.com](http://www.hpe.com/)
+* **FDQN** (Fully qualified domain name]-> <hostname>.<domain>.<top-level-domain> [www.xyz.com](http://www.xyz.com/)
 
 * **NAT (Network address Translation)** - NAT is gateway which translates one IP to another. Purpose is to safeguard the IPV4 addresses within local network.
   * If client sends requests, NAT at firewall/router will override the source IP while preserving the original and communicate with server/ other device.
