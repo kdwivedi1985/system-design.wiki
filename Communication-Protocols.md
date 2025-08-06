@@ -76,15 +76,42 @@
 ----
 
 ## Video Streaming Protocols
+* Video streaming protocols are the methods used to deliver video over the internet or other networks. 
 
 ### HTTP Live Streaming (HLS)
+* Developed by apple for iOS, Safari and widely adopted across platforms.
+* Video is broken into small .ts or .m4s segments
+* A manifest file (.m3u8) lists the available video chunks and bitrates.
+* The client downloads and plays chunks one by one, adapting to bandwidth.
+* Latency (usually 6–30 seconds)
 
 ### Dynamic Adaptive Streaming over HTTP (MPEG-DASH)
+* Similar to HLS but more codec-agnostic (supports H.264, H.265, VP9, AV1, etc.) and standards-based.
+* Uses .mpd manifest files and .m4s segments
+* Not supported in Safari/iOS (without workarounds)
 
 ### Real-Time Messaging Protocol (RTMP)
+* Developed by Adobe.
+* Persistent connection between client and server.
+* Streams audio, video, and data with low latency(~1–3 seconds).
 
 ### WebRTC (Web Real-Time Communication)
+* Peer-to-peer, real-time.
+* Ultra-low latency (~0.2–1 second)
 
 ### Real-Time Streaming Protocol (RTSP)
+* Low latency
+* Used in closed systems and LANs
+* Not supported in most browsers
+
+### Compare Video Protocols
+
+**Protocol** | **Latency** | **Use Case** | **Browser Support** | **Adaptive Bitrate** | **Transport**
+-- | -- | -- | -- | -- | --
+**HLS** | 6–30 sec | VOD, Live | ✅ (except old browsers) | ✅ | HTTP (TCP)
+**MPEG-DASH** | 6–30 sec | VOD, Live | ✅ (except Safari) | ✅ | HTTP (TCP)
+**RTMP** | 1–3 sec | Live Ingest | ❌ (not native) | ❌ | TCP
+**WebRTC** | ~0.5 sec | Live, Real-time | ✅ | ❌ | UDP
+**RTSP** | < 1 sec | IP Cameras, LAN | ❌ (VLC, custom apps) | ❌ | RTP/UDP
 
 
