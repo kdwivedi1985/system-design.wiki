@@ -72,3 +72,19 @@
 
 ### EDI:
 * **Electronic Data Interchange (EDI)** is the computer-to-computer exchange of business documents in a standard electronic format between trading partners. Specialized EDI software converts the document into a standardized EDI format, adhering to a specific standard like ANSI X12 (used in North America) or EDIFACT (used internationally). It can be used for order processing, inventory management, EDI in ecommerce between supplier and partners etc.
+
+----
+
+## Video Streaming Protocols
+
+### HTTP Live Streaming (HLS)
+
+### Dynamic Adaptive Streaming over HTTP (MPEG-DASH)
+
+### Real-Time Messaging Protocol (RTMP)
+
+### WebRTC (Web Real-Time Communication)
+
+### Real-Time Streaming Protocol (RTSP)
+
+
