@@ -68,4 +68,14 @@ Layer | Name | Role | Example
 * **FDQN(Fully qualified domain name)**-  <hostname>.<domain>.<top-level-domain> [www.xyz.com](http://www.xyz.com/)
 
 * **NAT (Network address Translation)** - NAT is gateway which translates one IP to another. Purpose is to safeguard the IPV4 addresses within local network.
-  * If client sends requests, NAT at firewall/router will override the source IP while preserving the original and communicate with server/ other device.
+  * If client sends requests, NAT at firewall/router will override the source IP while preserving the original and communicate with server/ other device.  
+  <img width="774" height="268" alt="AD_4nXfQQYPGz7n5t0YY7rkn-gBOeM_Ljl9_QHMaC6lLD_S_nmrGSIsr5BGJcg3MYIquMDGrvp_KTOVv2RFiTuXV_2jpGuGJBNhiMF_788_lz8lLcfNLL_4zblvx" src="https://github.com/user-attachments/assets/2eb43cb6-b4ed-48a5-88ca-1d4dc46845b7" />
+  
+  * Computer 1 wants to communicate with a Web server on Computer 2. So it crafts an appropriate packet at all layers and sends this to its primary Gateway, the Router
+  * In this case, let’s assume the Router is configured to perform NAT for any outbound packet.
+  * Normally a Router will inspect the contents of a IP datagram, decrease the TTL by 1, recalculate the checksum and forward the rest of the data at the network layer without touching it. 
+  * But with NAT, the Router will also rewrite the source IP address which should have been 10.1.1.1 but will be overwritten as 192,168.1.1
+
+* **Checksum**- One of the oldest ways to ensure data is correct/ authentication.
+  * A checksum is a value (a number) calculated from a set of data to help detect errors during data transmission or storage.
+  * It's like a digital fingerprint of the data — if the fingerprint doesn’t match when checked later, something went wrong.
