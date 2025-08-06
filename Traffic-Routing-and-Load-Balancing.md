@@ -27,6 +27,9 @@
      * 90% → stable version
      * 10% → canary release
 
+<img width="750" height="650" alt="image" src="https://github.com/user-attachments/assets/5c2c3690-3a96-4543-8b87-7cf9e0d0dc94" />
+
+
 ### What is the difference between Network and Application load Balancers?
 **Feature** | **Network Load Balancer (NLB)** | **Application Load Balancer (ALB)**
 -- | -- | --
