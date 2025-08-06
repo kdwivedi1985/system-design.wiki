@@ -1,8 +1,8 @@
 **This wiki is a curated collection of system design problems, solutions, and best practices to help engineers, architects, and students improve their design thinking and problem-solving skills.**
 
-[System Design Elements Tools](https://github.com/kdwivedi1985/system-design/wiki/System-Design-Elements-Tools)
-
 [OSI(Open Systems Interconnection) Model](https://github.com/kdwivedi1985/system-design/wiki/OSI(Open-Systems-Interconnection)-Model)
+
+[System Design Elements Tools](https://github.com/kdwivedi1985/system-design/wiki/System-Design-Elements-Tools)
 
 [Communication Protocols](https://github.com/kdwivedi1985/system-design/wiki/Communication-Protocols)
 
