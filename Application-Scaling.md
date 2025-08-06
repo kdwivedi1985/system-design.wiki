@@ -1,3 +1,7 @@
+### Application Scaling
+* Horizontal 
+* Vertical 
+
 ### Network Load Balancer
 * Works at layer 4 and handles TCP, UDP or TLS protocol.
 * Good for intelligent routing and sticky sessions.
