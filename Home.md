@@ -2,11 +2,11 @@
 
 [System Design Elements Tools](https://github.com/kdwivedi1985/system-design/wiki/System-Design-Elements-Tools)
 
-[Cryptographic Techniques (Encryption and Decryption)](https://github.com/kdwivedi1985/system-design/wiki/Cryptographic-Techniques%E2%80%90-Encryption-and-Decryption)
-
 [OSI(Open Systems Interconnection) Model](https://github.com/kdwivedi1985/system-design/wiki/OSI(Open-Systems-Interconnection)-Model)
 
 [Communication Protocols](https://github.com/kdwivedi1985/system-design/wiki/Communication-Protocols)
+
+[Cryptographic Techniques (Encryption and Decryption)](https://github.com/kdwivedi1985/system-design/wiki/Cryptographic-Techniques%E2%80%90-Encryption-and-Decryption)
 
 [Database Concepts](https://github.com/kdwivedi1985/system-design/wiki/Database-Concepts)
 - [Data Transport and Communication Patterns](https://github.com/kdwivedi1985/system-design/wiki/Data-Transport-and-Communication-Patterns)
