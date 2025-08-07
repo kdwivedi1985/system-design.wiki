@@ -17,9 +17,27 @@
        * Distribute data or queries across multiple nodes or replicas. It can be achieved by Sharding.
        * Scales beyond single-machine limits, improves fault tolerance.
 
- 
+       * **Horizontal Scaling Strategies**:
+           * **Read Replicas (Read Scaling)**:
+               * Create replica nodes that sync with a primary (master) database.
+               * Read traffic is distributed to replicas, writes go to the primary.
+               * e.g. MySQL Replication, PostgreSQL Streaming Replication, Aurora Replicas
 
-* **Hotspot** : Celebrity Problem. If any data is fetched more than other and separate partition can be used for that.
+           * **Database Sharding (Write Scaling)**:
+               * Split data across multiple shards (databases), each responsible for a subset of data.
+               * Can shard by customer ID, region, or hash of primary key.
+               
+           * **Partitioning (Logical Division within DB)**:
+               * Split tables into partitions within a single database instance.
+               * Improves performance and maintenance
+ 
+           * **Distributed Databases**:
+               * Use databases that natively support horizontal scaling and replication.
+               * e.g. **NoSQL**: Cassandra, MongoDB, DynamoDB
+                      **NewSQL**: CockroachDB, Google Spanner
+
+* **What is Hotspot/Celebrity problem?** : 
+   * Hotspot issue is also known as Celebrity Problem. If any data is fetched more than other and separate partition can be used for that.
 
 * **Cold Start** : Initial built up of cache. Use simulated requests to build the cache.
 
