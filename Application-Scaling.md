@@ -1,6 +1,21 @@
 ### Application Scaling
-* Horizontal 
-* Vertical 
+* Application scaling is the process of adjusting the capacity of your application to handle varying workloads either by increasing resources during high demand or reducing them to save cost during low usage. It ensures:
+   * High availability
+   * Improve performance and responsiveness
+   * Optimize cost and infrastructure usage
+   * Resiliency, fault-tolerant systems
+* **Types of Scaling**:
+   * **Vertical (Scale Up)** : Add more resources (CPU, RAM, SSD) to a single server, but it is expensive and introduces a single point of failure.
+   * **Horizontal (Scale Out)** : Add more server instances to distribute the load. It brings High availability, elastic scaling, no single point of failure.
+
+* **Availability** : System up time. Minimal interruption.
+
+* **Reliability** : Probability of the system to work as expected
+
+* **Resiliency** : Ability to self-heal or over come from failure, outage or security incident. Overcome from disruption.
+
+* **Fault Tolerance** : Similar to availability but goes step forward and guarantees zero downtime. Quite expensive to maintain. It involves running active-active copies
+
 
 ### Network Load Balancer
 * Works at layer 4 and handles TCP, UDP or TLS protocol.
