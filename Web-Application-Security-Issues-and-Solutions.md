@@ -52,6 +52,6 @@ When the user logs in, the server generates a CSRF token and sends it as part of
                * --, that will ignore everything after that and query will become like following
 	          
                    * SELECT * FROM users WHERE username = 'admin’;
-                      * OR
+                       OR
                    * SELECT * FROM users WHERE username = 'admin' AND 1=1;
                    * SELECT * FROM users WHERE username = 'admin' AND 1=2;
