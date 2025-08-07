@@ -37,9 +37,20 @@
                       **NewSQL**: CockroachDB, Google Spanner
 
 * **What is Hotspot/Celebrity problem?** : 
-   * Hotspot issue is also known as Celebrity Problem. If any data is fetched more than other and separate partition can be used for that.
+   * The Hotspot (also known as the Celebrity Problem) is a classic scalability and load distribution issue that often arises in system design. It occurs when one particular key, resource, or partition receives disproportionately high traffic or access, leading to performance bottlenecks, resource exhaustion, or system instability. e.g.
+      * Caching- One key (homepage) is requested by millions of users.
+      * All writes go to one shard (e.g., shard 0 for users A–F).
+      * A single partition or range receives the majority of reads/writes.
+      * A celebrity profile receives 1M likes while others get very few.
+      * Everyone updates the top score entry at once.
+   *  **It can be fixed by** - 
+      * **Key randomization** (Instead of caching key homepage, use homepage:v1, homepage:v2), 
+      * **Replication** (replicate to multiple node), 
+      * **Hashing, CDN, rate limiting, batching** etc.
 
-* **Cold Start** : Initial built up of cache. Use simulated requests to build the cache.
+* **What is Cold Start Problem?** : 
+  * A **cold start** happens when a system or component receives a request but needs to initialize, load, or warm up before it can serve the request — leading to higher latency or temporary unavailability.
+  Initial built up of cache. Use simulated requests to build the cache.
 
 * **Hot Standby** : Fully Active, mirrors the primary DB and ready to take the load in event of failure Already serving. E.g. Sharding. 
 
