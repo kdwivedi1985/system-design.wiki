@@ -32,6 +32,26 @@
 * When you click on the link (because you are already logged in to the bank), your browser will automatically send this request to bank.com (because you're authenticated) and transfer money from your account to the attacker’s account without your knowledge.
 * This is possible because the browser will include the session cookie automatically with the request to bank.com, making the request appear legitimate.
 
+* **How to Protect your App from CSRF Attacks?**
+  * A common defense against CSRF is to include a unique token with each request that is made by the user. This token is tied to the user's session and must be sent along with the request. The server can then verify that the token is valid before processing the request.
+When the user logs in, the server generates a CSRF token and sends it as part of the page or form.
+  * Every time the user submits a form or makes a request that could change data (e.g., transferring money), the CSRF token must be sent along with the request.
+  * The server checks the token to ensure that the request is legitimate (and not forged).
+  * **example**:
+     * When the user logs into the banking app, the server generates a unique CSRF token and includes it in the HTML of the page.
+     * When the user submits the form, the CSRF token is included in the request, making it look like this.
 
+----
 
 **SQL Injection (SQLi)**
+* SQL Injection (SQLi) is a type of security vulnerability that allows an attacker to interfere with the queries made to a database by a web application. It occurs when an application improperly validates or sanitizes user input, allowing malicious SQL code to be inserted into the query. If the database query is improperly executed, it can lead to unintended behavior, such as unauthorized data access, deletion, or modification.
+* Let's say you have a login form where users enter their username and password. The backend constructs a query to check whether the entered credentials match those in the database:
+    * SELECT * FROM users WHERE username = 'user_input' AND password = 'user_input’;
+	* If the input fields are not properly sanitized, an attacker can manipulate the input to perform a SQL injection. Add --, 
+	    * SELECT * FROM users WHERE username = 'admin' --' AND password = ’’;
+               * --, that will ignore everything after that and query will become like following
+	          
+                   * SELECT * FROM users WHERE username = 'admin’;
+                      * OR
+                   * SELECT * FROM users WHERE username = 'admin' AND 1=1;
+                   * SELECT * FROM users WHERE username = 'admin' AND 1=2;
