@@ -1,6 +1,6 @@
-Hotspot – Celebrity Problem. If any data is fetched more than other and separate partition can be used for that.
+* **Hotspot** : Celebrity Problem. If any data is fetched more than other and separate partition can be used for that.
 
-Cold Start- Initial built up of cache. Use simulated requests to build the cache.
+* **Cold Start** : Initial built up of cache. Use simulated requests to build the cache.
 
 Hot Stand By – Fully Active, mirrors the primary DB and ready to take the load in event of failure Already serving. E.g. Sharding. 
 
