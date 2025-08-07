@@ -10,3 +10,5 @@ Security
 HSM
 
 Injection- SQL, CSRF etc.
+XSS, SQL Injection, CSRF, - AWS WAF, OWASP ZAP (Zed Attack Proxy), SQL Map, Spring Security
+Distributed Denial of Service (DDoS) - Volume based attack- UDP flood, SYN Flood: Sends a flood of TCP/SYN packets –[AWS Shield Advance, Cloudflare, Akamai Kona Site Defender]
