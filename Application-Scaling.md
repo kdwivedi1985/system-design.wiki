@@ -10,11 +10,13 @@
 
 * **Availability** : System up time. Minimal interruption.
 
-* **Reliability** : Probability of the system to work as expected
+* **Reliability** : Probability of the system to work as expected.
 
 * **Resiliency** : Ability to self-heal or over come from failure, outage or security incident. Overcome from disruption.
 
-* **Fault Tolerance** : Similar to availability but goes step forward and guarantees zero downtime. Quite expensive to maintain. It involves running active-active copies
+* **Fault Tolerance** : Similar to availability but goes step forward and guarantees zero downtime. Quite expensive to maintain. It involves running active-active copies.
+
+* **Durability** : Continued persistence of data
 
 
 ### Network Load Balancer
