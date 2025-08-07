@@ -77,6 +77,18 @@
      * nlb-europe.company.com 
      * based on user location or latency.
 
+### What are the DR(Disaster Recovery) strategies?
+* **Disaster recovery** strategies define how an organization prepares for, responds to, and recovers from a disruptive event. The right strategy depends on factors like **RTO (Recovery Time Objective)**, **RPO (Recovery Point Objective)**, budget, system criticality, and compliance.
+   * **RTO (Recovery Time Objective)** : Maximum acceptable time to restore service after a failure.
+   * **RPO (Recovery Point Objective)** : Maximum acceptable data loss measured in time (e.g., last 5 minutes of transactions).
+   
+* **Disaster Recovery Strategies**
+    * **Backup and Restore/ Cold Standby** : Data is periodically backed up (daily/hourly) and stored offsite or in the cloud. Recovery is done by restoring from backup.RTO/RPO is very high. Inactive backup. DB Backup to tape or S3. Which will take few mins to hours to standup the DB
+    * **Pilot Light** : Core infrastructure is running (like database or minimal app stack), but full environment is launched only when disaster strikes.
+    * **Hot Standby / Active-Passive** : A full duplicate of the production environment is always running and ready to take over traffic instantly (but does not serve traffic until failover). Fully Active, mirrors the primary DB and ready to take the load in event of failure Already serving. 
+    * **Warm Standby** : A scaled-down version of the full environment is always running and updated. During a disaster, it’s scaled up to full capacity. Replicate the data simultaneously. E.g. Read DB. It will be ready to take primary load whenever needed. Load balancer can be set at DNS level.
+    * **Active-Active** : Multiple sites are live and serve traffic. If one fails, traffic is rerouted with little to no disruption.
+
 ### Reverse Proxy vs. Forward Proxy
 * **Reverse Proxy** is for incoming traffic. That hides the actual server details from client.
 * **Forward proxy** is for outgoing traffic from an organization. This hides the internal IPs to be recognized by third party systems. 
