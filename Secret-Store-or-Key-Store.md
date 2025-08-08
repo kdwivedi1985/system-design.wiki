@@ -14,7 +14,7 @@
     * **Versioning & Recovery** : Many secret stores support versioning and rollback of secrets.
     * **Compliance and Regulatory Support** : Helps meet standards like: PCI-DSS, GDPR, HIPAA, ISO 27001
 
-* **Example of tools** : HashiCorp Vault, AWS Secrets Manager
+* **Example of Secret Stores** : HashiCorp Vault, AWS Secrets Manager
 
 ### HSM (Hardware Security Module)
 * It is a physical device (or a virtual appliance) designed to securely generate, store, and manage cryptographic keys used in encryption, decryption, authentication, and digital signing.
