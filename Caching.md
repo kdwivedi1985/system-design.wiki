@@ -2,7 +2,8 @@
 * Caching is processing of storing copies of data in a temporary storage location to enable faster access to that data in future, called cache.
 * Cache improves performance (faster page load times), reduces server load, minimizes database queries, enhances scalability and helps mitigate DDoS effects (by serving cached content instead of dynamic generation).
 
-* **Types of Caching**
+
+**Types of Caching**
 
 **Type** | **Description** | **Examples**
 -- | -- | --
@@ -14,7 +15,7 @@
 **Application Cache** | Caching inside app code (e.g., Ehcache) | Local or distributed in-memory cache
 
 
-* **Best practices for Caching**
+**Best practices for Caching**
 * Cache static assets aggressively.
 * Appropriate TTL (Time to Live):
    * Short TTL: For frequently changing data (e.g., stock prices, comments)
