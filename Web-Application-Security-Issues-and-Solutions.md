@@ -57,3 +57,46 @@ When the user logs in, the server generates a CSRF token and sends it as part of
 
                    * SELECT * FROM users WHERE username = 'admin' AND 1=1;
                    * SELECT * FROM users WHERE username = 'admin' AND 1=2;
+
+----
+
+**DDoS (Distributed Denial of Service)**
+* A DDoS attack is when a large number of systems flood a target (like a server or website) with traffic, overwhelming it and making it unavailable to legitimate users.
+* **Common DDOS Attacks**:
+    * Volumetric Attacks (e.g. UDP floods, ICMP floods)
+    * Protocol Attacks (e.g. SYN flood)
+    * Application Layer Attacks (e.g. HTTP floods)
+
+----
+
+### Web Security and Firewalls
+**WAF (Web Application Firewall)** : A WAF is a security solution that filters, monitors, and blocks HTTP/HTTPS traffic to and from a web application. WAF can protect from following issues:
+   * SQL Injection
+   * Cross-site Scripting (XSS)
+   * File Inclusion
+   * Cross-site Request Forgery (CSRF)
+   * And other OWASP(Open Worldwide Application Security Project) threats.
+
+* It analyzes incoming traffic and applies predefined rules/policies and **blocks or flags any suspicious traffic**.
+
+* **Common WAF Tools**: Cloudflare WAF, AWS WAF, Azure WAF, ModSecurity (open source), Imperva, F5 and Akamai etc.
+
+----
+**DDoS (Distributed Denial of Service) Protection**
+  * **Use a DDoS Mitigation Service**: Cloudflare, AWS Shield, Akamai, etc.
+  * **Rate Limiting & Throttling**: Limit requests per IP
+  * **Anycast Network Distribution**: Distribute traffic globally to avoid a single point of failure
+  * **Web Application Firewall (WAF)**: Some layer-7 (application layer) DDoS attacks can be mitigated with WAF
+  * **CDNs (Content Delivery Networks)**: Reduce server load by serving cached content
+  * **Auto Scaling and Load Balancers**: Absorb and distribute traffic spikes
+
+----
+**WAF vs DDOS**
+
+**Feature** | **WAF** | **DDOS Protection**
+-- | -- | --
+**Area** | Web application attacks | Traffic volume-based attacks
+**Targeted Layer** | Layer 7 (App Layer) | Layers 3, 4, and 7
+**Tools** | Akamai, AWS WAF, ModSecurity | F5 Cloudflare, AWS Shield
+**Protection** | XSS, SQLi, CSRF | Traffic spikes, flooding
+
