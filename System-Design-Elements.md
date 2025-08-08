@@ -3,6 +3,8 @@
 
 [Database Scaling](https://github.com/kdwivedi1985/system-design/wiki/Database-Scaling)
 
+[Web Security Issues and Solutions](https://github.com/kdwivedi1985/system-design/wiki/Web-Application-Security-Issues-and-Solutions)
+
 WAF and DDOS
 
 Security
