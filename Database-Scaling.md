@@ -51,7 +51,7 @@
 * **What is Cold Start Problem?** : 
   * A **cold start** happens when a system or component receives a request but needs to initialize, load, or warm up before it can serve the request — leading to higher latency or temporary unavailability.
   * It can be fixed by -
-    * Pre-Warming / Scheduled Invocations- Initial built up of cache. Use simulated requests to build the cache.
+    * **Pre-Warming / Scheduled Invocations**- Initial built up of cache. Use simulated requests to build the cache.
     * Use content-based or rule-based fallback in recommender systems.
 
 * **Durability** : Continued persistence of data.
