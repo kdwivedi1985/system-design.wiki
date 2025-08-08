@@ -7,5 +7,5 @@
 
 [Caching Techniques](https://github.com/kdwivedi1985/system-design/wiki/Caching-Techniques)
 
-HSM
+[Secret Store / Key Store](https://github.com/kdwivedi1985/system-design/wiki/Secret-Store-or-Key-Store)
 
