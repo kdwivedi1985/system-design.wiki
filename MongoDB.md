@@ -5,7 +5,7 @@
 * Mongo is a sharded database, useful in high through secnarios. It default provides **strong consistency and partition tolerant**. Default cofiguration of Read and Write through primary node makes it strongly consistent.
 * Usually NOSQL DBs are considered are non ACID compliant but **Mongo 4.0 and + are considered as ACID compliant**. previous versions did not have Atomicity.
 * Any field in Mongo can be used for querying but index must be created over those used for filters.
-* MongoDB stores data in a binary JSON format called BSON (Binary JSON). It is a binary-encoded serialization of JSON-like documents. It supports data types like (e.g., Date, Binary, Decimal128, ObjectId etc.). BSON helps in be efficiently in storing and traversing the document.
+* MongoDB stores data in a binary JSON format called **BSON (Binary JSON)**. It is a binary-encoded serialization of JSON-like documents. It supports data types like (e.g., Date, Binary, Decimal128, ObjectId etc.). BSON helps in be efficiently in storing and traversing the document.
 ****
 
 ### Why MongoDB is not considered as highly-available?
