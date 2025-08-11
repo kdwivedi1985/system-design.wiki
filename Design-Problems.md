@@ -1,4 +1,4 @@
-**Secrete rotation without downtime- **
+**Secrete rotation without downtime**
 * 1. Maintain the meta-data about id-key mapping and pass id with data
 * 2. Backward compatibility for existing with existing key
 * 3. Maintain key in secrete store and retrieve from there or using API between system.
