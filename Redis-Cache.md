@@ -85,4 +85,22 @@ Custom partitioning at single Redis cluster is not supported. You need to build 
 * inventory updates scenarios etc.
 
 ****
----**MemCache**---
+
+#### Redis single instance vs Redis Cluster
+* Single Redis instance can still be highly available with one master and optional replicas.
+* Redis cluster supports horizontal scaling and HA both with multi-master architecture.
+
+Feature | Single Instance | Cluster
+-- | -- | --
+Sharding | No | Yes
+Scaling | Vertical | Horizontal
+HA | Can be configured | Built-in
+Good For | Small Dataset | Large Dataset
+
+****
+
+#### How does Redis achieve O(1) look up performance?
+* Operations like GET, SET, LPUSH etc are O(1) in single node, as it uses in-memory data structure like hash-table, list etc.
+* When data is sharded across multiple nodes in Redis cluster. **Slot-to-Node** mapping is stored in the cluster and cached by the client. It hashes the code, looks at the local cache and Sends the command directly to that node.
+* e.g. JedisCluster (java), redis-py-cluster (Python) maintains a **slot map** so they can connect to the node directly.
+
