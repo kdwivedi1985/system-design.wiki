@@ -69,22 +69,7 @@ Custom partitioning at single Redis cluster is not supported. You need to build 
 * Redis provides Readlock (Distributed locking algoritm) for distributed nodes, redundancy or multi-DC clusters for failover. 
 * If one node holding the lock goes down, lock will be lost. Redlock handles that by acquiring the lock by different unique values at multiple nodes. it uses quorum consensus to manage locks safely.
 ****
-**What is geo spatial feature in Redis?**
-* Redis’s geospatial feature allows you to store, index, and query geographic locations (longitude/latitude points) efficiently. This is especially useful for applications like location-based services, ride-sharing, delivery tracking, or finding nearby places (e.g., restaurants, stores). It is supported from 3.2+.
-* Geospatial commands: GEOADD, GEODIST, GEOSEARCH
-  --Add locations--
-  GEOADD locations 12.361329 31.232256 "chicago" 16.067269 41.902671 "nashville"
 
-  --Find all locations within 5 miles of chicago--
-  GEOSEARCH locations FROM Chicago 14.361219 36.115246 BYRADIUS 5 mi
-
-#### Use redis for : 
-* caching the frequently accessed items 
-* distributed locking
-* geospatial/ location based query 
-* inventory updates scenarios etc.
-
-****
 
 #### Redis single instance vs Redis Cluster
 * Single Redis instance can still be highly available with one master and optional replicas.
@@ -103,4 +88,22 @@ Good For | Small Dataset | Large Dataset
 * Operations like GET, SET, LPUSH etc are O(1) in single node, as it uses in-memory data structure like hash-table, list etc.
 * When data is sharded across multiple nodes in Redis cluster. **Slot-to-Node** mapping is stored in the cluster and cached by the client. It hashes the code, looks at the local cache and Sends the command directly to that node.
 * e.g. JedisCluster (java), redis-py-cluster (Python) maintains a **slot map** so they can connect to the node directly.
+
+****
+**What is geo spatial feature in Redis?**
+* Redis’s geospatial feature allows you to store, index, and query geographic locations (longitude/latitude points) efficiently. This is especially useful for applications like location-based services, ride-sharing, delivery tracking, or finding nearby places (e.g., restaurants, stores). It is supported from 3.2+.
+* Geospatial commands: GEOADD, GEODIST, GEOSEARCH
+  --Add locations--
+  GEOADD locations 12.361329 31.232256 "chicago" 16.067269 41.902671 "nashville"
+
+  --Find all locations within 5 miles of chicago--
+  GEOSEARCH locations FROM Chicago 14.361219 36.115246 BYRADIUS 5 mi
+
+#### Use redis for : 
+* caching the frequently accessed items 
+* distributed locking
+* geospatial/ location based query 
+* inventory updates scenarios etc.
+
+****
 
