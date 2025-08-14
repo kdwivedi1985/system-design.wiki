@@ -22,3 +22,5 @@
        * "fast" → Doc2
 * Solr uses Lucene’s scoring algorithm (TF-IDF or BM25) to rank search results by relevance.
 * It provides Distributed Search (SolrCloud).  Data is split into shards, replicated across nodes for fault tolerance.
+* Clients send queries to Solr using HTTP requests (REST API) or SolrJ (Java client).
+* Solr parses the query, looks up the inverted index, applies filters/facets, and returns ranked results.
