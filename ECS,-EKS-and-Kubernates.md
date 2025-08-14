@@ -25,7 +25,7 @@
 ### What is Service Mess?
 * A service mesh in Kubernetes is like an **invisible traffic control system for communication between your microservices**.
 * It’s not part of Kubernetes itself — it’s an add-on layer (e.g., Istio, Linkerd, Consul) that runs alongside your applications to manage how services talk to each other.
-* It uses a sidecar proxy (usually Envoy) deployed next to each application pod.
+* It uses a sidecar proxy (usually Envoy e.g. Istio) deployed next to each application pod. **Envoy** is an open-source, high-performance edge and service proxy created by Lyft, now part of the Cloud Native Computing Foundation (CNCF). It’s designed specifically for microservices and service mesh architectures.
 * Every request between services goes through these sidecars instead of directly between pods.
 * The service mesh control plane tells these sidecars how to route, secure, and observe traffic.
 * **e.g.** Service A wants to call Service B. Instead of talking directly, Service A sends the request to its local sidecar proxy.The proxy applies rules (e.g., encryption, retries, routing) and forwards the request. Service B’s proxy receives the request and passes it to Service B.
@@ -34,11 +34,11 @@
 
 **Benefit** | Description
 -- | --
-**Traffic management** | Route traffic based on rules (e.g., canary releases, A/B testing, version splitting).
-**Security** | Automatic mTLS (mutual TLS) between services, authentication, and encryption.
-**Observability** | Detailed telemetry, tracing, and metrics for all service-to-service calls.
-**Resilience** | Retries, circuit breakers, rate limiting without changing application code.
-**Service discovery integration** | Works with Kubernetes DNS but adds policy-based routing.
+**Traffic management** | Route traffic based on rules (e.g., canary releases, A/B testing, version splitting). It is defined in Service definition YAML.
+**Security** | **Automatic mTLS(mutual TLS)** between services, authentication, and encryption. 
+**Observability** | Detailed telemetry, tracing, and metrics for all service-to-service calls. Envoy sidecars automatically collect metrics, logs, and traces. Metrics go to Prometheus (visualized with Grafana). Traces go to Jaeger or Zipkin.
+**Resilience** | Retries, circuit breakers, rate limiting without changing application code. It is defined in YAML.
+**Service discovery integration** | Works with Kubernetes DNS but adds policy-based routing. Istio doesn’t replace Kubernetes service discovery but Envoy proxies intercept the DNS-resolved traffic and apply Istio’s routing policies before forwarding requests.
 
 ----
 ### How does auto-scaling work in Kubernetes?
