@@ -66,4 +66,4 @@
 
 
 ### How does auto scaling work with ECS with Fargate?
-	It is backed by Fargate MicroVM per container like EKS.
+* It is backed by Fargate MicroVM per container like EKS.
