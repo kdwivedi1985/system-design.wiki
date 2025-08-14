@@ -1,4 +1,4 @@
-### Cloud Migration Strategies 
+### Cloud Migration 
 * **Rehost (Lift & Shift)** : Moving applications as-is from on-premises to the cloud without major changes.
 
 * **Replatform (Lift, Thinker, Shift)** : Moving to the cloud with some optimizations to better fit the cloud environment, without fully rewriting the application. e.g. Moving to Amazon RDS instead of running our own Db server.
