@@ -11,7 +11,9 @@
 * In Kubernetes, service discovery is the mechanism by which applications (pods) communicate with each other without needing to hard-code IP addresses.
 * Since pod IPs in Kubernetes change when pods are recreated, **Kubernetes provides built-in service discovery through Services and DNS**.
 * Service abstracts the pod ip. **A Service is a stable network endpoint** that routes traffic to one or more pods matching a selector. Even if pods come and go, the service’s ClusterIP or DNS name stays constant.
-* Kubernetes runs a DNS add-on (usually CoreDNS) that automatically assigns DNS names to services. e.g. <service-name>.<namespace>.svc.cluster.local
+* Kubernetes runs a DNS add-on (usually CoreDNS) that automatically assigns DNS names to services. e.g. **< service-name >.< namespace >.svc.cluster.local**
+
+**Types of Service Discovery in Kubernetes**
 
 **Type** | **How it works** | **Example**
 -- | -- | --
@@ -19,6 +21,24 @@
 **Environment Variables** | Kubelet injects env vars with service info into pods at startup. | $MY_SERVICE_SERVICE_HOST
 **Headless Services** | Service without ClusterIP, DNS returns pod IPs directly for client-side load balancing. | StatefulSets, database clusters
 **ExternalName Services** | Maps service to an external DNS name instead of a cluster IP. | Pointing to external API
+
+### What is Service Mess?
+* A service mesh in Kubernetes is like an **invisible traffic control system for communication between your microservices**.
+* It’s not part of Kubernetes itself — it’s an add-on layer (e.g., Istio, Linkerd, Consul) that runs alongside your applications to manage how services talk to each other.
+* It uses a sidecar proxy (usually Envoy) deployed next to each application pod.
+* Every request between services goes through these sidecars instead of directly between pods.
+* The service mesh control plane tells these sidecars how to route, secure, and observe traffic.
+* **e.g.** Service A wants to call Service B. Instead of talking directly, Service A sends the request to its local sidecar proxy.The proxy applies rules (e.g., encryption, retries, routing) and forwards the request. Service B’s proxy receives the request and passes it to Service B.
+
+**Benefits of Service Mess**
+
+**Benefit** | Description
+-- | --
+**Traffic management** | Route traffic based on rules (e.g., canary releases, A/B testing, version splitting).
+**Security** | Automatic mTLS (mutual TLS) between services, authentication, and encryption.
+**Observability** | Detailed telemetry, tracing, and metrics for all service-to-service calls.
+**Resilience** | Retries, circuit breakers, rate limiting without changing application code.
+**Service discovery integration** | Works with Kubernetes DNS but adds policy-based routing.
 
 ----
 ### How does auto-scaling work in Kubernetes?
