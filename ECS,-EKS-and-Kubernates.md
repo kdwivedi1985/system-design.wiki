@@ -1,7 +1,24 @@
-### Difference between ECS and EKS?
-* ECS is AWS proprietary container orchestration platform, tightly coupled with AWS Services. Easy to use with the AWS ecosystem.
+### Kubernates
+* Kubernetes (also called K8s) is an open-source **container orchestration platform** that automates: 
+  * **Deployment**:  Launching containers in a controlled, repeatable way.
+  * **Scaling**:  Automatically adding or removing containers based on demand.
+  * **Networking**: Making sure containers can talk to each other and to the outside world.
+  * **Storage**: Managing persistent data for applications.
+  * **Self-healin**g: Restarting or replacing failed containers automatically.
+* It provides features like - Horizontal scaling, Service discovery & load balancing, Rolling updates & rollbacks, and Can run in any environment (on-prem, cloud, hybrid).
 
-* EKS is a managed kubernetes service, allowing you to run Kubernetes on AWS without managing your own control plan. Suitable for complex and hybris/ multi-cloud strategies.
+### How does Service Discovery works in Kubernates?
+* In Kubernetes, service discovery is the mechanism by which applications (pods) communicate with each other without needing to hard-code IP addresses.
+* Since pod IPs in Kubernetes change when pods are recreated, **Kubernetes provides built-in service discovery through Services and DNS**.
+* Service abstracts the pod ip. **A Service is a stable network endpoint** that routes traffic to one or more pods matching a selector. Even if pods come and go, the service’s ClusterIP or DNS name stays constant.
+* Kubernetes runs a DNS add-on (usually CoreDNS) that automatically assigns DNS names to services. e.g. <service-name>.<namespace>.svc.cluster.local
+
+**Type** | **How it works** | **Example**
+-- | -- | --
+**DNS-based** | Pods resolve service names to ClusterIPs using DNS. | curl http://my-service
+**Environment Variables** | Kubelet injects env vars with service info into pods at startup. | $MY_SERVICE_SERVICE_HOST
+**Headless Services** | Service without ClusterIP, DNS returns pod IPs directly for client-side load balancing. | StatefulSets, database clusters
+**ExternalName Services** | Maps service to an external DNS name instead of a cluster IP. | Pointing to external API
 
 ----
 ### How does auto-scaling work in Kubernetes?
@@ -45,6 +62,11 @@
   * **How does Prometheus Adapter work?**- It queries Prometheus using PromQL and exposes metrics to Kubernetes HPA.
 
 ----
+### Difference between ECS and EKS?
+* ECS is AWS proprietary container orchestration platform, tightly coupled with AWS Services. Easy to use with the AWS ecosystem.
+
+* EKS is a managed kubernetes service, allowing you to run Kubernetes on AWS without managing your own control plan. Suitable for complex and hybris/ multi-cloud strategies.
+
 ### How does Auto-Scaling work in EKS?
 * It leverages Kubernate native auto-scaler along with AWS integration.
 * **Auto-scaling with Fargate**-
