@@ -11,7 +11,7 @@
 
 ### How to start with Microservice?
 
-<img width="1100" height="600" alt="AD_4nXcNlZx1vw0WiVPnPmiIISO1-5aBwAsrzpDHSF1XUycyiXeDGv1lRKog-QC5bnI_rvMCWj5O9UOmEQeYslunH_4O3miUI6rBdA_-q-y5dUXCHfRw88eWwD9b" src="https://github.com/user-attachments/assets/120bf724-2c38-4647-8248-cbaa5d725749" />
+<img width="100" height="600" alt="AD_4nXcNlZx1vw0WiVPnPmiIISO1-5aBwAsrzpDHSF1XUycyiXeDGv1lRKog-QC5bnI_rvMCWj5O9UOmEQeYslunH_4O3miUI6rBdA_-q-y5dUXCHfRw88eWwD9b" src="https://github.com/user-attachments/assets/120bf724-2c38-4647-8248-cbaa5d725749" />
 
 * Starting Point for Designing microservice are
    * Functional Requirements
@@ -35,7 +35,7 @@
     * **API composition** which implements a distributed query as a series of local queries
     * **Command Query Responsibility Segregation (CQRS)** which implements a distributed query as a series of local queries
 
-<img width="1100" height="600" alt="AD_4nXfehLLVpgmSShAL4skyJa1kfUx-ChAHvGXgdXeAYj31Zc5NcAEAyWobHHLeOG7WiISBKiTBCwp28KjGq-eQ_nXnVR6OMBIQGGnnqT-7d0tk_r9w2jfdDqtu" src="https://github.com/user-attachments/assets/2f9ac4d9-2f60-47c5-95bf-2713ac550ac2" />
+<img width="100" height="600" alt="AD_4nXfehLLVpgmSShAL4skyJa1kfUx-ChAHvGXgdXeAYj31Zc5NcAEAyWobHHLeOG7WiISBKiTBCwp28KjGq-eQ_nXnVR6OMBIQGGnnqT-7d0tk_r9w2jfdDqtu" src="https://github.com/user-attachments/assets/2f9ac4d9-2f60-47c5-95bf-2713ac550ac2" />
 
 
 
