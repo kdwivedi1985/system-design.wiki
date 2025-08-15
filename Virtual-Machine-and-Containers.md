@@ -9,4 +9,20 @@
 ￼
 <img width="700" height="450" alt="DOCKER COMPONENTS" src="https://github.com/user-attachments/assets/93bc0969-4edc-4ba4-9909-f3ffa6a1e5f0" />
 
+**Docker has 3 components**
+* **Client-Docker** runs in a client-server architecture that means docker client can connect to the docker host locally or remotely. Docker client is way to interact with docker host (Deamon). Docker client uses Docker APIs to interact with host.
+    * docker build, docker run, docker push (pushes image to registry)
+    * docker ps – list all containers
+    * docker version, info, images, stop start, restart, rmi (remove), volume
+    * docker-compose up, down, build, ps, logs
+* **Docker Host** provide complete environment to run your application, that include Deamon, containers and images.
+Docker Daemon- Manages the images, listens to docker APIs. Takes command 
+“??by CLI or REST API 
+* **Images** are read-only binary files, used for building containers. You specify the steps in docker file and build it to create the image.		
+* **Container** is a runnable instance of an image. You can create, start, stop and delete a container using Docker API or CLI.
+* **Registry** is the services where you store and download images. It is a repository that hosts one or images.
+* **Docker Compose** is a tool for defining and running multi-container Docker applications.  It uses docker-compose.yml
+* **Load Balancing**- NGNIX or HAProxy can be used for load balancing.
+* **Dynamic Scaling**- Docker Swarm or Kubernetes.
+
 
