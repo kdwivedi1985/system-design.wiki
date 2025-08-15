@@ -26,5 +26,14 @@ Docker Daemon- Manages the images, listens to docker APIs. Takes command
    
 * **Registry** is the services where you store and download images. It is a repository that hosts one or images.
 
+### Docker VS Kubernates
+* **Docker** is a platform to build, package, and run containers.
+* Kubernetes is a platform to **orchestrate and manage containers at scale**.
+
+
+**Capability** | **Docker (Standalone)** | **Kubernetes**
+-- | -- | --
+**Multi-host container orchestration** | Needs manual setup or **Docker Swarm** | ✅ Built-in orchestration across many nodes
+**Automated scaling** | Manual scaling via CLI (docker run / docker-compose scale) | ✅ Horizontal Pod Autoscaler (scales up/down based on CPU/memory or custom metrics)
 
 
