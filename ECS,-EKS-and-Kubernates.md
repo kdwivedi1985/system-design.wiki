@@ -29,10 +29,11 @@
 
 <img width="1024" height="698" alt="AD_4nXeSXXvbFpv9tA9hZDZm336WAr_vdolDUquPdshBUuHKMFRYR5A6HP-F2DMHoswMkHb57jEgaMIGJS6O6jlGtueruoQ8DR9WKV7OG1QOrnT4abFpIQpSCcEv" src="https://github.com/user-attachments/assets/4f504297-3f10-4692-880f-c6717812b332" />
 
+**Common Kubernetes concepts**
 
-**Ingress (Resource)** is an API object in Kubernetes that defines **rules for how external traffic (from outside the cluster) should be routed to services inside the cluster**. It’s basically a **set of instructions** saying: If a request comes to example.com/api, send it to Service A; if it’s /app, send it to Service B. (e.g. YAML definition).
+* **Ingress (Resource)** is an API object in Kubernetes that defines **rules for how external traffic (from outside the cluster) should be routed to services inside the cluster**. It’s basically a **set of instructions** saying: If a request comes to example.com/api, send it to Service A; if it’s /app, send it to Service B. (e.g. YAML definition).
 
-**Ingress controller** is a specific type of controller that focuses solely on managing **external traffic routing to services within the cluster (Layer 7)** using Ingress resources; essentially acting as a **reverse proxy and load balancer** for incoming connections. It can be replaced by NGINX etc. It can terminate SSL, **provide API gateway functions**, etc. It runs as a pod or set of pods that actually reads those Ingress rules and implements them—usually by configuring a reverse proxy/load balancer (like NGINX, HAProxy, or Traefik) to make the routing happen.
+* **Ingress controller** is a specific type of controller that focuses solely on managing **external traffic routing to services within the cluster (Layer 7)** using Ingress resources; essentially acting as a **reverse proxy and load balancer** for incoming connections. It can be replaced by NGINX etc. It can terminate SSL, **provide API gateway functions**, etc. It runs as a pod or set of pods that actually reads those Ingress rules and implements them—usually by configuring a reverse proxy/load balancer (like NGINX, HAProxy, or Traefik) to make the routing happen.
 
 
 **Feature** | **Ingress** | **Ingress Controller**
@@ -41,10 +42,10 @@
 **Role** | Declares routing rules | Executes routing rules
 
 
-**Service-Proxy** in Kubernetes typically refers to something like **kube-proxy**, focuses on load balancing and routing to pods in Kubernetes cluster. Handles internal traffic and routing between services. It handles basic, low-level network **routing between pods** or services at **Layer 4 (TCP/UDP)**.
+* **Service-Proxy** in Kubernetes typically refers to something like **kube-proxy**, focuses on load balancing and routing to pods in Kubernetes cluster. Handles internal traffic and routing between services. It handles basic, low-level network **routing between pods** or services at **Layer 4 (TCP/UDP)**.
 
 
-**Service-Mess** Manages complex **service-to-service (internal at layer7)** communication for microservices, sitting between pods to provide smart routing, security, and observability.
+* **Service-Mess** Manages complex **service-to-service (internal at layer7)** communication for microservices, sitting between pods to provide smart routing, security, and observability.
 
 
 **Feature** | **Service Proxy** | **Service Mesh** | **Ingress Controller**
