@@ -14,10 +14,10 @@
      * Controller Manager etc.
 * **Kubernetes Data Plan**- Machines that can run containerized workloads. Each node is managed by Kubelet, an agent that receives command from Control Plan.
 
-
 **Key Components**:
 * **Pods**- are smallest units provided by Kubernetes to manage containerized workloads. A pod typically includes several containers which together form a functional unit called microservice.
 * **Persistent Storage**- Local storage on Kubernetes nodes, deleted when pod is shut down. This makes it difficult to run stateful application. 	Kubernetes provides persistence volumes mechanism, allowing containerized applications to store data beyond the lifetime of pod or node.
+
 * **Worker Nodes**- are VMs or physical machines. A node hosts Pods which can run one or more containers.
 * **API Server**- Responsible for handling internal/external requests. API can be accessed by Kubectl command line, or REST API etc.
 * **Schedule**- schedule pods or nods according to specific workflows or used defined conditions.
@@ -33,7 +33,9 @@
 
 * **Ingress (Resource)** is an API object in Kubernetes that defines **rules for how external traffic (from outside the cluster) should be routed to services inside the cluster**. It’s basically a **set of instructions** saying: If a request comes to example.com/api, send it to Service A; if it’s /app, send it to Service B. (e.g. YAML definition).
 
+
 * **Ingress controller** is a specific type of controller that focuses solely on managing **external traffic routing to services within the cluster (Layer 7)** using Ingress resources; essentially acting as a **reverse proxy and load balancer** for incoming connections. It can be replaced by NGINX etc. It can terminate SSL, **provide API gateway functions**, etc. It runs as a pod or set of pods that actually reads those Ingress rules and implements them—usually by configuring a reverse proxy/load balancer (like NGINX, HAProxy, or Traefik) to make the routing happen.
+
 
 
     **Feature** | **Ingress** | **Ingress Controller**
@@ -45,7 +47,9 @@
 * **Service-Proxy** in Kubernetes typically refers to something like **kube-proxy**, focuses on **network level load balancing and routing** to pods in Kubernetes cluster. Handles internal traffic and routing between services. It handles basic, low-level network **routing between pods** or services at **Layer 4 (TCP/UDP)**.
 
 
+
 * **Service-Mess** Manages complex **service-to-service (internal at layer7)** communication for microservices, sitting between pods to provide smart routing, security, and observability.
+
 
 
     **Feature** | **Service Proxy** | **Service Mesh** | **Ingress Controller**
@@ -61,6 +65,7 @@
 
 
 
+
 ![AD_4nXfNWa2Nv5l4V0koa_jQbJW6Z_gjynDsr_zlWVk7SCGuNu2BQ5lRWN2dowTELOIct_sstlar9THbtSiqXjMpRWEoD3XerTXkLijU6jqcnl9j3YPc_PL6gPpt](https://github.com/user-attachments/assets/46bfd25e-bb01-4fec-aa4b-1d90ed051f1c)
 
 
@@ -72,6 +77,7 @@
 * Service abstracts the pod ip. **A Service is a stable network endpoint** that routes traffic to one or more pods matching a selector. Even if pods come and go, the service’s ClusterIP or DNS name stays constant.
 * Kubernetes runs a DNS add-on (usually CoreDNS) that automatically assigns DNS names to services. e.g. **< service-name >.< namespace >.svc.cluster.local**
 
+
 **Types of Service Discovery in Kubernetes**
 
 **Type** | **How it works** | **Example**
@@ -81,6 +87,7 @@
 **Headless Services** | Service without ClusterIP, DNS returns pod IPs directly for client-side load balancing. | StatefulSets, database clusters
 **ExternalName Services** | Maps service to an external DNS name instead of a cluster IP. | Pointing to external API
 
+
 ### What is Service Mess?
 * A service mesh in Kubernetes is like an **invisible traffic control system for communication between your microservices**.
 * It’s not part of Kubernetes itself — it’s an add-on layer (e.g., Istio, Linkerd, Consul) that runs alongside your applications to manage how services talk to each other.
@@ -88,6 +95,7 @@
 * Every request between services goes through these sidecars instead of directly between pods.
 * The service mesh control plane tells these sidecars how to route, secure, and observe traffic.
 * **e.g.** Service A wants to call Service B. Instead of talking directly, Service A sends the request to its local sidecar proxy.The proxy applies rules (e.g., encryption, retries, routing) and forwards the request. Service B’s proxy receives the request and passes it to Service B.
+
 
 **Benefits of Service Mess**
 
@@ -137,6 +145,7 @@
 	Prometheus is an open source monitoring and alerting tool. collects metrics/time series data for your application and infrastructure
 	Supports PromQL for querying
 	Integrates with Grafana for visualization
+
 * **Prometheus Adapter**- It is a Kubernates component that converts the metric in a format HPA can use. By default it only works with memory and CPU. Prometheus Adapter allows you to scale based on custom metrics- Query length, request rate, error rate etc. 
   * **How does Prometheus Adapter work?**- It queries Prometheus using PromQL and exposes metrics to Kubernetes HPA.
 
@@ -161,6 +170,7 @@
           * **Target tracking**: Maintain average CPU at 70%
           * **Step scaling**: Add 2 tasks if CPU > 80%
           * **Scheduled scaling**: Scale up at 9 AM, down at 6 PM
+
      * **Cluster scaling** for EC2 backed ECS is based on:
          * ECS Capacity Provider + Auto Scaling Group 
          * dECS capacity provider will keep a watch on how much capacity is used etc.
