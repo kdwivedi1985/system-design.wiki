@@ -7,6 +7,51 @@
   * **Self-healin**g: Restarting or replacing failed containers automatically.
 * It provides features like - Horizontal scaling, Service discovery & load balancing, Rolling updates & rollbacks, and Can run in any environment (on-prem, cloud, hybrid).
 
+**Kubernetes Consists of two control plans:**
+   * **Kubernetes Control Plan** – Manages Kubernetes clusters and workloads running on them. It includes:
+     * API Server
+     * Scheduler
+     * Controller Manager etc.
+* **Kubernetes Data Plan**- Machines that can run containerized workloads. Each node is managed by Kubelet, an agent that receives command from Control Plan.
+
+<img width="1024" height="698" alt="AD_4nXeSXXvbFpv9tA9hZDZm336WAr_vdolDUquPdshBUuHKMFRYR5A6HP-F2DMHoswMkHb57jEgaMIGJS6O6jlGtueruoQ8DR9WKV7OG1QOrnT4abFpIQpSCcEv" src="https://github.com/user-attachments/assets/4f504297-3f10-4692-880f-c6717812b332" />
+
+* **Ingress controller** is a specific type of controller that focuses solely on managing **external traffic routing to services within the cluster (Layer 7)** using Ingress resources; essentially acting as a reverse proxy and load balancer for incoming connections. It can be replaced by NGINX etc.
+
+* **Service-Proxy** in Kubernetes typically refers to something like **kube-proxy**, which **routes traffic internally within the cluster**, typically at the network layer (Layer 4). (TCP/UDP). Service proxies take care of load balancing traffic within the cluster and are responsible for pod-to-pod or service-to-service communication.
+
+* **Service-Mess** Manages complex **service-to-service (internal at layer7)** communication for microservices, sitting between pods to provide smart routing, security, and observability.
+
+
+**Feature** | **Service Proxy** | **Service Mesh** | **Ingress Controller**
+-- | -- | -- | --
+**Layer** | Network (L4) | Network/Application (L4/L7) | Application (L7)
+**Traffic Type** | Internal (east-west) | Internal (east-west) | External (north-south)
+**Observability/Tracing**| No | Yes | Basic
+**Load Balancing** | Yes (simple) | Yes (advanced) | Yes
+**SSL Termination** | No | No | Yes
+**Example Tools** | kube-proxy | Istio, Linkerd | NGINX, Traefik, HAProxy
+**Use Case** | Route service traffic | Microservices management | Route external HTTP/HTTPS
+
+
+
+![AD_4nXfNWa2Nv5l4V0koa_jQbJW6Z_gjynDsr_zlWVk7SCGuNu2BQ5lRWN2dowTELOIct_sstlar9THbtSiqXjMpRWEoD3XerTXkLijU6jqcnl9j3YPc_PL6gPpt](https://github.com/user-attachments/assets/46bfd25e-bb01-4fec-aa4b-1d90ed051f1c)
+
+**Key Components**:
+* **Pods**- are smallest units provided by Kubernetes to manage containerized workloads. A pod typically includes several containers which together form a functional unit called microservice.
+* **Persistent Storage**- Local storage on Kubernetes nodes, deleted when pod is shut down. This makes it difficult to run stateful application. 	Kubernetes provides persistence volumes mechanism, allowing containerized applications to store data beyond the lifetime of pod or node.
+* **Worker Nodes**- are VMs or physical machines. A node hosts Pods which can run one or more containers.
+* **API Server**- Responsible for handling internal/external requests. API can be accessed by Kubectl command line, or REST API etc.
+* **Schedule**- schedule pods or nods according to specific workflows or used defined conditions.
+* **Etcd**- key-value database. Contains data about cluster state is distributes.
+* **Cloud Controller Manager**- Accesses cloud providers load balancer service.
+* **Container Runtime Engine**- Each node comes with container runtime engine, which is responsible for running containers. Docker is popular container runtime engine. 
+* **Container Networking**- Enables containers to communicate with host or other services. 
+
+ * **Service Proxy**- Focuses on load balancing and routing to pods in Kubernetes cluster. Handles internal traffic and routing between services.    
+
+* **Kubernates Commands**- (deployment.yaml) kubectl - apply, delete, create, get (get pods)
+
 ### How does Service Discovery works in Kubernates?
 * In Kubernetes, service discovery is the mechanism by which applications (pods) communicate with each other without needing to hard-code IP addresses.
 * Since pod IPs in Kubernetes change when pods are recreated, **Kubernetes provides built-in service discovery through Services and DNS**.
