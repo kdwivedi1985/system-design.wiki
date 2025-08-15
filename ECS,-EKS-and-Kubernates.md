@@ -16,9 +16,9 @@
 
 <img width="1024" height="698" alt="AD_4nXeSXXvbFpv9tA9hZDZm336WAr_vdolDUquPdshBUuHKMFRYR5A6HP-F2DMHoswMkHb57jEgaMIGJS6O6jlGtueruoQ8DR9WKV7OG1QOrnT4abFpIQpSCcEv" src="https://github.com/user-attachments/assets/4f504297-3f10-4692-880f-c6717812b332" />
 
-* **Ingress controller** is a specific type of controller that focuses solely on managing **external traffic routing to services within the cluster (Layer 7)** using Ingress resources; essentially acting as a reverse proxy and load balancer for incoming connections. It can be replaced by NGINX etc.
+* **Ingress controller** is a specific type of controller that focuses solely on managing **external traffic routing to services within the cluster (Layer 7)** using Ingress resources; essentially acting as a reverse proxy and load balancer for incoming connections. It can be replaced by NGINX etc. Routes external traffic (north-south) into the cluster, can terminate SSL, **provide API gateway functions**, etc.
 
-* **Service-Proxy** in Kubernetes typically refers to something like **kube-proxy**, which **routes traffic internally within the cluster**, typically at the network layer (Layer 4). (TCP/UDP). Service proxies take care of load balancing traffic within the cluster and are responsible for pod-to-pod or service-to-service communication.
+* **Service-Proxy** in Kubernetes typically refers to something like **kube-proxy**, which **routes traffic internally within the cluster**, typically at the network layer (Layer 4). (TCP/UDP). Service proxies take care of load balancing traffic within the cluster and are responsible for pod-to-pod or service-to-service communication.  Handles basic, low-level network **routing between pods** or services at Layer 4 (TCP/UDP).
 
 * **Service-Mess** Manages complex **service-to-service (internal at layer7)** communication for microservices, sitting between pods to provide smart routing, security, and observability.
 
