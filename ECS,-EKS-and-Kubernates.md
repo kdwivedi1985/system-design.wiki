@@ -42,7 +42,7 @@
     **Role** | Declares routing rules | Executes routing rules
 
 
-* **Service-Proxy** in Kubernetes typically refers to something like **kube-proxy**, focuses on network level load balancing and routing to pods in Kubernetes cluster. Handles internal traffic and routing between services. It handles basic, low-level network **routing between pods** or services at **Layer 4 (TCP/UDP)**.
+* **Service-Proxy** in Kubernetes typically refers to something like **kube-proxy**, focuses on **network level load balancing and routing** to pods in Kubernetes cluster. Handles internal traffic and routing between services. It handles basic, low-level network **routing between pods** or services at **Layer 4 (TCP/UDP)**.
 
 
 * **Service-Mess** Manages complex **service-to-service (internal at layer7)** communication for microservices, sitting between pods to provide smart routing, security, and observability.
