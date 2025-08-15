@@ -11,7 +11,7 @@
 
 ### How to start with Microservice?
 
-<img width="1200" height="550" alt="AD_4nXcNlZx1vw0WiVPnPmiIISO1-5aBwAsrzpDHSF1XUycyiXeDGv1lRKog-QC5bnI_rvMCWj5O9UOmEQeYslunH_4O3miUI6rBdA_-q-y5dUXCHfRw88eWwD9b" src="https://github.com/user-attachments/assets/120bf724-2c38-4647-8248-cbaa5d725749" />
+<img width="1200" height="500" alt="AD_4nXcNlZx1vw0WiVPnPmiIISO1-5aBwAsrzpDHSF1XUycyiXeDGv1lRKog-QC5bnI_rvMCWj5O9UOmEQeYslunH_4O3miUI6rBdA_-q-y5dUXCHfRw88eWwD9b" src="https://github.com/user-attachments/assets/120bf724-2c38-4647-8248-cbaa5d725749" />
 
 * Starting Point for Designing microservice are
    * Functional Requirements
