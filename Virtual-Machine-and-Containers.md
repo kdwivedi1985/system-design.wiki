@@ -15,14 +15,16 @@
     * docker ps – list all containers
     * docker version, info, images, stop start, restart, rmi (remove), volume
     * docker-compose up, down, build, ps, logs
-* **Docker Host** provide complete environment to run your application, that include Deamon, containers and images.
+* **Docker Host** provide complete environment to run your application, that include **Deamon**, containers and images.
 Docker Daemon- Manages the images, listens to docker APIs. Takes command 
 “??by CLI or REST API 
-* **Images** are read-only binary files, used for building containers. You specify the steps in docker file and build it to create the image.		
-* **Container** is a runnable instance of an image. You can create, start, stop and delete a container using Docker API or CLI.
+   * **Images** are read-only binary files, used for building containers. You specify the steps in docker file and build it to create the image.	
+   * **Container** is a runnable instance of an image. You can create, start, stop and delete a container using Docker API or CLI.
+      
+<img width="600" height="300" alt="AD_4nXf_efSdLp8UDsrQGFYurs0Xrr_5GvaKtDu0ODktlHClnkjwrlKQUOO9duV5licrwcMHVyciw1_H-RHhOkRzHUyDnkEY1gZYbOXdrYRf9cQMIarj_qpfNubw" src="https://github.com/user-attachments/assets/c98e6213-9d1b-457c-b268-f4b454d7c986" />
+	
+   
 * **Registry** is the services where you store and download images. It is a repository that hosts one or images.
-* **Docker Compose** is a tool for defining and running multi-container Docker applications.  It uses docker-compose.yml
-* **Load Balancing**- NGNIX or HAProxy can be used for load balancing.
-* **Dynamic Scaling**- Docker Swarm or Kubernetes.
+
 
 
