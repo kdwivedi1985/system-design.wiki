@@ -30,7 +30,7 @@ Docker Daemon- Manages the images, listens to docker APIs. Takes command
 * **Docker** is a platform to build, package, and run containers. 
 * Kubernetes is a platform to **orchestrate and manage containers at scale**.
 
-* **For container orchestration- we can use _Docker Swarm_ or _Kubernetes_,  both are container orchestration platforms**.
+* **For container orchestration- we can use _Docker Swarm_ or _Kubernetes_,  both are container orchestration platforms**. Kubernetes is preferred tool, as is more feature-rich and scalable, while Docker Swarm is simpler but limited in features.
 
 **Capability** | **Docker (Standalone)** | **Kubernetes**
 -- | -- | --
