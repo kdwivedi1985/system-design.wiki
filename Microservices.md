@@ -36,6 +36,21 @@
 <img width="1000" height="500" alt="AD_4nXfehLLVpgmSShAL4skyJa1kfUx-ChAHvGXgdXeAYj31Zc5NcAEAyWobHHLeOG7WiISBKiTBCwp28KjGq-eQ_nXnVR6OMBIQGGnnqT-7d0tk_r9w2jfdDqtu" src="https://github.com/user-attachments/assets/2f9ac4d9-2f60-47c5-95bf-2713ac550ac2" />
 
 
+### SAGA Pattern
+* **A Saga is a sequence of local transactions in different services**. It helps to implement transactions that span services.
+
+* In a monolith, a single database transaction (BEGIN → COMMIT) can ensure ACID properties across multiple operations, but in microservices,
+Each service owns its own database and a single business process (e.g., Place Order) often touches multiple services and we can’t use a single transaction across databases. e.g. Place order may touch Inventory, credit limit and Payment services.
+
+* 2PC(2Phase commit) is transaction involving multiple tables in one DB. Either it makes changes to all or rollback the complete transaction. 2PC is not possible in microservices and **that's where SAGA helps to maintain the consistency across services**.
+
+<img width="779" height="465" alt="AD_4nXf8zS6XICUNoaH7KjthyaeIksP-X7wCAoY_GN2npvbXSGaAVi2A2kTBhYO5p-oJzO5UaS1c3Y0cwlE3GSCQwB9GcomT71hsxbPixzRCegNeHb92MfUWjHxC" src="https://github.com/user-attachments/assets/f0eed3d4-b89a-4e9f-9109-213ad4a21d39" />
+
+**Solution to achieve consistency in microservices** - Implement business transaction (Operation) that spans multiple services as a saga. A saga is a sequence of local transactions so, **Each local transaction updates the database and publishes a message or event to trigger the next local transaction** in the saga. If a local transaction fails because it violates a business rule then the saga **executes a series of compensating transactions that undo the changes** that were made by the preceding local transactions.
+
+* There are **two ways to implement SAGA**: Orchestration and Choreography.
+  * **Orchestration (Central controller)**:
+  * **Choreography (Event-based)**:
 
 ### Microservice Design Patterns
 
