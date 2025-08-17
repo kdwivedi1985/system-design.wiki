@@ -68,6 +68,18 @@ There are **two ways to implement SAGA**: **_Orchestration_** and **_Choreograph
        * _Order Service → cancel order_
     * It is used for highly decoupled, asynchronous business flows which favors flexibility and adaptability. It is harder to debug and monitor, as control flow is distributed.
 
+**Orchestration vs Choreography**
+
+**Aspect** | **Orchestration** | **Choreography**
+-- | -- | --
+**Control** | Centralized via orchestrator | Decentralized, event-driven
+**Error Handling** | Managed centrally | Distributed, more complex
+**Scalability** | Limited | More scalable
+**Debugging** | Easier and centralized | More difficult and distributed
+**Flexibility** | Less flexible | Highly flexible
+
+
+
 ### Microservice Design Patterns
 
 * Service Communication Patterns
