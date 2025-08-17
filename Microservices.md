@@ -48,9 +48,25 @@ Each service owns its own database and a single business process (e.g., Place Or
 
 **Solution to achieve consistency in microservices** - Implement business transaction (Operation) that spans multiple services as a saga. A saga is a sequence of local transactions so, **Each local transaction updates the database and publishes a message or event to trigger the next local transaction** in the saga. If a local transaction fails because it violates a business rule then the saga **executes a series of compensating transactions that undo the changes** that were made by the preceding local transactions.
 
-* There are **two ways to implement SAGA**: Orchestration and Choreography.
-  * **Orchestration (Central controller)**:
-  * **Choreography (Event-based)**:
+There are **two ways to implement SAGA**: **_Orchestration_** and **_Choreography_**.
+  * **Orchestration (Central controller)**: A single orchestrator (process manager) directs the workflow, telling each microservice what to do and when to do it. Services don’t talk to each other directly — they only respond to commands from the orchestrator. **e.g.**
+       * _Orchestrator tells Order Service → create order_
+       * _Then tells Payment Service → reserve money_
+       * _Then tells Inventory Service → deduct stock_
+       * _Then tells Shipping Service → arrange shipment_
+    * **If Payment fails, the orchestrator instructs services to roll back (compensating actions)**.
+    * It is used for complex, **step-by-step** business processes where **strict ordering or reliability** is needed. **It is easier debugging and observability but has single point of failure**.
+
+      
+  * **Choreography (Event-based)**: It is **event-driven, loosely coupled and scalable** due to decentralized control. There is **no central controller**. Services communicate through events and each service listens for events and publishes its own when done. **e.g.** 
+       * _Order Service → create order → publish OrderCreated_
+       * _Payment Service → reserve money → publish PaymentCompleted_
+       * _Inventory Service → reduce stock → publish InventoryUpdated_
+       * _Shipping Service → arrange shipment → publish OrderShipped_
+    * **If something fails (e.g., Payment fails), compensating actions are triggered**:
+       * _Payment Service → refund_
+       * _Order Service → cancel order_
+    * It is used for highly decoupled, asynchronous business flows which favors flexibility and adaptability. It is harder to debug and monitor, as control flow is distributed.
 
 ### Microservice Design Patterns
 
