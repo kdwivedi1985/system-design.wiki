@@ -68,6 +68,9 @@ There are **two ways to implement SAGA**: **_Orchestration_** and **_Choreograph
        * _Order Service → cancel order_
     * It is used for highly decoupled, asynchronous business flows which favors flexibility and adaptability. It is harder to debug and monitor, as control flow is distributed.
 
+<img width="1000" height="500" alt="Orchestration-VS-Choreography-1600x800" src="https://github.com/user-attachments/assets/7469c4f2-7239-4fad-9eb8-d80a4fe2a111" />
+
+
 **Orchestration vs Choreography**
 
 **Aspect** | **Orchestration** | **Choreography**
