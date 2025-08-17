@@ -81,7 +81,22 @@ There are **two ways to implement SAGA**: **_Orchestration_** and **_Choreograph
 **Debugging** | Easier and centralized | More difficult and distributed
 **Flexibility** | Less flexible | Highly flexible
 
+### Command Side Replica
+* It is a pattern used to provide a **local, read-only copy of data within a service** that primarily handles commands (write operations). This pattern is often employed in conjunction with Command Query Responsibility Segregation (CQRS).
 
+
+### API Composition
+* It enables **combining responses from multiple services into a single, unified API response** called Composer (Aggregator). This pattern addresses the challenge where a client needs information that resides in several microservices.
+* Instead of the client making separate calls to each microservice, it sends one request to a composition layer—usually an API Gateway or a dedicated API composer service.
+
+￼
+<img width="474" height="320" alt="Provider Service A" src="https://github.com/user-attachments/assets/0ccb1a76-7e40-4100-a4ee-21095dc45358" />
+
+### Command Query Responsibility Segregation (CQRS)
+* CQRS is an architectural pattern used in microservices to separate reads from writes for better scalability, performance, and maintainability.
+* CQRS splits CRUD operations into two different models:
+  * **Command Side** (Write model) → Handles requests that change state. e.g. create, update, or delete operations
+  * **Query Side** (Read model) → Handles requests that read state. e.g. select
 
 ### Microservice Design Patterns
 
