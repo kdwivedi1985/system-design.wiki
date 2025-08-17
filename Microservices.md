@@ -82,7 +82,15 @@ There are **two ways to implement SAGA**: **_Orchestration_** and **_Choreograph
 **Flexibility** | Less flexible | Highly flexible
 
 ### Command Side Replica
-* It is a pattern used to provide a **local, read-only copy of data within a service** that primarily handles commands (write operations). This pattern is often employed in conjunction with Command Query Responsibility Segregation (CQRS).
+* A Command Side Replica is a **local, read-optimized copy of state maintained by the Command Side** in CQRS/Event Sourcing systems, so that command handlers can quickly validate and process new commands without reprocessing all past events every time. **e.g.**
+  * We have Product Service, Price Service and Order Service.
+  * In general without CQRS, If client send placeOrder request, It goes to Order Service (Command Side), and which needs product details (stock, price) and calls respective services.
+  * With CQRS, instead of calling Product/Price synchronously at order time, the Order Service maintains its own replica of necessary data (subset, not full DB).
+     * Product Service emits events when product data changes e.g. ProductCreated, ProductUpdated, StockChanged.
+     * Price Service emits events e.g. PriceUpdated, DiscountApplied.
+     * Order Service subscribes to above events and builds replica.
+     * Now, Order Service can read data from local database for validation.
+<img width="750" height="400" alt="image" src="https://github.com/user-attachments/assets/3e8270ba-77f9-4295-8f12-7d1699c37390" />
 
 
 ### API Composition
