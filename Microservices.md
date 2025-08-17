@@ -27,15 +27,13 @@
 * Implementing distributed operations is one of biggest challenge with Microservices. Distributed operations span multiple services. This is especially challenging since each service has its own database. 
 * The **solution** is to use the **service collaboration patterns**, which implement distributed operations as a series of local transactions:
   * **Command Patterns**- Changes in data (Create/Update/ Delete)
+      * **Saga** which implements a distributed command as a series of local transactions.
+      * **Command-side replica** which replicas read-only data to the service that implements a command.
   * **Query Pattern**- Fetches the Data
+      * **API composition** which implements a distributed query as a series of local queries
+      * **Command Query Responsibility Segregation (CQRS)** which implements a distributed query as a series of local queries
 
-* **There are four service collaboration patterns**:
-    * **Saga** which implements a distributed command as a series of local transactions.
-    * **Command-side replica** which replicas read-only data to the service that implements a command.
-    * **API composition** which implements a distributed query as a series of local queries
-    * **Command Query Responsibility Segregation (CQRS)** which implements a distributed query as a series of local queries
-
-<img width="1200" height="500" alt="AD_4nXfehLLVpgmSShAL4skyJa1kfUx-ChAHvGXgdXeAYj31Zc5NcAEAyWobHHLeOG7WiISBKiTBCwp28KjGq-eQ_nXnVR6OMBIQGGnnqT-7d0tk_r9w2jfdDqtu" src="https://github.com/user-attachments/assets/2f9ac4d9-2f60-47c5-95bf-2713ac550ac2" />
+<img width="1000" height="500" alt="AD_4nXfehLLVpgmSShAL4skyJa1kfUx-ChAHvGXgdXeAYj31Zc5NcAEAyWobHHLeOG7WiISBKiTBCwp28KjGq-eQ_nXnVR6OMBIQGGnnqT-7d0tk_r9w2jfdDqtu" src="https://github.com/user-attachments/assets/2f9ac4d9-2f60-47c5-95bf-2713ac550ac2" />
 
 
 
