@@ -109,6 +109,10 @@
 * e.g. A time-series app: Partitions data by created_at (monthly). Uses a GSI on user_id to quickly find all events for a given user across months.
 ****
 
-- [Data-Transport-and-Communication-Patterns](https://github.com/kdwivedi1985/system-design/wiki/Data-Transport-and-Communication-Patterns)
 
-- [Database-and-Storage-solutions](https://github.com/kdwivedi1985/system-design/wiki/Database-and-Storage-solutions)
+- [Data Transport and Communication Patterns](https://github.com/kdwivedi1985/system-design/wiki/Data-Transport-and-Communication-Patterns)
+
+- [Relational Database Properties](https://github.com/kdwivedi1985/system-design/wiki/Relational-Databases)
+
+- [Database and Storage solutions](https://github.com/kdwivedi1985/system-design/wiki/Database-and-Storage-solutions)
+
