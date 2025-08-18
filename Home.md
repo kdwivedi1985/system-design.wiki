@@ -2,7 +2,7 @@
 
 [OSI(Open Systems Interconnection) Model](https://github.com/kdwivedi1985/system-design/wiki/OSI(Open-Systems-Interconnection)-Model)
 
-[System Design Elements](https://github.com/kdwivedi1985/system-design/wiki/System-Design-Elements)
+[System Design Building Blocks](https://github.com/kdwivedi1985/system-design/wiki/System-Design-Building-Blocks)
 
 [Communication Protocols](https://github.com/kdwivedi1985/system-design/wiki/Communication-Protocols)
 
