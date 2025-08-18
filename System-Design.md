@@ -1,4 +1,4 @@
-###System Design
+### System Design
 * **System Design** is the process of defining the architecture, components, modules, interfaces, and data flow of a software system to meet specific requirements (scalability, reliability, performance, security, etc.). 
 
 ### Building Blocks of System Design
