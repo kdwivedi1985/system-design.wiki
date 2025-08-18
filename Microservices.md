@@ -108,66 +108,59 @@ There are **two ways to implement SAGA**: **_Orchestration_** and **_Choreograph
 
 ### Microservice Design Patterns
 
-* Service Communication Patterns
+**Service Communication Patterns**
 
-
-Pattern | Purpose | Example
+**Pattern** | **Purpose** | **Example**
 -- | -- | --
-API Gateway | Single entry point for all client requests; handles routing, authentication, load balancing, rate limiting | Netflix Zuul, NGINX, Kong
-Service Mesh | Manages service-to-service communication with features like mTLS, retries, and observability | Istio, Linkerd
-Backend for Frontend (BFF) | Tailor APIs for specific clients (web, mobile, IoT) to avoid over-fetching/under-fetching | Separate mobile API and web API layers
-Aggregator | One service calls multiple other services and aggregates results for the client | Composite services
-Chained or Chain of Responsibility | Sequential calls from one service to another until processing is complete | Order → Payment → Shipping
+**API Gateway** | Single entry point for all client requests; handles routing, authentication, load balancing, rate limiting | NGINX, Mulesoft, Amazon API gateway
+**Service Mesh** | Manages service-to-service communication with features like mTLS, retries, and observability | Istio, Linkerd
+**Backend for Frontend (BFF)** | Tailor APIs for specific clients (web, mobile, IoT) to avoid over-fetching/under-fetching | Separate mobile API and web API layers
+**Aggregator** | One service calls multiple other services and aggregates results for the client | Composite services
+**Chain of Responsibility** | Sequential calls from one service to another until processing is complete | Order → Payment → Shipping
 
 
 
 **Data Management Patterns**
 
-Pattern | Purpose | Example
+**Pattern** | **Purpose** | **Example**
 -- | -- | --
-Database per Service | Each service owns its own database to ensure loose coupling | User service → PostgreSQL, Order service → MongoDB
-Shared Database (anti-pattern if misused) | Multiple services share a DB (quick but tightly coupled) | Not recommended for large-scale systems
-Saga Pattern | Manage distributed transactions using events or orchestration | Booking system: reserve hotel → reserve flight → confirm payment
-CQRS (Command Query Responsibility Segregation) | Separate read and write models for performance and scalability | Writes go to one model, reads from optimized views
-Event Sourcing | Persist state as a sequence of events rather than overwriting data | Banking ledger storing "transactions" instead of just "balance"
+**Database per Service** | Each service owns its own database to ensure loose coupling | User service → PostgreSQL, Order service → MongoDB
+**Shared Database (anti-pattern if misused)** | Multiple services share a DB (quick but tightly coupled) | Not recommended for large-scale systems
+**Saga Pattern** | Manage distributed transactions using events or orchestration | Booking system: reserve hotel → reserve flight → confirm payment
+**CQRS (Command Query Responsibility Segregation)** | Separate read and write models for performance and scalability | Writes go to one model, reads from optimized views
+**Event Sourcing**| Persist state as a sequence of events rather than overwriting data | Banking ledger storing "transactions" instead of just "balance"
 
 
 **Resilience & Reliability Patterns**
 
-Pattern | Purpose | Example
+**Pattern** | **Purpose** | **Example**
 -- | -- | --
-Circuit Breaker | Stop calls to a failing service to prevent cascading failures | Hystrix, Resilience4j
-Retry | Automatically retry failed requests | Retry with exponential backoff
-Bulkhead | Isolate resources per service/component to limit failure scope | Separate thread pools for each dependency
-Failover | Switch to a backup service if the primary fails | DNS-level or application-level failover
-Timeouts | Define maximum wait time for responses | HTTP client timeout configs
+**Circuit Breaker** | Stop calls to a failing service to prevent cascading failures | Hystrix, Resilience4j
+**Retry** | Automatically retry failed requests | Retry with exponential backoff
+**Failover** | Switch to a backup service if the primary fails | DNS-level or application-level failover
+**Timeouts** | Define maximum wait time for responses | HTTP client timeout configs
 
 
 
 **Deployment & Evolution Patterns**
 
-Pattern | Purpose | Example
+**Pattern** | **Purpose** | **Example**
 -- | -- | --
-Strangler Fig | Gradually replace parts of a monolith with microservices | New microservice handles some requests while monolith handles others
-Sidecar | Deploy helper services alongside main service for logging, proxying, monitoring | Envoy sidecar in Istio
-Service Discovery | Automatically locate services at runtime | Consul, Eureka
-Blue-Green Deployment | Two identical environments; switch traffic between them for zero downtime | Blue = live, Green = idle (and vice versa)
-Canary Release | Deploy new version to a small subset of users first | 10% users get new API version
+**Sidecar** | Deploy helper services alongside main service for logging, proxying, monitoring | Envoy sidecar in Istio
+**Service Discovery** | Automatically locate services at runtime | Consul, Eureka
+**Blue-Green Deployment** | Two identical environments; switch traffic between them for zero downtime | Blue = live, Green = idle (and vice versa)
+**Canary Release** | Deploy new version to a small subset of users first | 10% users get new API version
 
 ￼
 **Observability & Monitoring Patterns**
 
-Pattern | Purpose | Example
+**Pattern** | **Purpose** | **Example**
 -- | -- | --
-Log Aggregation | Centralize logs from all services | ELK Stack, Splunk
-Distributed Tracing | Track requests across services | Jaeger, Zipkin
-Health Check API | Endpoints to report service health | /healthz endpoint in Kubernetes
+**Log Aggregation** | Centralize logs from all services | ELK Stack, Splunk
+**Distributed Tracing** | Track requests across services | Jaeger, Zipkin
+**Health Check API** | Endpoints to report service health | /healthz endpoint in Kubernetes
 
 
-
-Decomposition Patterns
-By Business Capability
-Decompose services by stable, meaningful business functionalities aligned with the organization’s structure.
-
-By Subdomain (using Domain-Driven Design)
-Break down complex domains into bounded contexts and model microservices around subdomains for better alignment with business logic and scalability.
+**Decomposition Patterns**
+* **Decompose services by Business Capability** - Decompose services by stable, meaningful business functionalities aligned with the organization’s structure.
+* **Decomposition by Subdomain (using Domain-Driven Design)** - Break down complex domains into bounded contexts and model microservices around subdomains for better alignment with business logic and scalability.
