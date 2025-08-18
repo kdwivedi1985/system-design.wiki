@@ -1,5 +1,5 @@
 
-[Application Scaling and LoadBalaning](https://github.com/kdwivedi1985/system-design/wiki/Application-Scaling)
+[Application Scaling and Load Balaning](https://github.com/kdwivedi1985/system-design/wiki/Application-Scaling)
 
 [Database Scaling](https://github.com/kdwivedi1985/system-design/wiki/Database-Scaling)
 
