@@ -49,3 +49,9 @@
 * **High-Level Design (HLD)**: Focuses on architecture & components. e.g. Using microservices with Kafka and Redis cache.
 
 * **Low-Level Design (LLD)**: Focuses on detailed implementation. e.g How many end-points the service will have, DB schema etc.
+
+----
+
+- [System Design Problems](https://github.com/kdwivedi1985/system-design/wiki/Common-System-Design-Problems)
+
+- [Design Problems](https://github.com/kdwivedi1985/system-design/wiki/Design-Problems)
